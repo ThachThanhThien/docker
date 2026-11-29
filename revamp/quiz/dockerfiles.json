@@ -1,0 +1,464 @@
+[
+ {
+  "id": "df-01",
+  "topic": "dockerfiles",
+  "lesson": "dockerfiles",
+  "type": "match-pair",
+  "prompt": "Match each Dockerfile instruction to what it does.",
+  "pairs": [
+   {
+    "left": "FROM",
+    "right": "Picks the base image"
+   },
+   {
+    "left": "WORKDIR",
+    "right": "Sets the folder later steps work in"
+   },
+   {
+    "left": "RUN",
+    "right": "Runs a command during the build"
+   },
+   {
+    "left": "CMD",
+    "right": "Sets the command a container starts with"
+   }
+  ],
+  "explanation": "COPY adds files from the build context; EXPOSE only documents a port."
+ },
+ {
+  "id": "df-02",
+  "topic": "dockerfiles",
+  "lesson": "dockerfiles",
+  "type": "single-choice",
+  "prompt": "What does docker build -t cafe-api . name the image?",
+  "options": [
+   {
+    "id": "a",
+    "text": "cafe-api"
+   },
+   {
+    "id": "b",
+    "text": "cafe-api:latest"
+   },
+   {
+    "id": "c",
+    "text": "cafe-api:1.0"
+   },
+   {
+    "id": "d",
+    "text": "docker.io/cafe-api:new"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Without a tag, Docker adds latest."
+ },
+ {
+  "id": "df-03",
+  "topic": "dockerfiles",
+  "lesson": "dockerfiles",
+  "type": "single-choice",
+  "prompt": "You edit server.js while the cafe-api container runs. What do you need to do to see the change?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nothing; the container picks it up"
+   },
+   {
+    "id": "b",
+    "text": "Rebuild the image and start a new container from it"
+   },
+   {
+    "id": "c",
+    "text": "Run docker restart"
+   },
+   {
+    "id": "d",
+    "text": "Run docker exec npm start"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The image holds a copy of server.js made at build time; the container runs that copy."
+ },
+ {
+  "id": "df-04",
+  "topic": "dockerfiles",
+  "lesson": "dockerfiles",
+  "type": "single-choice",
+  "prompt": "Why does the café's Dockerfile copy package.json and package-lock.json before server.js?",
+  "options": [
+   {
+    "id": "a",
+    "text": "COPY can only copy two files at once"
+   },
+   {
+    "id": "b",
+    "text": "So a change to server.js doesn't make Docker run npm ci again"
+   },
+   {
+    "id": "c",
+    "text": "npm ci deletes server.js"
+   },
+   {
+    "id": "d",
+    "text": "It makes the image smaller"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Steps whose inputs didn't change are reused; lesson 9.1 explains the cache."
+ },
+ {
+  "id": "df-05",
+  "topic": "dockerfiles",
+  "lesson": "build-context",
+  "type": "single-choice",
+  "prompt": "What does the dot in docker build -t cafe-api . mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The Dockerfile's name"
+   },
+   {
+    "id": "b",
+    "text": "The build context: the current folder, whose files the build may use"
+   },
+   {
+    "id": "c",
+    "text": "Build every image in the folder"
+   },
+   {
+    "id": "d",
+    "text": "The image's version"
+   }
+  ],
+  "answer": "b",
+  "explanation": "COPY reads its source paths relative to the root of the build context."
+ },
+ {
+  "id": "df-06",
+  "topic": "dockerfiles",
+  "lesson": "build-context",
+  "type": "single-choice",
+  "prompt": "Which files does .dockerignore keep out of the café's build?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Files COPY doesn't name, automatically"
+   },
+   {
+    "id": "b",
+    "text": "Files matching its patterns, removed from the context before the builder sees them"
+   },
+   {
+    "id": "c",
+    "text": "Only files larger than 1 MB"
+   },
+   {
+    "id": "d",
+    "text": "Files in the image's /app folder"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Ignored files never reach the builder, so not even COPY . . can copy them."
+ },
+ {
+  "id": "df-07",
+  "topic": "dockerfiles",
+  "lesson": "build-context",
+  "type": "multiple-choice",
+  "prompt": "Which belong in the café API's .dockerignore? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": ".env"
+   },
+   {
+    "id": "b",
+    "text": "node_modules"
+   },
+   {
+    "id": "c",
+    "text": ".git"
+   },
+   {
+    "id": "d",
+    "text": "server.js"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "Secrets, local installs and project history stay out. server.js must be copied into the image."
+ },
+ {
+  "id": "df-08",
+  "topic": "dockerfiles",
+  "lesson": "cmd-and-entrypoint",
+  "type": "single-choice",
+  "prompt": "Why does docker stop take ten seconds with CMD node server.js written in shell form?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The image is too big"
+   },
+   {
+    "id": "b",
+    "text": "A shell is PID 1 and doesn't pass SIGTERM on, so Docker waits, then sends SIGKILL"
+   },
+   {
+    "id": "c",
+    "text": "node needs ten seconds to save files"
+   },
+   {
+    "id": "d",
+    "text": "docker stop always waits ten seconds"
+   }
+  ],
+  "answer": "b",
+  "explanation": "In shell form, /bin/sh -c runs your program as a child. Use the exec form, a JSON list."
+ },
+ {
+  "id": "df-09",
+  "topic": "dockerfiles",
+  "lesson": "cmd-and-entrypoint",
+  "type": "single-choice",
+  "prompt": "The café's API is started in exec form but still takes ten seconds to stop. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Exec form doesn't send signals"
+   },
+   {
+    "id": "b",
+    "text": "node is PID 1 and has no SIGTERM handler, so the signal is ignored"
+   },
+   {
+    "id": "c",
+    "text": "The grace period is longer for Node.js"
+   },
+   {
+    "id": "d",
+    "text": "EXPOSE blocks signals"
+   }
+  ],
+  "answer": "b",
+  "explanation": "PID 1 ignores signals with the default action. Handle SIGTERM in code or run with --init."
+ },
+ {
+  "id": "df-10",
+  "topic": "dockerfiles",
+  "lesson": "cmd-and-entrypoint",
+  "type": "single-choice",
+  "prompt": "An image has ENTRYPOINT [\"node\", \"menu.js\"] and CMD [\"--format\", \"table\"]. What runs for docker run menu-tool --format json?",
+  "options": [
+   {
+    "id": "a",
+    "text": "node menu.js --format table"
+   },
+   {
+    "id": "b",
+    "text": "node menu.js --format json"
+   },
+   {
+    "id": "c",
+    "text": "--format json"
+   },
+   {
+    "id": "d",
+    "text": "node menu.js --format table --format json"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Arguments after the image name replace CMD, which is appended to ENTRYPOINT."
+ },
+ {
+  "id": "df-11",
+  "topic": "dockerfiles",
+  "lesson": "environment-variables",
+  "type": "single-choice",
+  "prompt": "The café sets ENV PORT=3000 in the Dockerfile. How does one container use port 4000 instead?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Rebuild with ARG PORT=4000"
+   },
+   {
+    "id": "b",
+    "text": "docker run -e PORT=4000 -p 4000:4000 cafe-api"
+   },
+   {
+    "id": "c",
+    "text": "Edit the image with docker exec"
+   },
+   {
+    "id": "d",
+    "text": "EXPOSE 4000"
+   }
+  ],
+  "answer": "b",
+  "explanation": "-e overrides the image's default for one container; -p must match the new port."
+ },
+ {
+  "id": "df-12",
+  "topic": "dockerfiles",
+  "lesson": "environment-variables",
+  "type": "single-choice",
+  "prompt": "Where is the value of an ARG available?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only in the running container"
+   },
+   {
+    "id": "b",
+    "text": "During the build only, not in the running container"
+   },
+   {
+    "id": "c",
+    "text": "Everywhere, like ENV"
+   },
+   {
+    "id": "d",
+    "text": "Only in docker run"
+   }
+  ],
+  "answer": "b",
+  "explanation": "ARG is a build-time variable; use ENV for anything the program reads at runtime."
+ },
+ {
+  "id": "df-13",
+  "topic": "dockerfiles",
+  "lesson": "environment-variables",
+  "type": "single-choice",
+  "prompt": "Why shouldn't the database password go into ARG or ENV?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They are too short"
+   },
+   {
+    "id": "b",
+    "text": "Both can be read from the image: ENV in its settings, ARG in its history"
+   },
+   {
+    "id": "c",
+    "text": "They only accept numbers"
+   },
+   {
+    "id": "d",
+    "text": "Docker deletes them after the build"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Lesson 11.3 shows build secrets and secret files instead."
+ },
+ {
+  "id": "df-14",
+  "topic": "dockerfiles",
+  "lesson": "container-exits-at-once",
+  "type": "single-choice",
+  "prompt": "docker ps shows nothing, docker ps -a shows Exited (127). What is the likely cause?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The program finished normally"
+   },
+   {
+    "id": "b",
+    "text": "The container's command can't be found, for example a typo in CMD"
+   },
+   {
+    "id": "c",
+    "text": "Out of memory"
+   },
+   {
+    "id": "d",
+    "text": "The port is taken"
+   }
+  ],
+  "answer": "b",
+  "explanation": "127 means the command can't be found. Check the spelling and that the program is in the image."
+ },
+ {
+  "id": "df-15",
+  "topic": "dockerfiles",
+  "lesson": "container-exits-at-once",
+  "type": "single-choice",
+  "prompt": "A container exits with code 0 right after starting, with no error in the logs. What is most likely?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It crashed"
+   },
+   {
+    "id": "b",
+    "text": "Its command finished or moved to the background, so the main program ended"
+   },
+   {
+    "id": "c",
+    "text": "Docker is broken"
+   },
+   {
+    "id": "d",
+    "text": "The image is missing"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A container lives as long as its main program runs in the foreground."
+ },
+ {
+  "id": "df-16",
+  "topic": "dockerfiles",
+  "lesson": "container-exits-at-once",
+  "type": "single-choice",
+  "prompt": "How can you look at the files of an image whose containers exit at once?",
+  "options": [
+   {
+    "id": "a",
+    "text": "docker exec into the exited container"
+   },
+   {
+    "id": "b",
+    "text": "docker run -it --rm --entrypoint sh image"
+   },
+   {
+    "id": "c",
+    "text": "docker logs -f"
+   },
+   {
+    "id": "d",
+    "text": "docker start -a"
+   }
+  ],
+  "answer": "b",
+  "explanation": "exec needs a running container. A new container with a shell as its entrypoint lets you look around."
+ },
+ {
+  "id": "df-17",
+  "topic": "dockerfiles",
+  "lesson": "project-order-api-container",
+  "type": "single-choice",
+  "prompt": "In the project, why does docker stop now return straight away?",
+  "options": [
+   {
+    "id": "a",
+    "text": "--rm makes it faster"
+   },
+   {
+    "id": "b",
+    "text": "server.js handles SIGTERM and closes the server"
+   },
+   {
+    "id": "c",
+    "text": "EXPOSE was added"
+   },
+   {
+    "id": "d",
+    "text": "The image is tagged 1.0"
+   }
+  ],
+  "answer": "b",
+  "explanation": "With a SIGTERM handler, node ends when Docker asks, so no SIGKILL is needed."
+ }
+]

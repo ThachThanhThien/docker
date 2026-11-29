@@ -416,6 +416,11 @@ lessons are based on the **official documentation**, not on runs on this machine
   history`, Dockerfile reference, `docker buildx build`, `docker run`, `docker stop`, Node's Docker
   best practices, npm ci). `server.js` and `package-lock.json` were run/generated with the local
   Node 24. Both pages have no sideways scroll at 375 px; old bite URLs redirect.
+- **Track 1 written** (2026-11-29, you approved the samples): chapters 1–5, 18 lessons, 65 quiz
+  questions, 51 glossary terms, one commit per chapter. `validate` passes (non-strict; `--strict`
+  still lists the 41 unwritten lessons); every Track 1 page checked at 375 px. All facts from the
+  docs listed in §5; the café's `server.js` was run with local Node (the `SIGTERM` handler only
+  syntax-checked: Windows can't deliver `SIGTERM`). Waiting at step 4 (check-in).
 - **Shell change needed:** a code block's file tab needed a file extension, so `# Dockerfile` got
   no tab. Fixed on course-shell branch `feature/extensionless-file-tabs` (`af8112b`, in the private
   worktree `course-shell-docker`, not pushed): also `.dockerignore`, `.env`, `Containerfile`,

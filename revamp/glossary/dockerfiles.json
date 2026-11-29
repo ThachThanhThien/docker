@@ -1,0 +1,95 @@
+[
+ {
+  "term": "Dockerfile",
+  "aliases": [
+   "Dockerfiles"
+  ],
+  "definition": "A text file with step-by-step instructions for building an image.",
+  "definedIn": "dockerfiles"
+ },
+ {
+  "term": "instruction",
+  "aliases": [
+   "instructions"
+  ],
+  "definition": "One line of a Dockerfile, such as FROM, COPY or CMD, followed by its arguments.",
+  "definedIn": "dockerfiles"
+ },
+ {
+  "term": "base image",
+  "aliases": [
+   "base images"
+  ],
+  "definition": "The image a Dockerfile starts from with FROM.",
+  "definedIn": "docker-hub"
+ },
+ {
+  "term": "builder",
+  "aliases": [
+   "BuildKit"
+  ],
+  "definition": "The program that runs a build. Docker's builder is BuildKit.",
+  "definedIn": "dockerfiles"
+ },
+ {
+  "term": "build context",
+  "aliases": [
+   "context"
+  ],
+  "definition": "The set of files a build can access; with docker build . it is the current folder.",
+  "definedIn": "build-context"
+ },
+ {
+  "term": ".dockerignore",
+  "aliases": [
+   "dockerignore"
+  ],
+  "definition": "A file in the root of the build context listing files to leave out of the build.",
+  "definedIn": "build-context"
+ },
+ {
+  "term": "exec form",
+  "aliases": [
+   "shell form"
+  ],
+  "definition": "Writing CMD or ENTRYPOINT as a JSON list, so the program runs directly instead of under /bin/sh -c (the shell form).",
+  "definedIn": "cmd-and-entrypoint"
+ },
+ {
+  "term": "PID 1",
+  "aliases": [],
+  "definition": "The process id of a container's main program. PID 1 ignores signals it has no handler for.",
+  "definedIn": "cmd-and-entrypoint"
+ },
+ {
+  "term": "ENTRYPOINT",
+  "aliases": [],
+  "definition": "The fixed part of a container's start command; CMD supplies its default arguments.",
+  "definedIn": "cmd-and-entrypoint"
+ },
+ {
+  "term": "graceful shutdown",
+  "aliases": [],
+  "definition": "Stopping a program cleanly: no new work is accepted, current work is finished, then it exits.",
+  "definedIn": "cmd-and-entrypoint"
+ },
+ {
+  "term": "environment variable",
+  "aliases": [
+   "environment variables",
+   "ENV"
+  ],
+  "definition": "A named setting such as PORT=3000 that a program reads when it starts.",
+  "definedIn": "environment-variables"
+ },
+ {
+  "term": "build argument",
+  "aliases": [
+   "build arguments",
+   "ARG",
+   "--build-arg"
+  ],
+  "definition": "A variable used only during a build, declared with ARG and set with --build-arg.",
+  "definedIn": "environment-variables"
+ }
+]

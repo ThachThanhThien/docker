@@ -87,7 +87,8 @@ because they aren't pulled again.
 
 > **Key idea:** prefer images that are **official**, **maintained** and no bigger than you need.
 
-When the café picks a base image, it asks four questions:
+When the café picks a **base image** (the image its own image starts from, with `FROM`), it asks
+four questions:
 
 1. **Who publishes it?** A Docker Official Image or a Verified Publisher first. The café uses
    `node`, `nginx` and `postgres`, all official.

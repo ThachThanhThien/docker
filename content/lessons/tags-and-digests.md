@@ -15,7 +15,8 @@ related: [docker-hub, tagging-strategies, multi-platform-images]
 
 > **Key idea:** an image **name** says less than it seems.
 
-The café's API Dockerfile starts with `FROM node:26-slim`. In March the build works. In June the
+The café's API is built from a recipe file, its Dockerfile (lesson 5.1), which starts with
+`FROM node:26-slim`. In March the build works. In June the
 same Dockerfile, untouched, builds an image with a different Node.js inside, and one test fails.
 Nobody changed the café's code; the image behind the name changed. To understand why, and how to
 stop it when it matters, you need to know what is in an image's name.
