@@ -1,0 +1,307 @@
+[
+ {
+  "id": "or-01",
+  "topic": "orchestration",
+  "lesson": "container-orchestration",
+  "type": "multiple-choice",
+  "prompt": "What does a container orchestrator do? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Schedules containers onto machines"
+   },
+   {
+    "id": "b",
+    "text": "Replaces containers when they or their machine fail"
+   },
+   {
+    "id": "c",
+    "text": "Writes the app's code"
+   },
+   {
+    "id": "d",
+    "text": "Rolls out new versions gradually"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "It also scales and balances traffic; fixing the app itself is still your job."
+ },
+ {
+  "id": "or-02",
+  "topic": "orchestration",
+  "lesson": "container-orchestration",
+  "type": "single-choice",
+  "prompt": "What is reconciliation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Merging Git branches"
+   },
+   {
+    "id": "b",
+    "text": "Comparing desired and actual state and fixing the difference"
+   },
+   {
+    "id": "c",
+    "text": "Restarting Docker"
+   },
+   {
+    "id": "d",
+    "text": "Pruning images"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Orchestrators and GitOps agents both work this way."
+ },
+ {
+  "id": "or-03",
+  "topic": "orchestration",
+  "lesson": "container-orchestration",
+  "type": "single-choice",
+  "prompt": "Which statement about Docker Swarm mode is true?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It's a separate paid product"
+   },
+   {
+    "id": "b",
+    "text": "It's built into Docker Engine"
+   },
+   {
+    "id": "c",
+    "text": "It replaces Compose files with SQL"
+   },
+   {
+    "id": "d",
+    "text": "It only runs on Windows"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Swarm manages a cluster of Docker Engines; Kubernetes is the more widely used standard."
+ },
+ {
+  "id": "or-04",
+  "topic": "orchestration",
+  "lesson": "container-orchestration",
+  "type": "single-choice",
+  "prompt": "Does the café need an orchestrator today?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes, every container app does"
+   },
+   {
+    "id": "b",
+    "text": "Not yet: one server with Compose covers it until it needs several machines"
+   },
+   {
+    "id": "c",
+    "text": "Only for the database"
+   },
+   {
+    "id": "d",
+    "text": "Only for nginx"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Orchestration solves scale and availability across machines, at a cost in effort."
+ },
+ {
+  "id": "or-05",
+  "topic": "orchestration",
+  "lesson": "kubernetes",
+  "type": "match-pair",
+  "prompt": "Match each Kubernetes component to its job.",
+  "pairs": [
+   {
+    "left": "kube-apiserver",
+    "right": "Exposes the Kubernetes API"
+   },
+   {
+    "left": "etcd",
+    "right": "Stores all the cluster's data"
+   },
+   {
+    "left": "kube-scheduler",
+    "right": "Assigns new Pods to nodes"
+   },
+   {
+    "left": "kubelet",
+    "right": "Keeps the Pods on its node running"
+   }
+  ],
+  "explanation": "The control plane decides; nodes run the containers."
+ },
+ {
+  "id": "or-06",
+  "topic": "orchestration",
+  "lesson": "kubernetes",
+  "type": "single-choice",
+  "prompt": "What is a Pod?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A Docker image"
+   },
+   {
+    "id": "b",
+    "text": "The smallest deployable unit: one or more containers with shared network and storage"
+   },
+   {
+    "id": "c",
+    "text": "A cluster"
+   },
+   {
+    "id": "d",
+    "text": "A volume"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Pods are replaced, not repaired, when they fail."
+ },
+ {
+  "id": "or-07",
+  "topic": "orchestration",
+  "lesson": "kubernetes",
+  "type": "single-choice",
+  "prompt": "What keeps three copies of the API's Pod running?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The Service"
+   },
+   {
+    "id": "b",
+    "text": "The ReplicaSet created by the Deployment"
+   },
+   {
+    "id": "c",
+    "text": "etcd"
+   },
+   {
+    "id": "d",
+    "text": "kube-proxy"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The Deployment manages ReplicaSets and rolls out new versions."
+ },
+ {
+  "id": "or-08",
+  "topic": "orchestration",
+  "lesson": "kubernetes",
+  "type": "single-choice",
+  "prompt": "What does a Service of type ClusterIP give the API's Pods?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A public IP on the internet"
+   },
+   {
+    "id": "b",
+    "text": "One stable name and address inside the cluster"
+   },
+   {
+    "id": "c",
+    "text": "More memory"
+   },
+   {
+    "id": "d",
+    "text": "A volume"
+   }
+  ],
+  "answer": "b",
+  "explanation": "It selects Pods by label and spreads requests across the ready ones."
+ },
+ {
+  "id": "or-09",
+  "topic": "orchestration",
+  "lesson": "cafe-on-kubernetes",
+  "type": "single-choice",
+  "prompt": "Why should the café's image tag not be :latest on the local kind cluster?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Kubernetes forbids it"
+   },
+   {
+    "id": "b",
+    "text": "With :latest the default pull policy is Always, so the loaded local image may not be used"
+   },
+   {
+    "id": "c",
+    "text": "It's slower"
+   },
+   {
+    "id": "d",
+    "text": "It disables probes"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Other tags default to IfNotPresent, which uses the local copy."
+ },
+ {
+  "id": "or-10",
+  "topic": "orchestration",
+  "lesson": "cafe-on-kubernetes",
+  "type": "single-choice",
+  "prompt": "How do you reach a ClusterIP Service from your own computer for a quick test?",
+  "options": [
+   {
+    "id": "a",
+    "text": "kubectl port-forward service/cafe-api 8080:80"
+   },
+   {
+    "id": "b",
+    "text": "docker run -p"
+   },
+   {
+    "id": "c",
+    "text": "kubectl expose localhost"
+   },
+   {
+    "id": "d",
+    "text": "It's impossible"
+   }
+  ],
+  "answer": "a",
+  "explanation": "port-forward forwards a local port to the Service while it runs."
+ },
+ {
+  "id": "or-11",
+  "topic": "orchestration",
+  "lesson": "cafe-on-kubernetes",
+  "type": "ordering",
+  "prompt": "Order the steps for a rolling update and its rollback.",
+  "items": [
+   {
+    "id": "a",
+    "text": "Make cafe-api:1.3 available to the cluster"
+   },
+   {
+    "id": "b",
+    "text": "kubectl set image deployment/cafe-api api=cafe-api:1.3"
+   },
+   {
+    "id": "c",
+    "text": "kubectl rollout status deployment/cafe-api"
+   },
+   {
+    "id": "d",
+    "text": "kubectl rollout undo deployment/cafe-api"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": "In real use, change the YAML in Git and apply it instead of set image."
+ }
+]

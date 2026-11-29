@@ -1,0 +1,102 @@
+[
+ {
+  "term": "container orchestrator",
+  "aliases": [
+   "orchestrator",
+   "orchestration",
+   "cluster"
+  ],
+  "definition": "Software that runs containers across a cluster of machines from a desired state.",
+  "definedIn": "container-orchestration"
+ },
+ {
+  "term": "desired state",
+  "aliases": [
+   "reconciliation"
+  ],
+  "definition": "A description of what should run; orchestrators continuously make reality match it.",
+  "definedIn": "container-orchestration"
+ },
+ {
+  "term": "Docker Swarm",
+  "aliases": [
+   "Swarm",
+   "swarm mode"
+  ],
+  "definition": "Docker's built-in mode for managing a cluster of Docker Engines.",
+  "definedIn": "container-orchestration"
+ },
+ {
+  "term": "Kubernetes",
+  "aliases": [
+   "K8s"
+  ],
+  "definition": "A widely used open-source platform for managing containerized workloads across a cluster.",
+  "definedIn": "kubernetes"
+ },
+ {
+  "term": "control plane",
+  "aliases": [
+   "node",
+   "nodes"
+  ],
+  "definition": "The part of a Kubernetes cluster that decides; nodes are the machines that run Pods.",
+  "definedIn": "kubernetes"
+ },
+ {
+  "term": "Pod",
+  "aliases": [
+   "Pods"
+  ],
+  "definition": "The smallest deployable unit in Kubernetes: one or more containers with shared network and storage.",
+  "definedIn": "kubernetes"
+ },
+ {
+  "term": "Deployment",
+  "aliases": [
+   "Deployments",
+   "ReplicaSet"
+  ],
+  "definition": "A Kubernetes object that keeps a number of identical Pods running through a ReplicaSet and rolls out updates.",
+  "definedIn": "kubernetes"
+ },
+ {
+  "term": "Kubernetes Service",
+  "aliases": [
+   "Service",
+   "ClusterIP"
+  ],
+  "definition": "A Kubernetes object that gives a set of Pods, selected by label, one stable name and address.",
+  "definedIn": "kubernetes"
+ },
+ {
+  "term": "label",
+  "aliases": [
+   "labels",
+   "selector"
+  ],
+  "definition": "A key-value tag on Kubernetes objects; selectors use labels to pick Pods.",
+  "definedIn": "kubernetes"
+ },
+ {
+  "term": "kubectl",
+  "aliases": [],
+  "definition": "Kubernetes's command-line tool, which talks to the cluster's API server.",
+  "definedIn": "cafe-on-kubernetes"
+ },
+ {
+  "term": "kind",
+  "aliases": [],
+  "definition": "A tool for running local Kubernetes clusters with Docker containers as nodes.",
+  "definedIn": "cafe-on-kubernetes"
+ },
+ {
+  "term": "readiness probe",
+  "aliases": [
+   "readinessProbe",
+   "probe"
+  ],
+  "definition": "A Kubernetes health check; a Pod gets traffic only while it passes.",
+  "definedIn": "cafe-on-kubernetes"
+ }
+]

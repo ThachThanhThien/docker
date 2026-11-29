@@ -188,9 +188,9 @@ _When one server is not enough: orchestrators and a first look at Kubernetes._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 17.1 | **Container orchestration** | `container-orchestration` | Concept | What one server can't do; Swarm, Kubernetes and managed services compared; desired state. | `why-orchestration`, `docker-swarm-vs-kubernetes` | L20 | ⬜ |
-| 17.2 | **Kubernetes** | `kubernetes` | Concept | Control plane and nodes; Pods, Deployments, ReplicaSets, Services, in plain words. | `kubernetes-architecture`, `kubernetes-pods-and-deployments`, `kubernetes-services-networking` | L21 | ⬜ |
-| 17.3 | **The café on Kubernetes** | `cafe-on-kubernetes` | How-to | A Deployment and a Service for the API on a local cluster; kubectl apply, get, describe, logs, scale, a rolling update. | `kubectl-basics` | L21 | ⬜ |
+| 17.1 | **Container orchestration** | `container-orchestration` | Concept | What one server can't do; Swarm, Kubernetes and managed services compared; desired state. | `why-orchestration`, `docker-swarm-vs-kubernetes` | L20 | ✅ |
+| 17.2 | **Kubernetes** | `kubernetes` | Concept | Control plane and nodes; Pods, Deployments, ReplicaSets, Services, in plain words. | `kubernetes-architecture`, `kubernetes-pods-and-deployments`, `kubernetes-services-networking` | L21 | ✅ |
+| 17.3 | **The café on Kubernetes** | `cafe-on-kubernetes` | How-to | A Deployment and a Service for the API on a local cluster; kubectl apply, get, describe, logs, scale, a rolling update. | `kubectl-basics` | L21 | ✅ |
 
 ### 18. Final project
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 55 written.
+**18 chapters, 59 lessons**, 58 written.
