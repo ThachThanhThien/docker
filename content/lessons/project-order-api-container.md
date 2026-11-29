@@ -92,9 +92,10 @@ EXPOSE 3000
 CMD ["node", "server.js"]
 ```
 
-Every line is from this chapter: the Node.js version as a build argument with a default, the two
-default settings, the working folder, the dependency files first and `npm ci`, the code, the
-documented port, and the start command in exec form so `node` is PID 1 and receives `SIGTERM`.
+Every line is from this chapter. The Node.js version is a build argument with a default, followed by
+the two default settings and the working folder. Then come the dependency files with `npm ci`, the
+code and the documented port. The start command is in exec form, so `node` is PID 1 and receives
+`SIGTERM`.
 
 **Step 4. Build it.**
 

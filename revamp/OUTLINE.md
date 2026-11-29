@@ -198,7 +198,7 @@ _Everything together: build, ship and run the café._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 18.1 | **Project: build, ship and run the café** | `capstone-containerize-ship-operate` | Project | A hardened multi-stage image, Compose with health checks and limits, a workflow that pushes to GHCR, a deploy with a health gate and a rollback, logs and metrics. | `capstone-containerize-ship-operate` | L24 | ⬜ |
+| 18.1 | **Project: build, ship and run the café** | `capstone-containerize-ship-operate` | Project | A hardened multi-stage image, Compose with health checks and limits, a workflow that pushes to GHCR, a deploy with a health gate and a rollback, logs and metrics. | `capstone-containerize-ship-operate` | L24 | ✅ |
 
 ## Old React lessons
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 58 written.
+**18 chapters, 59 lessons**, 59 written.

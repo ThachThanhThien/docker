@@ -15,9 +15,9 @@ related: [dockerfiles, secrets, layer-caching]
 
 > **Key idea:** a build can only use the files you **hand** to it.
 
-The café's API folder grows. Next to `server.js` there is now a `node_modules` folder from a
-developer who ran the API locally, a `.git` folder with the project's history, and a `.env` file
-with the database password for their laptop. The Dockerfile from lesson 5.1 only copies three files,
+The café's API folder grows. Next to `server.js` there is now a `node_modules` folder, because a
+developer ran the API locally. There is a `.git` folder with the project's history, and a `.env`
+file with the database password for their laptop. The Dockerfile from lesson 5.1 only copies three files,
 so none of that ends up in the image. Or does it? The answer depends on the last argument of
 `docker build`, the dot.
 

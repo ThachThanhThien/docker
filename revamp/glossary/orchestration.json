@@ -36,10 +36,7 @@
  },
  {
   "term": "control plane",
-  "aliases": [
-   "node",
-   "nodes"
-  ],
+  "aliases": [],
   "definition": "The part of a Kubernetes cluster that decides; nodes are the machines that run Pods.",
   "definedIn": "kubernetes"
  },
@@ -52,9 +49,8 @@
   "definedIn": "kubernetes"
  },
  {
-  "term": "Deployment",
+  "term": "Kubernetes Deployment",
   "aliases": [
-   "Deployments",
    "ReplicaSet"
   ],
   "definition": "A Kubernetes object that keeps a number of identical Pods running through a ReplicaSet and rolls out updates.",
@@ -63,18 +59,14 @@
  {
   "term": "Kubernetes Service",
   "aliases": [
-   "Service",
    "ClusterIP"
   ],
   "definition": "A Kubernetes object that gives a set of Pods, selected by label, one stable name and address.",
   "definedIn": "kubernetes"
  },
  {
-  "term": "label",
-  "aliases": [
-   "labels",
-   "selector"
-  ],
+  "term": "Kubernetes label",
+  "aliases": [],
   "definition": "A key-value tag on Kubernetes objects; selectors use labels to pick Pods.",
   "definedIn": "kubernetes"
  },
@@ -82,12 +74,6 @@
   "term": "kubectl",
   "aliases": [],
   "definition": "Kubernetes's command-line tool, which talks to the cluster's API server.",
-  "definedIn": "cafe-on-kubernetes"
- },
- {
-  "term": "kind",
-  "aliases": [],
-  "definition": "A tool for running local Kubernetes clusters with Docker containers as nodes.",
   "definedIn": "cafe-on-kubernetes"
  },
  {

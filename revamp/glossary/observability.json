@@ -35,9 +35,7 @@
  },
  {
   "term": "metrics",
-  "aliases": [
-   "metric"
-  ],
+  "aliases": [],
   "definition": "Numbers measured regularly over time, such as orders per minute or memory use.",
   "definedIn": "metrics"
  },
@@ -59,18 +57,14 @@
  {
   "term": "scrape",
   "aliases": [
-   "scrapes",
-   "scraping",
-   "target"
+   "scraping"
   ],
   "definition": "Prometheus requesting a target's /metrics endpoint to collect its numbers.",
   "definedIn": "metrics"
  },
  {
-  "term": "counter",
-  "aliases": [
-   "gauge"
-  ],
+  "term": "Prometheus counter",
+  "aliases": [],
   "definition": "A metric that only increases, such as orders placed; a gauge can go up and down.",
   "definedIn": "metrics"
  }

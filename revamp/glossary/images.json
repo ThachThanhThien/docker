@@ -48,7 +48,7 @@
   "definedIn": "tags-and-digests"
  },
  {
-  "term": "namespace",
+  "term": "image namespace",
   "aliases": [
    "library"
   ],

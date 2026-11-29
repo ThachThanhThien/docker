@@ -23,11 +23,8 @@
   "definedIn": "delivery-pipelines"
  },
  {
-  "term": "pipeline",
-  "aliases": [
-   "pipelines",
-   "delivery pipeline"
-  ],
+  "term": "delivery pipeline",
+  "aliases": [],
   "definition": "A fixed list of automated stages, such as build, test and publish, that every change goes through.",
   "definedIn": "delivery-pipelines"
  },
@@ -41,11 +38,7 @@
  },
  {
   "term": "GitHub Actions",
-  "aliases": [
-   "workflow",
-   "workflows",
-   "runner"
-  ],
+  "aliases": [],
   "definition": "GitHub's automation: workflows in .github/workflows run steps on runners when events happen.",
   "definedIn": "github-actions-builds"
  },

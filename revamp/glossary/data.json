@@ -9,10 +9,8 @@
   "definedIn": "writable-layer"
  },
  {
-  "term": "host",
-  "aliases": [
-   "Docker host"
-  ],
+  "term": "Docker host",
+  "aliases": [],
   "definition": "The computer Docker runs on; with Docker Desktop, its Linux VM.",
   "definedIn": "writable-layer"
  },
@@ -68,10 +66,8 @@
   "definedIn": "volume-permission-denied"
  },
  {
-  "term": "root",
-  "aliases": [
-   "root user"
-  ],
+  "term": "root user",
+  "aliases": [],
   "definition": "The all-powerful Linux user, UID 0. Containers run as root by default.",
   "definedIn": "volume-permission-denied"
  }

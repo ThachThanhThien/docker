@@ -1,6 +1,6 @@
 [
  {
-  "term": "USER",
+  "term": "USER instruction",
   "aliases": [],
   "definition": "The Dockerfile instruction that sets which user runs later steps and the container's command.",
   "definedIn": "non-root-containers"
@@ -27,9 +27,8 @@
   "definedIn": "capabilities-and-read-only"
  },
  {
-  "term": "secret",
+  "term": "Docker secret",
   "aliases": [
-   "secrets",
    "build secret",
    "Compose secret"
   ],
@@ -74,8 +73,6 @@
  {
   "term": "Docker context",
   "aliases": [
-   "context",
-   "docker context",
    "DOCKER_HOST"
   ],
   "definition": "A named connection the docker client uses to reach a daemon, local or remote.",

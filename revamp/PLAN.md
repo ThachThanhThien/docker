@@ -428,6 +428,19 @@ lessons are based on the **official documentation**, not on runs on this machine
   Corrections from the docs: PostgreSQL 18+ volume at `/var/lib/postgresql` (17 and older:
   `/var/lib/postgresql/data`); COPY cache checksum uses file metadata; the registry project is now
   "Distribution" (`registry:3`). Waiting before Track 3.
+- **Track 3 written** (2026-11-29, "Continue Track 3"): chapters 11–18, **all 59 lessons, 218 quiz
+  questions**, glossary ~140 terms; `validate --strict` passes (77 advisory forward-mention notes after
+  renaming generic glossary terms); every Track 3 page checked at 375 px. Checks without Docker: the
+  GitHub workflow validated against SchemaStore's github-workflow schema and every action input
+  checked against the actions' `action.yml` (checkout@v7, setup-qemu/buildx/login@v4,
+  build-push@v7, metadata@v6); Kubernetes manifests against the Kubernetes 1.35 JSON schemas; all
+  Compose files (hardening, secrets, limits, logging, production stack) against compose-spec; the API
+  with `pg` secret-file password, JSON logs and `@prometheus-io/client` 0.16.1 metrics run with
+  local Node. Findings: `prom-client` is deprecated in favour of `@prometheus-io/client`; `pg` has no
+  `*_FILE` support, so the API reads the secret file itself.
+- **Next:** step 6 (home copy in `course.json`: badge, featured lesson/code, quiz preview; README;
+  guided authoring prompt replacing the React-era prompts), step 7 ⏸ (old URL and progress
+  checks), step 8 ⏸ (publish, including merging the shell branch below first).
 - **Shell change needed:** a code block's file tab needed a file extension, so `# Dockerfile` got
   no tab. Fixed on course-shell branch `feature/extensionless-file-tabs` (`af8112b`, in the private
   worktree `course-shell-docker`, not pushed): also `.dockerignore`, `.env`, `Containerfile`,

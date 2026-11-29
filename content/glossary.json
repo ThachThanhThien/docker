@@ -144,10 +144,32 @@
     "definedIn": "tagging-strategies"
   },
   {
+    "term": "Compose project",
+    "aliases": [
+      "project name"
+    ],
+    "definition": "One Compose app; its name comes from the folder unless set with name: or --project-name.",
+    "definedIn": "compose-networks-and-volumes"
+  },
+  {
+    "term": "Compose service",
+    "aliases": [],
+    "definition": "One part of a Compose app, run as one or more containers from the same image.",
+    "definedIn": "docker-compose"
+  },
+  {
     "term": "Compose Specification",
     "aliases": [],
     "definition": "The open standard that defines the format of Compose files.",
     "definedIn": "docker-compose"
+  },
+  {
+    "term": "Compose Watch",
+    "aliases": [
+      "develop.watch"
+    ],
+    "definition": "A Compose feature that syncs files into containers, restarts or rebuilds them when files change.",
+    "definedIn": "compose-for-development"
   },
   {
     "term": "compose.yaml",
@@ -226,10 +248,7 @@
   },
   {
     "term": "control plane",
-    "aliases": [
-      "node",
-      "nodes"
-    ],
+    "aliases": [],
     "definition": "The part of a Kubernetes cluster that decides; nodes are the machines that run Pods.",
     "definedIn": "kubernetes"
   },
@@ -238,14 +257,6 @@
     "aliases": [],
     "definition": "The way a container changes a file from an image: the file is first copied into the container's writable layer, then changed there.",
     "definedIn": "images-and-layers"
-  },
-  {
-    "term": "counter",
-    "aliases": [
-      "gauge"
-    ],
-    "definition": "A metric that only increases, such as orders placed; a gauge can go up and down.",
-    "definedIn": "metrics"
   },
   {
     "term": "credential helper",
@@ -291,13 +302,10 @@
     "definedIn": "infrastructure-as-code"
   },
   {
-    "term": "Deployment",
-    "aliases": [
-      "Deployments",
-      "ReplicaSet"
-    ],
-    "definition": "A Kubernetes object that keeps a number of identical Pods running through a ReplicaSet and rolls out updates.",
-    "definedIn": "kubernetes"
+    "term": "delivery pipeline",
+    "aliases": [],
+    "definition": "A fixed list of automated stages, such as build, test and publish, that every change goes through.",
+    "definedIn": "delivery-pipelines"
   },
   {
     "term": "deployment strategy",
@@ -366,8 +374,6 @@
   {
     "term": "Docker context",
     "aliases": [
-      "context",
-      "docker context",
       "DOCKER_HOST"
     ],
     "definition": "A named connection the docker client uses to reach a daemon, local or remote.",
@@ -400,10 +406,22 @@
     "definedIn": "base-images"
   },
   {
+    "term": "Docker host",
+    "aliases": [],
+    "definition": "The computer Docker runs on; with Docker Desktop, its Linux VM.",
+    "definedIn": "writable-layer"
+  },
+  {
     "term": "Docker Hub",
     "aliases": [],
     "definition": "Docker's public registry and the default one Docker uses.",
     "definedIn": "containers"
+  },
+  {
+    "term": "Docker network",
+    "aliases": [],
+    "definition": "A private network that Docker creates so containers can reach each other.",
+    "definedIn": "container-networks"
   },
   {
     "term": "Docker Official Images",
@@ -424,6 +442,15 @@
     "definedIn": "image-vulnerabilities"
   },
   {
+    "term": "Docker secret",
+    "aliases": [
+      "build secret",
+      "Compose secret"
+    ],
+    "definition": "A value that gives access, such as a password or token. Docker can pass secrets to builds and containers without storing them in images.",
+    "definedIn": "secrets"
+  },
+  {
     "term": "Docker Swarm",
     "aliases": [
       "Swarm",
@@ -438,6 +465,12 @@
       "Dockerfiles"
     ],
     "definition": "A text file with step-by-step instructions for building an image.",
+    "definedIn": "dockerfiles"
+  },
+  {
+    "term": "Dockerfile instruction",
+    "aliases": [],
+    "definition": "One line of a Dockerfile, such as FROM, COPY or CMD, followed by its arguments.",
     "definedIn": "dockerfiles"
   },
   {
@@ -481,6 +514,14 @@
     "definedIn": "container-lifecycle"
   },
   {
+    "term": "failure drill",
+    "aliases": [
+      "game day"
+    ],
+    "definition": "Breaking parts of a system on purpose to check that recovery works as planned.",
+    "definedIn": "capstone-containerize-ship-operate"
+  },
+  {
     "term": "ghcr.io",
     "aliases": [
       "GHCR",
@@ -491,11 +532,7 @@
   },
   {
     "term": "GitHub Actions",
-    "aliases": [
-      "workflow",
-      "workflows",
-      "runner"
-    ],
+    "aliases": [],
     "definition": "GitHub's automation: workflows in .github/workflows run steps on runners when events happen.",
     "definedIn": "github-actions-builds"
   },
@@ -558,14 +595,6 @@
     "definedIn": "startup-order-and-health-checks"
   },
   {
-    "term": "host",
-    "aliases": [
-      "Docker host"
-    ],
-    "definition": "The computer Docker runs on; with Docker Desktop, its Linux VM.",
-    "definedIn": "writable-layer"
-  },
-  {
     "term": "host name",
     "aliases": [
       "hostname"
@@ -589,20 +618,20 @@
     "definedIn": "containers"
   },
   {
+    "term": "image namespace",
+    "aliases": [
+      "library"
+    ],
+    "definition": "The owner part of an image name. Docker Official Images use the namespace library.",
+    "definedIn": "tags-and-digests"
+  },
+  {
     "term": "infrastructure as code",
     "aliases": [
       "IaC"
     ],
     "definition": "Describing servers, networks and other infrastructure in versioned files that a tool applies.",
     "definedIn": "infrastructure-as-code"
-  },
-  {
-    "term": "instruction",
-    "aliases": [
-      "instructions"
-    ],
-    "definition": "One line of a Dockerfile, such as FROM, COPY or CMD, followed by its arguments.",
-    "definedIn": "dockerfiles"
   },
   {
     "term": "interpolation",
@@ -613,8 +642,7 @@
   {
     "term": "IP address",
     "aliases": [
-      "IP addresses",
-      "address"
+      "IP addresses"
     ],
     "definition": "A number such as 172.17.0.2 that identifies a container or computer on a network.",
     "definedIn": "container-networks"
@@ -624,12 +652,6 @@
     "aliases": [],
     "definition": "The central part of an operating system. It starts programs and gives them memory, processor time, files and network.",
     "definedIn": "containers-and-virtual-machines"
-  },
-  {
-    "term": "kind",
-    "aliases": [],
-    "definition": "A tool for running local Kubernetes clusters with Docker containers as nodes.",
-    "definedIn": "cafe-on-kubernetes"
   },
   {
     "term": "kubectl",
@@ -646,21 +668,25 @@
     "definedIn": "kubernetes"
   },
   {
-    "term": "Kubernetes Service",
+    "term": "Kubernetes Deployment",
     "aliases": [
-      "Service",
-      "ClusterIP"
+      "ReplicaSet"
     ],
-    "definition": "A Kubernetes object that gives a set of Pods, selected by label, one stable name and address.",
+    "definition": "A Kubernetes object that keeps a number of identical Pods running through a ReplicaSet and rolls out updates.",
     "definedIn": "kubernetes"
   },
   {
-    "term": "label",
-    "aliases": [
-      "labels",
-      "selector"
-    ],
+    "term": "Kubernetes label",
+    "aliases": [],
     "definition": "A key-value tag on Kubernetes objects; selectors use labels to pick Pods.",
+    "definedIn": "kubernetes"
+  },
+  {
+    "term": "Kubernetes Service",
+    "aliases": [
+      "ClusterIP"
+    ],
+    "definition": "A Kubernetes object that gives a set of Pods, selected by label, one stable name and address.",
     "definedIn": "kubernetes"
   },
   {
@@ -671,6 +697,15 @@
     ],
     "definition": "One set of changes to the file system, such as files added or changed. An image is a stack of read-only layers.",
     "definedIn": "images-and-layers"
+  },
+  {
+    "term": "Linux namespace",
+    "aliases": [
+      "PID namespace",
+      "network namespace"
+    ],
+    "definition": "A Linux kernel feature that gives a group of processes their own view of one kind of resource, such as processes or the network.",
+    "definedIn": "namespaces-and-cgroups"
   },
   {
     "term": "localhost",
@@ -720,9 +755,7 @@
   },
   {
     "term": "metrics",
-    "aliases": [
-      "metric"
-    ],
+    "aliases": [],
     "definition": "Numbers measured regularly over time, such as orders per minute or memory use.",
     "definedIn": "metrics"
   },
@@ -754,37 +787,9 @@
     "definedIn": "multi-stage-builds"
   },
   {
-    "term": "namespace",
-    "aliases": [
-      "library"
-    ],
-    "definition": "The owner part of an image name. Docker Official Images use the namespace library.",
-    "definedIn": "tags-and-digests"
-  },
-  {
-    "term": "namespace",
-    "aliases": [
-      "namespaces",
-      "PID namespace",
-      "network namespace"
-    ],
-    "definition": "A Linux kernel feature that gives a group of processes their own view of one kind of resource, such as processes or the network.",
-    "definedIn": "namespaces-and-cgroups"
-  },
-  {
-    "term": "network",
-    "aliases": [
-      "networks",
-      "Docker network"
-    ],
-    "definition": "A private network that Docker creates so containers can reach each other.",
-    "definedIn": "container-networks"
-  },
-  {
     "term": "network driver",
     "aliases": [
-      "network drivers",
-      "driver"
+      "network drivers"
     ],
     "definition": "The part of Docker that decides what kind of network is built, such as bridge or host.",
     "definedIn": "container-networks"
@@ -853,15 +858,6 @@
     "definedIn": "cmd-and-entrypoint"
   },
   {
-    "term": "pipeline",
-    "aliases": [
-      "pipelines",
-      "delivery pipeline"
-    ],
-    "definition": "A fixed list of automated stages, such as build, test and publish, that every change goes through.",
-    "definedIn": "delivery-pipelines"
-  },
-  {
     "term": "platform",
     "aliases": [
       "platforms",
@@ -904,17 +900,15 @@
     "definedIn": "compose-for-development"
   },
   {
-    "term": "project",
-    "aliases": [
-      "project name"
-    ],
-    "definition": "One Compose app; its name comes from the folder unless set with name: or --project-name.",
-    "definedIn": "compose-networks-and-volumes"
-  },
-  {
     "term": "Prometheus",
     "aliases": [],
     "definition": "An open-source monitoring system that scrapes metrics over HTTP and stores them as time series.",
+    "definedIn": "metrics"
+  },
+  {
+    "term": "Prometheus counter",
+    "aliases": [],
+    "definition": "A metric that only increases, such as orders placed; a gauge can go up and down.",
     "definedIn": "metrics"
   },
   {
@@ -957,11 +951,7 @@
   },
   {
     "term": "push",
-    "aliases": [
-      "pushes",
-      "pushed",
-      "pushing"
-    ],
+    "aliases": [],
     "definition": "To upload an image to a registry.",
     "definedIn": "image-registries"
   },
@@ -1041,10 +1031,8 @@
     "definedIn": "deployment-strategies"
   },
   {
-    "term": "root",
-    "aliases": [
-      "root user"
-    ],
+    "term": "root user",
+    "aliases": [],
     "definition": "The all-powerful Linux user, UID 0. Containers run as root by default.",
     "definedIn": "volume-permission-denied"
   },
@@ -1056,10 +1044,7 @@
   },
   {
     "term": "runc",
-    "aliases": [
-      "runtime",
-      "container runtime"
-    ],
+    "aliases": [],
     "definition": "The default program that creates a container's process according to the OCI runtime specification.",
     "definedIn": "oci-and-runtimes"
   },
@@ -1074,28 +1059,16 @@
   {
     "term": "scrape",
     "aliases": [
-      "scrapes",
-      "scraping",
-      "target"
+      "scraping"
     ],
     "definition": "Prometheus requesting a target's /metrics endpoint to collect its numbers.",
     "definedIn": "metrics"
   },
   {
-    "term": "scratch",
+    "term": "scratch image",
     "aliases": [],
     "definition": "An empty base image, used for programs that need nothing else.",
     "definedIn": "base-images"
-  },
-  {
-    "term": "secret",
-    "aliases": [
-      "secrets",
-      "build secret",
-      "Compose secret"
-    ],
-    "definition": "A value that gives access, such as a password or token. Docker can pass secrets to builds and containers without storing them in images.",
-    "definedIn": "secrets"
   },
   {
     "term": "semantic versioning",
@@ -1104,14 +1077,6 @@
     ],
     "definition": "Version numbers MAJOR.MINOR.PATCH: major for breaking changes, minor for features, patch for fixes.",
     "definedIn": "tagging-strategies"
-  },
-  {
-    "term": "service",
-    "aliases": [
-      "services"
-    ],
-    "definition": "One part of a Compose app, run as one or more containers from the same image.",
-    "definedIn": "docker-compose"
   },
   {
     "term": "shell",
@@ -1206,12 +1171,6 @@
     "definedIn": "compose-deployments"
   },
   {
-    "term": "USER",
-    "aliases": [],
-    "definition": "The Dockerfile instruction that sets which user runs later steps and the container's command.",
-    "definedIn": "non-root-containers"
-  },
-  {
     "term": "user id",
     "aliases": [
       "UID",
@@ -1220,6 +1179,12 @@
     ],
     "definition": "The number Linux uses for a user. Files have an owner UID and programs run as a UID.",
     "definedIn": "volume-permission-denied"
+  },
+  {
+    "term": "USER instruction",
+    "aliases": [],
+    "definition": "The Dockerfile instruction that sets which user runs later steps and the container's command.",
+    "definedIn": "non-root-containers"
   },
   {
     "term": "user-defined network",
@@ -1256,15 +1221,6 @@
     ],
     "definition": "A plugin that stores a volume's data somewhere other than the host's disk.",
     "definedIn": "volumes"
-  },
-  {
-    "term": "watch",
-    "aliases": [
-      "Compose Watch",
-      "develop.watch"
-    ],
-    "definition": "A Compose feature that syncs files into containers, restarts or rebuilds them when files change.",
-    "definedIn": "compose-for-development"
   },
   {
     "term": "writable layer",

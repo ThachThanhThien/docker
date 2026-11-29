@@ -1,0 +1,232 @@
+[
+ {
+  "id": "fp-01",
+  "topic": "final-project",
+  "lesson": "capstone-containerize-ship-operate",
+  "type": "single-choice",
+  "prompt": "In the final project, where does the API's health check come from?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The Compose file"
+   },
+   {
+    "id": "b",
+    "text": "The image's HEALTHCHECK instruction"
+   },
+   {
+    "id": "c",
+    "text": "Prometheus"
+   },
+   {
+    "id": "d",
+    "text": "nginx"
+   }
+  ],
+  "answer": "b",
+  "explanation": "With a HEALTHCHECK in the image, web can depend on api with condition: service_healthy without a Compose healthcheck."
+ },
+ {
+  "id": "fp-02",
+  "topic": "final-project",
+  "lesson": "capstone-containerize-ship-operate",
+  "type": "single-choice",
+  "prompt": "Why does the server's Compose file use image: with ${API_VERSION} instead of build:?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Building is slower"
+   },
+   {
+    "id": "b",
+    "text": "The server must run the exact image the pipeline tested"
+   },
+   {
+    "id": "c",
+    "text": "Compose can't build on Linux"
+   },
+   {
+    "id": "d",
+    "text": "To save disk space"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Build once, deploy that image everywhere (lesson 15.1)."
+ },
+ {
+  "id": "fp-03",
+  "topic": "final-project",
+  "lesson": "capstone-containerize-ship-operate",
+  "type": "single-choice",
+  "prompt": "You set API_VERSION to a tag that doesn't exist and run docker compose pull api. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The API stops"
+   },
+   {
+    "id": "b",
+    "text": "The pull fails and the running version keeps serving"
+   },
+   {
+    "id": "c",
+    "text": "Docker builds the missing tag"
+   },
+   {
+    "id": "d",
+    "text": "The database is deleted"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Pulling before up means a bad tag fails before anything changes."
+ },
+ {
+  "id": "fp-04",
+  "topic": "final-project",
+  "lesson": "capstone-containerize-ship-operate",
+  "type": "single-choice",
+  "prompt": "After docker compose stop db, why doesn't unless-stopped restart the database?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The policy is broken"
+   },
+   {
+    "id": "b",
+    "text": "A manual stop is respected by unless-stopped"
+   },
+   {
+    "id": "c",
+    "text": "Databases can't restart"
+   },
+   {
+    "id": "d",
+    "text": "The volume is locked"
+   }
+  ],
+  "answer": "b",
+  "explanation": "unless-stopped restarts after crashes and reboots, not after you stop it yourself."
+ },
+ {
+  "id": "fp-05",
+  "topic": "final-project",
+  "lesson": "capstone-containerize-ship-operate",
+  "type": "multiple-choice",
+  "prompt": "Which settings in the production api service reduce what an attacker could do? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "read_only: true"
+   },
+   {
+    "id": "b",
+    "text": "cap_drop: [ALL]"
+   },
+   {
+    "id": "c",
+    "text": "security_opt: [no-new-privileges]"
+   },
+   {
+    "id": "d",
+    "text": "restart: unless-stopped"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "The restart policy is about availability, not security."
+ },
+ {
+  "id": "fp-06",
+  "topic": "final-project",
+  "lesson": "capstone-containerize-ship-operate",
+  "type": "ordering",
+  "prompt": "Order the steps of a production release.",
+  "items": [
+   {
+    "id": "a",
+    "text": "Push a Git tag; the pipeline tests and publishes the image"
+   },
+   {
+    "id": "b",
+    "text": "Set the new version in the server's .env"
+   },
+   {
+    "id": "c",
+    "text": "docker compose pull api"
+   },
+   {
+    "id": "d",
+    "text": "docker compose up -d --wait api"
+   },
+   {
+    "id": "e",
+    "text": "Watch logs and metrics; roll back by tag if needed"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": "Every step is one the course taught."
+ },
+ {
+  "id": "fp-07",
+  "topic": "final-project",
+  "lesson": "capstone-containerize-ship-operate",
+  "type": "single-choice",
+  "prompt": "Where does the database password live in the final setup?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In compose.yaml"
+   },
+   {
+    "id": "b",
+    "text": "In a secret file on the server, mounted at /run/secrets/db_password"
+   },
+   {
+    "id": "c",
+    "text": "In the image"
+   },
+   {
+    "id": "d",
+    "text": "In .env"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Both postgres (POSTGRES_PASSWORD_FILE) and the API (DB_PASSWORD_FILE) read the file."
+ },
+ {
+  "id": "fp-08",
+  "topic": "final-project",
+  "lesson": "capstone-containerize-ship-operate",
+  "type": "single-choice",
+  "prompt": "Which ports does the final stack publish to the outside?",
+  "options": [
+   {
+    "id": "a",
+    "text": "80 for web only"
+   },
+   {
+    "id": "b",
+    "text": "80, 3000 and 5432"
+   },
+   {
+    "id": "c",
+    "text": "All of them"
+   },
+   {
+    "id": "d",
+    "text": "None"
+   }
+  ],
+  "answer": "a",
+  "explanation": "The API and database are reachable only inside their networks; Prometheus only on 127.0.0.1."
+ }
+]

@@ -1,0 +1,10 @@
+[
+ {
+  "term": "failure drill",
+  "aliases": [
+   "game day"
+  ],
+  "definition": "Breaking parts of a system on purpose to check that recovery works as planned.",
+  "definedIn": "capstone-containerize-ship-operate"
+ }
+]

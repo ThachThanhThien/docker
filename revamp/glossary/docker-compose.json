@@ -17,10 +17,8 @@
   "definedIn": "docker-compose"
  },
  {
-  "term": "service",
-  "aliases": [
-   "services"
-  ],
+  "term": "Compose service",
+  "aliases": [],
   "definition": "One part of a Compose app, run as one or more containers from the same image.",
   "definedIn": "docker-compose"
  },
@@ -37,7 +35,7 @@
   "definedIn": "docker-compose"
  },
  {
-  "term": "project",
+  "term": "Compose project",
   "aliases": [
    "project name"
   ],
@@ -86,9 +84,8 @@
   "definedIn": "compose-for-development"
  },
  {
-  "term": "watch",
+  "term": "Compose Watch",
   "aliases": [
-   "Compose Watch",
    "develop.watch"
   ],
   "definition": "A Compose feature that syncs files into containers, restarts or rebuilds them when files change.",

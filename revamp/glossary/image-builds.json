@@ -50,7 +50,7 @@
   "definedIn": "base-images"
  },
  {
-  "term": "scratch",
+  "term": "scratch image",
   "aliases": [],
   "definition": "An empty base image, used for programs that need nothing else.",
   "definedIn": "base-images"

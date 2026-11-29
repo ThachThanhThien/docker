@@ -8,10 +8,8 @@
   "definedIn": "dockerfiles"
  },
  {
-  "term": "instruction",
-  "aliases": [
-   "instructions"
-  ],
+  "term": "Dockerfile instruction",
+  "aliases": [],
   "definition": "One line of a Dockerfile, such as FROM, COPY or CMD, followed by its arguments.",
   "definedIn": "dockerfiles"
  },

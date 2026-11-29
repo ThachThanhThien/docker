@@ -1,8 +1,7 @@
 [
  {
-  "term": "namespace",
+  "term": "Linux namespace",
   "aliases": [
-   "namespaces",
    "PID namespace",
    "network namespace"
   ],
@@ -37,10 +36,7 @@
  },
  {
   "term": "runc",
-  "aliases": [
-   "runtime",
-   "container runtime"
-  ],
+  "aliases": [],
   "definition": "The default program that creates a container's process according to the OCI runtime specification.",
   "definedIn": "oci-and-runtimes"
  },

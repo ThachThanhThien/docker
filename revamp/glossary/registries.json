@@ -1,11 +1,7 @@
 [
  {
   "term": "push",
-  "aliases": [
-   "pushes",
-   "pushed",
-   "pushing"
-  ],
+  "aliases": [],
   "definition": "To upload an image to a registry.",
   "definedIn": "image-registries"
  },

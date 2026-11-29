@@ -1,18 +1,14 @@
 [
  {
-  "term": "network",
-  "aliases": [
-   "networks",
-   "Docker network"
-  ],
+  "term": "Docker network",
+  "aliases": [],
   "definition": "A private network that Docker creates so containers can reach each other.",
   "definedIn": "container-networks"
  },
  {
   "term": "network driver",
   "aliases": [
-   "network drivers",
-   "driver"
+   "network drivers"
   ],
   "definition": "The part of Docker that decides what kind of network is built, such as bridge or host.",
   "definedIn": "container-networks"
@@ -29,8 +25,7 @@
  {
   "term": "IP address",
   "aliases": [
-   "IP addresses",
-   "address"
+   "IP addresses"
   ],
   "definition": "A number such as 172.17.0.2 that identifies a container or computer on a network.",
   "definedIn": "container-networks"
