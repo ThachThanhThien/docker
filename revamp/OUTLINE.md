@@ -91,12 +91,12 @@ _Describe the whole café app in one file and start it with one command._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 8.1 | **Docker Compose** | `docker-compose` | How-to | compose.yaml for web + api + db; docker compose up -d, ps, logs, down; the Compose Specification; version: is obsolete. | `compose-specification`, `compose-services-and-build`, `compose-up-and-down` | L11 | ⬜ |
-| 8.2 | **Compose networks and volumes** | `compose-networks-and-volumes` | Concept | The project network and service names; named volumes in Compose; what down and down -v remove; publishing only the web port. | `compose-networking-dns`, `compose-named-volumes` | L11 | ⬜ |
-| 8.3 | **Startup order and health checks** | `startup-order-and-health-checks` | Concept | depends_on starts containers in order but doesn't wait for ready; healthcheck and condition: service_healthy; the HEALTHCHECK instruction. | `compose-depends-on-health`, `healthcheck-instruction` | L12 | ⬜ |
-| 8.4 | **Variables in Compose** | `compose-variables` | How-to | ${VAR:-default}, the .env file vs. env_file:, docker compose config to see the result. | `compose-env-interpolation` | L12 | ⬜ |
-| 8.5 | **Compose for development** | `compose-for-development` | How-to | compose.override.yaml, -f, profiles for extra tools, docker compose watch for live code changes. | `compose-profiles-and-overrides` | L12 | ⬜ |
-| 8.6 | **Project: the café app with Compose** | `project-cafe-compose` | Project | nginx serving the site and forwarding /api, the API, PostgreSQL with a volume and health check, settings in .env; one command to start it all. | *(new)* | L11, L12 | ⬜ |
+| 8.1 | **Docker Compose** | `docker-compose` | How-to | compose.yaml for web + api + db; docker compose up -d, ps, logs, down; the Compose Specification; version: is obsolete. | `compose-specification`, `compose-services-and-build`, `compose-up-and-down` | L11 | ✅ |
+| 8.2 | **Compose networks and volumes** | `compose-networks-and-volumes` | Concept | The project network and service names; named volumes in Compose; what down and down -v remove; publishing only the web port. | `compose-networking-dns`, `compose-named-volumes` | L11 | ✅ |
+| 8.3 | **Startup order and health checks** | `startup-order-and-health-checks` | Concept | depends_on starts containers in order but doesn't wait for ready; healthcheck and condition: service_healthy; the HEALTHCHECK instruction. | `compose-depends-on-health`, `healthcheck-instruction` | L12 | ✅ |
+| 8.4 | **Variables in Compose** | `compose-variables` | How-to | ${VAR:-default}, the .env file vs. env_file:, docker compose config to see the result. | `compose-env-interpolation` | L12 | ✅ |
+| 8.5 | **Compose for development** | `compose-for-development` | How-to | compose.override.yaml, -f, profiles for extra tools, docker compose watch for live code changes. | `compose-profiles-and-overrides` | L12 | ✅ |
+| 8.6 | **Project: the café app with Compose** | `project-cafe-compose` | Project | nginx serving the site and forwarding /api, the API, PostgreSQL with a volume and health check, settings in .env; one command to start it all. | *(new)* | L11, L12 | ✅ |
 
 ### 9. Image builds
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 25 written.
+**18 chapters, 59 lessons**, 31 written.

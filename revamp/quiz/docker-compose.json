@@ -1,0 +1,478 @@
+[
+ {
+  "id": "dc-01",
+  "topic": "docker-compose",
+  "lesson": "docker-compose",
+  "type": "single-choice",
+  "prompt": "What is the default name of a Compose file?",
+  "options": [
+   {
+    "id": "a",
+    "text": "docker.yaml"
+   },
+   {
+    "id": "b",
+    "text": "compose.yaml"
+   },
+   {
+    "id": "c",
+    "text": "Composefile"
+   },
+   {
+    "id": "d",
+    "text": "stack.yml"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Compose also accepts docker-compose.yaml and docker-compose.yml, and prefers compose.yaml if both exist."
+ },
+ {
+  "id": "dc-02",
+  "topic": "docker-compose",
+  "lesson": "docker-compose",
+  "type": "single-choice",
+  "prompt": "What does build: ./api in a service mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Pull the image called ./api"
+   },
+   {
+    "id": "b",
+    "text": "Build the service's image from the Dockerfile in the api folder"
+   },
+   {
+    "id": "c",
+    "text": "Mount the api folder"
+   },
+   {
+    "id": "d",
+    "text": "Run npm build"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A service uses either image (a ready-made image) or build (a folder with a Dockerfile)."
+ },
+ {
+  "id": "dc-03",
+  "topic": "docker-compose",
+  "lesson": "docker-compose",
+  "type": "single-choice",
+  "prompt": "You changed the API's code. Which command runs the new version?",
+  "options": [
+   {
+    "id": "a",
+    "text": "docker compose up -d"
+   },
+   {
+    "id": "b",
+    "text": "docker compose up -d --build"
+   },
+   {
+    "id": "c",
+    "text": "docker compose ps"
+   },
+   {
+    "id": "d",
+    "text": "docker compose logs"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Without --build, Compose reuses the image it built before."
+ },
+ {
+  "id": "dc-04",
+  "topic": "docker-compose",
+  "lesson": "docker-compose",
+  "type": "single-choice",
+  "prompt": "What does docker compose down remove by default?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Everything, including volumes"
+   },
+   {
+    "id": "b",
+    "text": "The services' containers and the networks Compose created"
+   },
+   {
+    "id": "c",
+    "text": "Only stopped containers"
+   },
+   {
+    "id": "d",
+    "text": "The images"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Named volumes stay unless you add -v."
+ },
+ {
+  "id": "dc-05",
+  "topic": "docker-compose",
+  "lesson": "compose-networks-and-volumes",
+  "type": "single-choice",
+  "prompt": "From the API container, what host name reaches the database service called db?",
+  "options": [
+   {
+    "id": "a",
+    "text": "localhost"
+   },
+   {
+    "id": "b",
+    "text": "db"
+   },
+   {
+    "id": "c",
+    "text": "cafe_default"
+   },
+   {
+    "id": "d",
+    "text": "127.0.0.1"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Each service registers its name with Docker's DNS on the project network."
+ },
+ {
+  "id": "dc-06",
+  "topic": "docker-compose",
+  "lesson": "compose-networks-and-volumes",
+  "type": "single-choice",
+  "prompt": "The db service publishes \"5433:5432\". Which port does the API use?",
+  "options": [
+   {
+    "id": "a",
+    "text": "5433"
+   },
+   {
+    "id": "b",
+    "text": "5432"
+   },
+   {
+    "id": "c",
+    "text": "Either"
+   },
+   {
+    "id": "d",
+    "text": "Neither"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Service-to-service traffic uses the container port; the host port is only for access from outside."
+ },
+ {
+  "id": "dc-07",
+  "topic": "docker-compose",
+  "lesson": "compose-networks-and-volumes",
+  "type": "single-choice",
+  "prompt": "web is on front, db only on back. What can web do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Reach db directly"
+   },
+   {
+    "id": "b",
+    "text": "Not reach db at all"
+   },
+   {
+    "id": "c",
+    "text": "Reach db only by IP"
+   },
+   {
+    "id": "d",
+    "text": "Reach db through its volume"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A service joins only the networks it lists; containers on different networks can't reach each other."
+ },
+ {
+  "id": "dc-08",
+  "topic": "docker-compose",
+  "lesson": "startup-order-and-health-checks",
+  "type": "single-choice",
+  "prompt": "With depends_on: [db] (short form), when does the API start?",
+  "options": [
+   {
+    "id": "a",
+    "text": "When PostgreSQL accepts connections"
+   },
+   {
+    "id": "b",
+    "text": "After the db container has started, ready or not"
+   },
+   {
+    "id": "c",
+    "text": "After db passes its health check"
+   },
+   {
+    "id": "d",
+    "text": "Only when you start it by hand"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The short form only orders starts. Use condition: service_healthy to wait for ready."
+ },
+ {
+  "id": "dc-09",
+  "topic": "docker-compose",
+  "lesson": "startup-order-and-health-checks",
+  "type": "match-pair",
+  "prompt": "Match each depends_on condition to what it waits for.",
+  "pairs": [
+   {
+    "left": "service_started",
+    "right": "The dependency has been started"
+   },
+   {
+    "left": "service_healthy",
+    "right": "The dependency passes its health check"
+   },
+   {
+    "left": "service_completed_successfully",
+    "right": "The dependency has run and exited with code 0"
+   }
+  ],
+  "explanation": "service_completed_successfully suits one-off jobs that prepare something and exit."
+ },
+ {
+  "id": "dc-10",
+  "topic": "docker-compose",
+  "lesson": "startup-order-and-health-checks",
+  "type": "single-choice",
+  "prompt": "A health check command exits with code 1. What does that mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Healthy"
+   },
+   {
+    "id": "b",
+    "text": "A failed check"
+   },
+   {
+    "id": "c",
+    "text": "The container stops at once"
+   },
+   {
+    "id": "d",
+    "text": "The check is skipped"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Exit code 0 is healthy; anything else is a failure. After retries failures in a row the container is unhealthy."
+ },
+ {
+  "id": "dc-11",
+  "topic": "docker-compose",
+  "lesson": "compose-variables",
+  "type": "single-choice",
+  "prompt": "compose.yaml contains ${DB_PASSWORD:?Set DB_PASSWORD in .env} and the variable isn't set. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The password is empty"
+   },
+   {
+    "id": "b",
+    "text": "Compose stops with the message"
+   },
+   {
+    "id": "c",
+    "text": "Compose uses a random password"
+   },
+   {
+    "id": "d",
+    "text": "The database starts without a password"
+   }
+  ],
+  "answer": "b",
+  "explanation": ":? turns a missing value into an error. Plain ${VAR} would silently become empty."
+ },
+ {
+  "id": "dc-12",
+  "topic": "docker-compose",
+  "lesson": "compose-variables",
+  "type": "single-choice",
+  "prompt": "You put API_KEY=abc in .env. Does the api container see API_KEY?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes, always"
+   },
+   {
+    "id": "b",
+    "text": "Only if the Compose file passes it with environment or env_file"
+   },
+   {
+    "id": "c",
+    "text": "Only after a rebuild"
+   },
+   {
+    "id": "d",
+    "text": "Only in production"
+   }
+  ],
+  "answer": "b",
+  "explanation": ".env fills ${...} in the Compose file; containers get variables through environment or env_file."
+ },
+ {
+  "id": "dc-13",
+  "topic": "docker-compose",
+  "lesson": "compose-variables",
+  "type": "single-choice",
+  "prompt": "Which command shows the Compose file with every variable filled in?",
+  "options": [
+   {
+    "id": "a",
+    "text": "docker compose ps"
+   },
+   {
+    "id": "b",
+    "text": "docker compose config"
+   },
+   {
+    "id": "c",
+    "text": "docker compose logs"
+   },
+   {
+    "id": "d",
+    "text": "docker compose env"
+   }
+  ],
+  "answer": "b",
+  "explanation": "config prints the resolved application before anything starts."
+ },
+ {
+  "id": "dc-14",
+  "topic": "docker-compose",
+  "lesson": "compose-for-development",
+  "type": "single-choice",
+  "prompt": "Which file does docker compose up read automatically next to compose.yaml?",
+  "options": [
+   {
+    "id": "a",
+    "text": "compose.dev.yaml"
+   },
+   {
+    "id": "b",
+    "text": "compose.override.yaml"
+   },
+   {
+    "id": "c",
+    "text": ".env.yaml"
+   },
+   {
+    "id": "d",
+    "text": "docker-compose.local.yml"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The override file is merged on top; with -f you choose the files yourself."
+ },
+ {
+  "id": "dc-15",
+  "topic": "docker-compose",
+  "lesson": "compose-for-development",
+  "type": "single-choice",
+  "prompt": "Adminer has profiles: [tools]. When does it start?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Always"
+   },
+   {
+    "id": "b",
+    "text": "Only with --profile tools or COMPOSE_PROFILES=tools"
+   },
+   {
+    "id": "c",
+    "text": "Never"
+   },
+   {
+    "id": "d",
+    "text": "Only in production"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Services without a profiles attribute are always enabled; others need their profile."
+ },
+ {
+  "id": "dc-16",
+  "topic": "docker-compose",
+  "lesson": "compose-for-development",
+  "type": "match-pair",
+  "prompt": "Match each watch action to what happens on a change.",
+  "pairs": [
+   {
+    "left": "sync",
+    "right": "Copies the file into the running container"
+   },
+   {
+    "left": "sync+restart",
+    "right": "Copies it, then restarts the container"
+   },
+   {
+    "left": "rebuild",
+    "right": "Rebuilds the image and replaces the container"
+   }
+  ],
+  "explanation": "The café's API reads server.js only at start-up, so it uses sync+restart."
+ },
+ {
+  "id": "dc-17",
+  "topic": "docker-compose",
+  "lesson": "project-cafe-compose",
+  "type": "single-choice",
+  "prompt": "In the project, how does the browser reach the API?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Through a published port 3000"
+   },
+   {
+    "id": "b",
+    "text": "Through nginx, which forwards /api/ to the api service"
+   },
+   {
+    "id": "c",
+    "text": "Directly to the db"
+   },
+   {
+    "id": "d",
+    "text": "It can't"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Only web publishes a port; nginx forwards /api/ to api:3000."
+ },
+ {
+  "id": "dc-18",
+  "topic": "docker-compose",
+  "lesson": "project-cafe-compose",
+  "type": "single-choice",
+  "prompt": "You run docker compose down and up again. Does init.sql run a second time?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes, every start"
+   },
+   {
+    "id": "b",
+    "text": "No; it runs only when the data folder is empty"
+   },
+   {
+    "id": "c",
+    "text": "Only with --build"
+   },
+   {
+    "id": "d",
+    "text": "Only if .env changed"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The postgres image runs init scripts only on a first start with an empty data directory."
+ }
+]

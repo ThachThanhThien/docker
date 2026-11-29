@@ -82,6 +82,21 @@
     "definedIn": "docker-engine-and-desktop"
   },
   {
+    "term": "Compose Specification",
+    "aliases": [],
+    "definition": "The open standard that defines the format of Compose files.",
+    "definedIn": "docker-compose"
+  },
+  {
+    "term": "compose.yaml",
+    "aliases": [
+      "Compose file",
+      "docker-compose.yml"
+    ],
+    "definition": "The file that describes an app's services, networks and volumes for Compose.",
+    "definedIn": "docker-compose"
+  },
+  {
     "term": "container",
     "aliases": [
       "containers"
@@ -153,6 +168,14 @@
     ],
     "definition": "The set of requests programs can send to the Docker daemon.",
     "definedIn": "docker-engine-and-desktop"
+  },
+  {
+    "term": "Docker Compose",
+    "aliases": [
+      "Compose"
+    ],
+    "definition": "A tool for defining and running multi-container applications from one file.",
+    "definedIn": "docker-compose"
   },
   {
     "term": "Docker Desktop",
@@ -235,6 +258,25 @@
     "definedIn": "cmd-and-entrypoint"
   },
   {
+    "term": "health check",
+    "aliases": [
+      "health checks",
+      "healthcheck",
+      "HEALTHCHECK"
+    ],
+    "definition": "A command Docker runs regularly in a container; exit code 0 means healthy.",
+    "definedIn": "startup-order-and-health-checks"
+  },
+  {
+    "term": "health status",
+    "aliases": [
+      "healthy",
+      "unhealthy"
+    ],
+    "definition": "A container's health: starting, healthy or unhealthy.",
+    "definedIn": "startup-order-and-health-checks"
+  },
+  {
     "term": "host",
     "aliases": [
       "Docker host"
@@ -272,6 +314,12 @@
     ],
     "definition": "One line of a Dockerfile, such as FROM, COPY or CMD, followed by its arguments.",
     "definedIn": "dockerfiles"
+  },
+  {
+    "term": "interpolation",
+    "aliases": [],
+    "definition": "Replacing ${VAR} in a Compose file with a variable's value when Compose reads it.",
+    "definedIn": "compose-variables"
   },
   {
     "term": "IP address",
@@ -355,6 +403,14 @@
     "definedIn": "docker-run"
   },
   {
+    "term": "override file",
+    "aliases": [
+      "compose.override.yaml"
+    ],
+    "definition": "A Compose file merged automatically on top of compose.yaml, for developer-only settings.",
+    "definedIn": "compose-for-development"
+  },
+  {
     "term": "PID 1",
     "aliases": [],
     "definition": "The process id of a container's main program. PID 1 ignores signals it has no handler for.",
@@ -385,6 +441,22 @@
     ],
     "definition": "A program that is running.",
     "definedIn": "containers"
+  },
+  {
+    "term": "profile",
+    "aliases": [
+      "profiles"
+    ],
+    "definition": "A label that makes a Compose service start only when that profile is active.",
+    "definedIn": "compose-for-development"
+  },
+  {
+    "term": "project",
+    "aliases": [
+      "project name"
+    ],
+    "definition": "One Compose app; its name comes from the folder unless set with name: or --project-name.",
+    "definedIn": "compose-networks-and-volumes"
   },
   {
     "term": "prune",
@@ -432,12 +504,28 @@
     "definedIn": "tags-and-digests"
   },
   {
+    "term": "reverse proxy",
+    "aliases": [
+      "proxy"
+    ],
+    "definition": "A server, here nginx, that receives requests and forwards them to another service.",
+    "definedIn": "project-cafe-compose"
+  },
+  {
     "term": "root",
     "aliases": [
       "root user"
     ],
     "definition": "The all-powerful Linux user, UID 0. Containers run as root by default.",
     "definedIn": "volume-permission-denied"
+  },
+  {
+    "term": "service",
+    "aliases": [
+      "services"
+    ],
+    "definition": "One part of a Compose app, run as one or more containers from the same image.",
+    "definedIn": "docker-compose"
   },
   {
     "term": "shell",
@@ -539,6 +627,15 @@
     "definedIn": "volumes"
   },
   {
+    "term": "watch",
+    "aliases": [
+      "Compose Watch",
+      "develop.watch"
+    ],
+    "definition": "A Compose feature that syncs files into containers, restarts or rebuilds them when files change.",
+    "definedIn": "compose-for-development"
+  },
+  {
     "term": "writable layer",
     "aliases": [
       "container layer"
@@ -554,5 +651,11 @@
     ],
     "definition": "A Windows feature that runs a real Linux kernel. Docker Desktop on Windows normally uses it to run Linux containers.",
     "definedIn": "containers-and-virtual-machines"
+  },
+  {
+    "term": "YAML",
+    "aliases": [],
+    "definition": "A plain-text format where indentation with spaces shows structure; Compose files use it.",
+    "definedIn": "docker-compose"
   }
 ]
