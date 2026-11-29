@@ -914,5 +914,367 @@
       "d"
     ],
     "explanation": "All four work on a running container. Of them, only docker exec needs the container to be running."
+  },
+  {
+    "id": "im-01",
+    "topic": "images",
+    "lesson": "images-and-layers",
+    "type": "single-choice",
+    "prompt": "What is an image made of?",
+    "options": [
+      {
+        "id": "a",
+        "text": "One big compressed file"
+      },
+      {
+        "id": "b",
+        "text": "A stack of read-only layers plus settings such as the start command"
+      },
+      {
+        "id": "c",
+        "text": "A running process"
+      },
+      {
+        "id": "d",
+        "text": "A virtual machine's disk"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Each layer is one set of file changes; settings such as CMD add no files."
+  },
+  {
+    "id": "im-02",
+    "topic": "images",
+    "lesson": "images-and-layers",
+    "type": "single-choice",
+    "prompt": "Two of the café's images are built FROM node:26-slim. How often are the Node.js layers stored on disk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Twice, once per image"
+      },
+      {
+        "id": "b",
+        "text": "Once; identical layers are shared"
+      },
+      {
+        "id": "c",
+        "text": "Never; they are downloaded each time"
+      },
+      {
+        "id": "d",
+        "text": "Once per container"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Layers are identified by their content, so identical layers are stored once and shared."
+  },
+  {
+    "id": "im-03",
+    "topic": "images",
+    "lesson": "images-and-layers",
+    "type": "ordering",
+    "prompt": "A container changes a file that comes from the image. Put the steps in order.",
+    "items": [
+      {
+        "id": "a",
+        "text": "The container asks to change the file"
+      },
+      {
+        "id": "b",
+        "text": "Docker copies the file up into the container's writable layer"
+      },
+      {
+        "id": "c",
+        "text": "The copy is changed; the image layer stays as it was"
+      },
+      {
+        "id": "d",
+        "text": "From now on the container sees only its own copy"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "explanation": "This is copy-on-write: only the first change copies the file."
+  },
+  {
+    "id": "im-04",
+    "topic": "images",
+    "lesson": "images-and-layers",
+    "type": "single-choice",
+    "prompt": "What happens to a container's writable layer when you run docker rm?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is merged into the image"
+      },
+      {
+        "id": "b",
+        "text": "It is deleted"
+      },
+      {
+        "id": "c",
+        "text": "It is kept as a volume"
+      },
+      {
+        "id": "d",
+        "text": "It is pushed to Docker Hub"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The writable layer belongs to the container and is deleted with it."
+  },
+  {
+    "id": "im-05",
+    "topic": "images",
+    "lesson": "images-and-layers",
+    "type": "single-choice",
+    "prompt": "In docker image history, what does a row with size 0B mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The step failed"
+      },
+      {
+        "id": "b",
+        "text": "The step only changed settings, such as the start command"
+      },
+      {
+        "id": "c",
+        "text": "The layer was deleted"
+      },
+      {
+        "id": "d",
+        "text": "The layer is missing"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Steps that change no files are metadata-only and add 0B."
+  },
+  {
+    "id": "im-06",
+    "topic": "images",
+    "lesson": "tags-and-digests",
+    "type": "fill-blank",
+    "prompt": "When you type nginx, Docker reads it as docker.io/library/nginx:___ .",
+    "answer": [
+      "latest"
+    ],
+    "explanation": "Docker fills in Docker Hub as the registry, library as the namespace and latest as the tag."
+  },
+  {
+    "id": "im-07",
+    "topic": "images",
+    "lesson": "tags-and-digests",
+    "type": "single-choice",
+    "prompt": "Which statement about the tag latest is true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It always points to the newest version"
+      },
+      {
+        "id": "b",
+        "text": "It is just the default tag and doesn't have to be the newest image"
+      },
+      {
+        "id": "c",
+        "text": "It is updated automatically by Docker Hub"
+      },
+      {
+        "id": "d",
+        "text": "It can't be used for your own images"
+      }
+    ],
+    "answer": "b",
+    "explanation": "latest is only the tag Docker uses when you don't give one."
+  },
+  {
+    "id": "im-08",
+    "topic": "images",
+    "lesson": "tags-and-digests",
+    "type": "single-choice",
+    "prompt": "The café wants every deploy to use exactly the same base image, even next year. What should FROM use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "node:latest"
+      },
+      {
+        "id": "b",
+        "text": "node:26-slim"
+      },
+      {
+        "id": "c",
+        "text": "node@sha256:<digest>"
+      },
+      {
+        "id": "d",
+        "text": "node"
+      }
+    ],
+    "answer": "c",
+    "explanation": "A digest identifies one exact image and can't be moved. Tags can move to newer images."
+  },
+  {
+    "id": "im-09",
+    "topic": "images",
+    "lesson": "tags-and-digests",
+    "type": "single-choice",
+    "prompt": "The same Dockerfile, unchanged, builds an image with a newer Node.js today than last month. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Docker changed the Dockerfile"
+      },
+      {
+        "id": "b",
+        "text": "The tag in FROM was moved to a newer image"
+      },
+      {
+        "id": "c",
+        "text": "The build cache is broken"
+      },
+      {
+        "id": "d",
+        "text": "Digests change every month"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Tags such as 26-slim are moved when a new release comes out. Image tags are mutable."
+  },
+  {
+    "id": "im-10",
+    "topic": "images",
+    "lesson": "tags-and-digests",
+    "type": "single-choice",
+    "prompt": "A teammate on an Apple-chip Mac and you on an Intel laptop both pull node:26-slim. What do you each get?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The same Intel image, which fails on the Mac"
+      },
+      {
+        "id": "b",
+        "text": "The variant for each computer's platform"
+      },
+      {
+        "id": "c",
+        "text": "An error, because the tag holds only one platform"
+      },
+      {
+        "id": "d",
+        "text": "Nothing until you pass --platform"
+      }
+    ],
+    "answer": "b",
+    "explanation": "One tag can hold variants for several platforms, and Docker picks the one that matches the computer."
+  },
+  {
+    "id": "im-11",
+    "topic": "images",
+    "lesson": "docker-hub",
+    "type": "match-pair",
+    "prompt": "Match each Docker Hub badge to who publishes the image.",
+    "pairs": [
+      {
+        "left": "Docker Official Image",
+        "right": "A curated set maintained with Docker"
+      },
+      {
+        "left": "Verified Publisher",
+        "right": "A commercial company verified by Docker"
+      },
+      {
+        "left": "Sponsored OSS",
+        "right": "An open-source project sponsored by Docker"
+      }
+    ],
+    "explanation": "Images without a badge haven't been vouched for by anyone."
+  },
+  {
+    "id": "im-12",
+    "topic": "images",
+    "lesson": "docker-hub",
+    "type": "single-choice",
+    "prompt": "Ten developers behind one office router pull images without signing in. What limit do they share?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Unlimited"
+      },
+      {
+        "id": "b",
+        "text": "100 pulls per 6 hours for the whole address"
+      },
+      {
+        "id": "c",
+        "text": "100 pulls each per 6 hours"
+      },
+      {
+        "id": "d",
+        "text": "200 pulls per hour"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Unauthenticated limits count per IP address, so everyone behind one router shares them. Signing in gives 200 per account."
+  },
+  {
+    "id": "im-13",
+    "topic": "images",
+    "lesson": "disk-space",
+    "type": "single-choice",
+    "prompt": "What does docker image prune remove by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every image"
+      },
+      {
+        "id": "b",
+        "text": "Dangling images: untagged images no container uses"
+      },
+      {
+        "id": "c",
+        "text": "Images older than a week"
+      },
+      {
+        "id": "d",
+        "text": "Images on Docker Hub"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Add -a to remove every image no container uses."
+  },
+  {
+    "id": "im-14",
+    "topic": "images",
+    "lesson": "disk-space",
+    "type": "single-choice",
+    "prompt": "You run docker system prune. What happens to the café's database volume?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is deleted"
+      },
+      {
+        "id": "b",
+        "text": "It is kept; volumes aren't pruned unless you add --volumes"
+      },
+      {
+        "id": "c",
+        "text": "It is emptied"
+      },
+      {
+        "id": "d",
+        "text": "It is moved to the build cache"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Volumes are left out of system prune on purpose."
   }
 ]

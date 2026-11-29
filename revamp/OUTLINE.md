@@ -43,9 +43,9 @@ _What an image is made of, how it is named, where it comes from, and the disk sp
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
 | 4.1 | **Images and layers** | `images-and-layers` | Concept | An image = read-only layers plus settings; layers shared between images; each container's thin writable layer (stepped diagram); docker image history. | `image-layers` | L3 | ✅ |
-| 4.2 | **Tags and digests** | `tags-and-digests` | Concept | name:tag, why latest is just a name, digests pin one exact image, pulling by digest; one tag for several platforms in brief. | `tags-and-digests`, `pulling-and-inspecting-images` | L3 | ⬜ |
-| 4.3 | **Docker Hub** | `docker-hub` | Concept | Registries; Docker Official Images and verified publishers; pull limits; how to choose an image: official, maintained, small. | `docker-hub` | L3 | ⬜ |
-| 4.4 | **Disk space** | `disk-space` | How-to | What fills the disk; docker system df; each prune command and what it deletes (volumes only when asked). | `clean-system-prune` | L4 | ⬜ |
+| 4.2 | **Tags and digests** | `tags-and-digests` | Concept | name:tag, why latest is just a name, digests pin one exact image, pulling by digest; one tag for several platforms in brief. | `tags-and-digests`, `pulling-and-inspecting-images` | L3 | ✅ |
+| 4.3 | **Docker Hub** | `docker-hub` | Concept | Registries; Docker Official Images and verified publishers; pull limits; how to choose an image: official, maintained, small. | `docker-hub` | L3 | ✅ |
+| 4.4 | **Disk space** | `disk-space` | How-to | What fills the disk; docker system df; each prune command and what it deletes (volumes only when asked). | `clean-system-prune` | L4 | ✅ |
 
 ### 5. Dockerfiles
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 10 written.
+**18 chapters, 59 lessons**, 13 written.

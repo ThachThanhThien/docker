@@ -1,0 +1,101 @@
+[
+ {
+  "term": "layer",
+  "aliases": [
+   "layers",
+   "image layer"
+  ],
+  "definition": "One set of changes to the file system, such as files added or changed. An image is a stack of read-only layers.",
+  "definedIn": "images-and-layers"
+ },
+ {
+  "term": "writable layer",
+  "aliases": [
+   "container layer"
+  ],
+  "definition": "The thin layer Docker adds on top of an image for each container. It holds everything the container writes and is deleted with the container.",
+  "definedIn": "images-and-layers"
+ },
+ {
+  "term": "copy-on-write",
+  "aliases": [],
+  "definition": "The way a container changes a file from an image: the file is first copied into the container's writable layer, then changed there.",
+  "definedIn": "images-and-layers"
+ },
+ {
+  "term": "tag",
+  "aliases": [
+   "tags"
+  ],
+  "definition": "A movable label for one image in a repository, such as 26-slim or latest.",
+  "definedIn": "tags-and-digests"
+ },
+ {
+  "term": "digest",
+  "aliases": [
+   "digests",
+   "sha256"
+  ],
+  "definition": "A checksum of an image's content that identifies exactly one image and never changes.",
+  "definedIn": "tags-and-digests"
+ },
+ {
+  "term": "repository",
+  "aliases": [
+   "repositories"
+  ],
+  "definition": "A collection of images with the same name, such as every version of node, labelled with tags.",
+  "definedIn": "tags-and-digests"
+ },
+ {
+  "term": "namespace",
+  "aliases": [
+   "library"
+  ],
+  "definition": "The owner part of an image name. Docker Official Images use the namespace library.",
+  "definedIn": "tags-and-digests"
+ },
+ {
+  "term": "platform",
+  "aliases": [
+   "platforms",
+   "amd64",
+   "arm64"
+  ],
+  "definition": "A kind of processor and operating system an image is built for, such as linux/amd64 or linux/arm64.",
+  "definedIn": "tags-and-digests"
+ },
+ {
+  "term": "Docker Official Images",
+  "aliases": [
+   "Docker Official Image",
+   "official image",
+   "official images"
+  ],
+  "definition": "A curated set of images on Docker Hub, maintained with Docker and regularly updated.",
+  "definedIn": "docker-hub"
+ },
+ {
+  "term": "dangling image",
+  "aliases": [
+   "dangling images"
+  ],
+  "definition": "An image without a tag that no container uses, often left behind by a rebuild.",
+  "definedIn": "disk-space"
+ },
+ {
+  "term": "prune",
+  "aliases": [
+   "pruning",
+   "prunes"
+  ],
+  "definition": "To remove everything of one kind that isn't in use, such as stopped containers or unused images.",
+  "definedIn": "disk-space"
+ },
+ {
+  "term": "build cache",
+  "aliases": [],
+  "definition": "Steps of earlier builds that Docker keeps so it can reuse them and build faster.",
+  "definedIn": "disk-space"
+ }
+]
