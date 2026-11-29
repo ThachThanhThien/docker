@@ -78,30 +78,29 @@
     ]
   },
   "home": {
-    "badge": "Docker Engine 29.10 & Compose 5.8",
+    "badge": "Rebuilt as a clear path for beginners",
     "headline": [
-      "Learn Docker and DevOps ",
-      "step by step",
-      "."
+      "Learn ",
+      "Docker and DevOps",
+      " one clear step at a time."
     ],
     "searchExamples": [
       "Dockerfile",
       "compose.yaml",
-      "multi-stage"
+      "Volume"
     ],
-    "featuredLesson": "images-and-layers",
+    "featuredLesson": "dockerfiles",
     "featuredCode": {
       "lang": "docker",
-      "code": "FROM alpine:3.20\nRUN apk add --no-cache nodejs\nWORKDIR /app\nCOPY package.json ./\nRUN npm install --omit=dev\nCOPY src/ ./src/\nUSER node\nCMD [\"node\", \"src/index.js\"]"
+      "code": "FROM node:26-slim\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN npm ci\nCOPY server.js ./\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]"
     },
     "quizPreview": {
-      "topic": "foundations",
-      "prompt": "What is the primary difference between a container and a virtual machine?",
+      "topic": "Docker Compose",
+      "prompt": "With depends_on: [db] (short form), when does the API start?",
       "options": [
-        "A container runs a complete guest operating system and kernel",
-        "A container shares the host kernel as an isolated process",
-        "A container requires dedicated hypervisor hardware virtualization",
-        "A virtual machine cannot run Linux operating systems"
+        "When PostgreSQL accepts connections",
+        "After the db container has started, ready or not",
+        "After db passes its health check"
       ],
       "selected": 1
     }

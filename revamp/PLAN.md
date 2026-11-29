@@ -438,7 +438,13 @@ lessons are based on the **official documentation**, not on runs on this machine
   with `pg` secret-file password, JSON logs and `@prometheus-io/client` 0.16.1 metrics run with
   local Node. Findings: `prom-client` is deprecated in favour of `@prometheus-io/client`; `pg` has no
   `*_FILE` support, so the API reads the secret file itself.
-- **Next:** step 6 (home copy in `course.json`: badge, featured lesson/code, quiz preview; README;
+- **Steps 6–7 done** (2026-11-29): home copy (featured lesson 5.1 with its Dockerfile, Compose quiz
+  preview, new headline), README, guided authoring contract in `prompts/` (old study-pathway prompt
+  removed). Checked on the dev server: all 24 old React URLs (5 open a lesson with the same slug, 19 go
+  to `/lessons?from=`), all 96 bite URLs open the expected new lesson, bite progress moves to the new
+  slugs keeping dates, old React progress (`docker-learning-progress`) imports. Only step 8 (publish)
+  is left.
+- **Was next:** step 6 (home copy in `course.json`: badge, featured lesson/code, quiz preview; README;
   guided authoring prompt replacing the React-era prompts), step 7 ⏸ (old URL and progress
   checks), step 8 ⏸ (publish, including merging the shell branch below first).
 - **Shell change needed:** a code block's file tab needed a file extension, so `# Dockerfile` got
