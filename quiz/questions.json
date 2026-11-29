@@ -2863,5 +2863,441 @@
     ],
     "answer": "b",
     "explanation": "The postgres image runs init scripts only on a first start with an empty data directory."
+  },
+  {
+    "id": "ib-01",
+    "topic": "image-builds",
+    "lesson": "layer-caching",
+    "type": "single-choice",
+    "prompt": "A Dockerfile copies everything with COPY . . and then runs npm ci. You change server.js. What happens on rebuild?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only COPY runs again"
+      },
+      {
+        "id": "b",
+        "text": "COPY misses, so npm ci and every later step run again"
+      },
+      {
+        "id": "c",
+        "text": "Nothing is rebuilt"
+      },
+      {
+        "id": "d",
+        "text": "Only npm ci runs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "After the first cache miss, every later step runs again. Copy the package files and install before copying the code."
+  },
+  {
+    "id": "ib-02",
+    "topic": "image-builds",
+    "lesson": "layer-caching",
+    "type": "single-choice",
+    "prompt": "How does Docker decide whether a RUN step is a cache hit?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It runs the command and compares the result"
+      },
+      {
+        "id": "b",
+        "text": "It compares the command text, after the steps before it were hits"
+      },
+      {
+        "id": "c",
+        "text": "It checks the internet for updates"
+      },
+      {
+        "id": "d",
+        "text": "RUN steps are never cached"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Only the command string is used to find a match."
+  },
+  {
+    "id": "ib-03",
+    "topic": "image-builds",
+    "lesson": "layer-caching",
+    "type": "ordering",
+    "prompt": "Order the café API's Dockerfile steps for the fastest rebuilds.",
+    "items": [
+      {
+        "id": "a",
+        "text": "FROM node:26-slim"
+      },
+      {
+        "id": "b",
+        "text": "COPY package.json package-lock.json ./"
+      },
+      {
+        "id": "c",
+        "text": "RUN npm ci"
+      },
+      {
+        "id": "d",
+        "text": "COPY server.js ./"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "explanation": "Order instructions from less frequently changed to more frequently changed."
+  },
+  {
+    "id": "ib-04",
+    "topic": "image-builds",
+    "lesson": "layer-caching",
+    "type": "single-choice",
+    "prompt": "Why combine apt-get update and apt-get install in one RUN?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It looks tidier"
+      },
+      {
+        "id": "b",
+        "text": "A separate update step stays cached and later installs use an old package list"
+      },
+      {
+        "id": "c",
+        "text": "apt-get requires it"
+      },
+      {
+        "id": "d",
+        "text": "It makes the image larger"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Changing the install line then changes the whole command, so the update runs again: cache busting."
+  },
+  {
+    "id": "ib-05",
+    "topic": "image-builds",
+    "lesson": "layer-caching",
+    "type": "single-choice",
+    "prompt": "Which option makes Docker download a newer version of the base image?",
+    "options": [
+      {
+        "id": "a",
+        "text": "--no-cache"
+      },
+      {
+        "id": "b",
+        "text": "--pull"
+      },
+      {
+        "id": "c",
+        "text": "--target"
+      },
+      {
+        "id": "d",
+        "text": "--platform"
+      }
+    ],
+    "answer": "b",
+    "explanation": "--pull checks for a newer base image; --no-cache rebuilds every layer."
+  },
+  {
+    "id": "ib-06",
+    "topic": "image-builds",
+    "lesson": "multi-stage-builds",
+    "type": "single-choice",
+    "prompt": "In a multi-stage Dockerfile, which stage becomes the image when you build without --target?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The first"
+      },
+      {
+        "id": "b",
+        "text": "The last"
+      },
+      {
+        "id": "c",
+        "text": "The one named final"
+      },
+      {
+        "id": "d",
+        "text": "All of them"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without --target, Docker builds the last stage."
+  },
+  {
+    "id": "ib-07",
+    "topic": "image-builds",
+    "lesson": "multi-stage-builds",
+    "type": "single-choice",
+    "prompt": "The runtime stage starts FROM base, and the test stage also starts FROM base. Does docker build . run the tests?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, every stage runs"
+      },
+      {
+        "id": "b",
+        "text": "No, BuildKit only builds the stages the target depends on"
+      },
+      {
+        "id": "c",
+        "text": "Only if tests changed"
+      },
+      {
+        "id": "d",
+        "text": "Only on Linux"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Run the tests explicitly with docker build --target test."
+  },
+  {
+    "id": "ib-08",
+    "topic": "image-builds",
+    "lesson": "multi-stage-builds",
+    "type": "single-choice",
+    "prompt": "What does COPY --from=build /app/dist /usr/share/nginx/html do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Copies from the build context"
+      },
+      {
+        "id": "b",
+        "text": "Copies the built files out of the stage named build"
+      },
+      {
+        "id": "c",
+        "text": "Downloads from Docker Hub"
+      },
+      {
+        "id": "d",
+        "text": "Mounts a volume"
+      }
+    ],
+    "answer": "b",
+    "explanation": "--from takes files from another stage, or from another image."
+  },
+  {
+    "id": "ib-09",
+    "topic": "image-builds",
+    "lesson": "base-images",
+    "type": "match-pair",
+    "prompt": "Match each base image to a good use.",
+    "pairs": [
+      {
+        "left": "node:26",
+        "right": "Most compatible; when in doubt"
+      },
+      {
+        "left": "node:26-slim",
+        "right": "Only Node.js deployed, smaller image"
+      },
+      {
+        "left": "node:26-alpine",
+        "right": "Smallest, if you test it well"
+      },
+      {
+        "left": "scratch",
+        "right": "A single self-contained binary"
+      }
+    ],
+    "explanation": "Pick the smallest image that still runs your app reliably."
+  },
+  {
+    "id": "ib-10",
+    "topic": "image-builds",
+    "lesson": "base-images",
+    "type": "single-choice",
+    "prompt": "Why can software behave differently on Alpine images?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Alpine has no kernel"
+      },
+      {
+        "id": "b",
+        "text": "Alpine uses musl instead of glibc as its C library"
+      },
+      {
+        "id": "c",
+        "text": "Alpine images are always outdated"
+      },
+      {
+        "id": "d",
+        "text": "Alpine doesn't support Node.js"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The node image's page warns that some software runs into problems because of musl."
+  },
+  {
+    "id": "ib-11",
+    "topic": "image-builds",
+    "lesson": "base-images",
+    "type": "single-choice",
+    "prompt": "What is a distroless image?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An empty image"
+      },
+      {
+        "id": "b",
+        "text": "A language runtime and its libraries without a shell or package manager"
+      },
+      {
+        "id": "c",
+        "text": "An image without layers"
+      },
+      {
+        "id": "d",
+        "text": "A Windows image"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Less inside means less to attack, but no shell for debugging."
+  },
+  {
+    "id": "ib-12",
+    "topic": "image-builds",
+    "lesson": "buildkit",
+    "type": "single-choice",
+    "prompt": "What does RUN --mount=type=cache,target=/root/.npm npm ci do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Puts node_modules from the last build into the image"
+      },
+      {
+        "id": "b",
+        "text": "Keeps npm's download cache between builds without adding it to the image"
+      },
+      {
+        "id": "c",
+        "text": "Disables the cache"
+      },
+      {
+        "id": "d",
+        "text": "Mounts the host's npm folder"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The cache folder persists between builds but never enters a layer."
+  },
+  {
+    "id": "ib-13",
+    "topic": "image-builds",
+    "lesson": "buildkit",
+    "type": "single-choice",
+    "prompt": "Which command lists your builders and the platforms they support?",
+    "options": [
+      {
+        "id": "a",
+        "text": "docker builder ps"
+      },
+      {
+        "id": "b",
+        "text": "docker buildx ls"
+      },
+      {
+        "id": "c",
+        "text": "docker images"
+      },
+      {
+        "id": "d",
+        "text": "docker info --builders"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The selected builder is marked with *."
+  },
+  {
+    "id": "ib-14",
+    "topic": "image-builds",
+    "lesson": "multi-platform-images",
+    "type": "single-choice",
+    "prompt": "A developer builds cafe-api on a Mac with an Apple chip and the amd64 server can't run it. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The tag is wrong"
+      },
+      {
+        "id": "b",
+        "text": "The image was built for arm64 only"
+      },
+      {
+        "id": "c",
+        "text": "Docker Desktop is required on servers"
+      },
+      {
+        "id": "d",
+        "text": "The server needs Alpine"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An image is built for one platform unless you ask for more with --platform."
+  },
+  {
+    "id": "ib-15",
+    "topic": "image-builds",
+    "lesson": "multi-platform-images",
+    "type": "single-choice",
+    "prompt": "What does a multi-platform image's manifest list do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lists the files in the image"
+      },
+      {
+        "id": "b",
+        "text": "Points to one image per platform under a single name"
+      },
+      {
+        "id": "c",
+        "text": "Stores passwords"
+      },
+      {
+        "id": "d",
+        "text": "Lists the layers' sizes"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Docker picks the variant that matches the host's architecture."
+  },
+  {
+    "id": "ib-16",
+    "topic": "image-builds",
+    "lesson": "multi-platform-images",
+    "type": "single-choice",
+    "prompt": "Which strategy needs no extra machines but can be much slower?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Native nodes"
+      },
+      {
+        "id": "b",
+        "text": "Emulation with QEMU"
+      },
+      {
+        "id": "c",
+        "text": "Cross-compilation"
+      },
+      {
+        "id": "d",
+        "text": "Distroless"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Emulation runs the other processor's programs in software."
   }
 ]

@@ -1,0 +1,94 @@
+[
+ {
+  "term": "cache hit",
+  "aliases": [
+   "cache miss",
+   "cache hits"
+  ],
+  "definition": "A cache hit reuses a build step's stored result; a cache miss runs the step again.",
+  "definedIn": "layer-caching"
+ },
+ {
+  "term": "cache busting",
+  "aliases": [],
+  "definition": "Writing a RUN step so a change forces related steps, such as apt-get update, to run again.",
+  "definedIn": "layer-caching"
+ },
+ {
+  "term": "multi-stage build",
+  "aliases": [
+   "multi-stage builds",
+   "stage",
+   "stages"
+  ],
+  "definition": "A Dockerfile with several FROM lines; each starts a stage, and the last stage is the image by default.",
+  "definedIn": "multi-stage-builds"
+ },
+ {
+  "term": "glibc",
+  "aliases": [
+   "musl",
+   "C library"
+  ],
+  "definition": "The C library most Linux distributions use; Alpine uses musl instead.",
+  "definedIn": "base-images"
+ },
+ {
+  "term": "distroless",
+  "aliases": [
+   "distroless image"
+  ],
+  "definition": "An image with only a language runtime and its libraries, without a shell or package manager.",
+  "definedIn": "base-images"
+ },
+ {
+  "term": "Docker Hardened Images",
+  "aliases": [
+   "DHI"
+  ],
+  "definition": "Docker's minimal, security-focused base images, including distroless variants.",
+  "definedIn": "base-images"
+ },
+ {
+  "term": "scratch",
+  "aliases": [],
+  "definition": "An empty base image, used for programs that need nothing else.",
+  "definedIn": "base-images"
+ },
+ {
+  "term": "BuildKit",
+  "aliases": [],
+  "definition": "Docker's default builder: it runs builds, skips unneeded stages and supports build mounts.",
+  "definedIn": "buildkit"
+ },
+ {
+  "term": "cache mount",
+  "aliases": [
+   "cache mounts"
+  ],
+  "definition": "A folder BuildKit keeps between builds for one RUN step, without adding it to the image.",
+  "definedIn": "buildkit"
+ },
+ {
+  "term": "manifest list",
+  "aliases": [],
+  "definition": "The index in a multi-platform image that points to one image per platform.",
+  "definedIn": "multi-platform-images"
+ },
+ {
+  "term": "multi-platform image",
+  "aliases": [
+   "multi-platform images"
+  ],
+  "definition": "One image name that holds variants for several platforms.",
+  "definedIn": "multi-platform-images"
+ },
+ {
+  "term": "emulation",
+  "aliases": [
+   "QEMU"
+  ],
+  "definition": "Running another processor's programs in software; lets one machine build for other platforms, more slowly.",
+  "definedIn": "multi-platform-images"
+ }
+]

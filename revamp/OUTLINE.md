@@ -104,11 +104,11 @@ _Faster builds and smaller images._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 9.1 | **Layer caching** | `layer-caching` | Concept | When a step is reused and when everything after it is rebuilt (stepped diagram); copy package*.json first; one RUN that installs and cleans up. | `layer-caching-order`, `combining-run-commands` | L9 | ⬜ |
-| 9.2 | **Multi-stage builds** | `multi-stage-builds` | How-to | A build stage and a small runtime stage; COPY --from; --target; measured image sizes before and after. | `multi-stage-builds`, `copy-from-stages` | L10 | ⬜ |
-| 9.3 | **Base images** | `base-images` | Concept | Full, -slim, Alpine (musl), distroless, scratch: sizes measured for the café API, and what each costs you. | `minimal-base-images` | L10 | ⬜ |
-| 9.4 | **BuildKit** | `buildkit` | Concept | BuildKit is the default builder; docker buildx; cache mounts for npm; builders and build output in brief. | `buildkit-features`, `buildkit-cache-mounts` | L16 | ⬜ |
-| 9.5 | **Multi-platform images** | `multi-platform-images` | How-to | amd64 vs. arm64; docker buildx build --platform; emulation and its speed; one tag that serves both. | `docker-buildx-multiarch` | L16 | ⬜ |
+| 9.1 | **Layer caching** | `layer-caching` | Concept | When a step is reused and when everything after it is rebuilt (stepped diagram); copy package*.json first; one RUN that installs and cleans up. | `layer-caching-order`, `combining-run-commands` | L9 | ✅ |
+| 9.2 | **Multi-stage builds** | `multi-stage-builds` | How-to | A build stage and a small runtime stage; COPY --from; --target; measured image sizes before and after. | `multi-stage-builds`, `copy-from-stages` | L10 | ✅ |
+| 9.3 | **Base images** | `base-images` | Concept | Full, -slim, Alpine (musl), distroless, scratch: sizes measured for the café API, and what each costs you. | `minimal-base-images` | L10 | ✅ |
+| 9.4 | **BuildKit** | `buildkit` | Concept | BuildKit is the default builder; docker buildx; cache mounts for npm; builders and build output in brief. | `buildkit-features`, `buildkit-cache-mounts` | L16 | ✅ |
+| 9.5 | **Multi-platform images** | `multi-platform-images` | How-to | amd64 vs. arm64; docker buildx build --platform; emulation and its speed; one tag that serves both. | `docker-buildx-multiarch` | L16 | ✅ |
 
 ### 10. Registries
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 31 written.
+**18 chapters, 59 lessons**, 36 written.
