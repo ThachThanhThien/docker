@@ -3,7 +3,7 @@ slug: container-orchestration
 title: "Container orchestration"
 topic: orchestration
 kind: concept
-summary: "What one server with Compose can't do, what an orchestrator adds (scheduling, healing, scaling, rollouts), and how Swarm, Kubernetes and managed services compare."
+summary: "What one server with Compose can't do, what an orchestrator adds (scheduling, healing, scaling, rollouts), and how Swarm, Kubernetes and cloud services compare."
 goal: "Explain what container orchestration is for, describe desired state and reconciliation, and compare Swarm, Kubernetes and managed container services."
 requires: [compose-deployments, deployment-strategies, infrastructure-as-code]
 api: ["desired state", "Swarm", "Kubernetes"]
