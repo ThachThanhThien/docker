@@ -1,0 +1,82 @@
+[
+ {
+  "term": "deployment strategy",
+  "aliases": [
+   "deployment strategies"
+  ],
+  "definition": "The way a running version is replaced by a new one: recreate, rolling, blue-green or canary.",
+  "definedIn": "deployment-strategies"
+ },
+ {
+  "term": "rolling update",
+  "aliases": [
+   "rolling updates"
+  ],
+  "definition": "Replacing instances of a service one at a time so some are always serving.",
+  "definedIn": "deployment-strategies"
+ },
+ {
+  "term": "blue-green deployment",
+  "aliases": [
+   "blue-green"
+  ],
+  "definition": "Running the new version beside the old one and switching all traffic at once.",
+  "definedIn": "deployment-strategies"
+ },
+ {
+  "term": "canary deployment",
+  "aliases": [
+   "canary"
+  ],
+  "definition": "Sending a small share of traffic to a new version before moving everything.",
+  "definedIn": "deployment-strategies"
+ },
+ {
+  "term": "health gate",
+  "aliases": [],
+  "definition": "The rule that a new version must be healthy before it receives traffic.",
+  "definedIn": "deployment-strategies"
+ },
+ {
+  "term": "rollback",
+  "aliases": [
+   "roll back"
+  ],
+  "definition": "Going back to the previous version, for images by deploying the previous tag.",
+  "definedIn": "deployment-strategies"
+ },
+ {
+  "term": "upstream",
+  "aliases": [],
+  "definition": "An nginx block that defines the group of servers it forwards requests to.",
+  "definedIn": "compose-deployments"
+ },
+ {
+  "term": "infrastructure as code",
+  "aliases": [
+   "IaC"
+  ],
+  "definition": "Describing servers, networks and other infrastructure in versioned files that a tool applies.",
+  "definedIn": "infrastructure-as-code"
+ },
+ {
+  "term": "declarative",
+  "aliases": [],
+  "definition": "Describing the desired end state and letting a tool work out the steps.",
+  "definedIn": "infrastructure-as-code"
+ },
+ {
+  "term": "Terraform",
+  "aliases": [
+   "OpenTofu"
+  ],
+  "definition": "Infrastructure as code tools that build and change cloud and on-premises resources from configuration files.",
+  "definedIn": "infrastructure-as-code"
+ },
+ {
+  "term": "GitOps",
+  "aliases": [],
+  "definition": "Keeping the desired state in Git and letting agents pull and continuously apply it.",
+  "definedIn": "infrastructure-as-code"
+ }
+]

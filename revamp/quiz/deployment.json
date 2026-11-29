@@ -1,0 +1,307 @@
+[
+ {
+  "id": "dp-01",
+  "topic": "deployment",
+  "lesson": "deployment-strategies",
+  "type": "match-pair",
+  "prompt": "Match each deployment strategy to how it works.",
+  "pairs": [
+   {
+    "left": "Recreate",
+    "right": "Stop the old version, then start the new one"
+   },
+   {
+    "left": "Rolling update",
+    "right": "Replace instances one at a time"
+   },
+   {
+    "left": "Blue-green",
+    "right": "Start the new version beside the old one, then switch all traffic"
+   },
+   {
+    "left": "Canary",
+    "right": "Send a small share of traffic to the new version first"
+   }
+  ],
+  "explanation": "Each trades simplicity, gaps and resources differently."
+ },
+ {
+  "id": "dp-02",
+  "topic": "deployment",
+  "lesson": "deployment-strategies",
+  "type": "single-choice",
+  "prompt": "Which strategy gives the fastest rollback?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Recreate"
+   },
+   {
+    "id": "b",
+    "text": "Blue-green, because the old version keeps running"
+   },
+   {
+    "id": "c",
+    "text": "None of them"
+   },
+   {
+    "id": "d",
+    "text": "Rebuilding the image"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Switching traffic back takes seconds."
+ },
+ {
+  "id": "dp-03",
+  "topic": "deployment",
+  "lesson": "deployment-strategies",
+  "type": "single-choice",
+  "prompt": "What is a health gate?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A firewall rule"
+   },
+   {
+    "id": "b",
+    "text": "The rule that a new version must pass its health check before it gets traffic"
+   },
+   {
+    "id": "c",
+    "text": "A Docker Hub badge"
+   },
+   {
+    "id": "d",
+    "text": "A Compose profile"
+   }
+  ],
+  "answer": "b",
+  "explanation": "docker compose up --wait and Kubernetes rollouts both wait for health."
+ },
+ {
+  "id": "dp-04",
+  "topic": "deployment",
+  "lesson": "deployment-strategies",
+  "type": "single-choice",
+  "prompt": "Why can database changes be risky with rolling, blue-green or canary deployments?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They can't use databases"
+   },
+   {
+    "id": "b",
+    "text": "Old and new versions run at the same time and must both work with the database"
+   },
+   {
+    "id": "c",
+    "text": "Databases can't be restarted"
+   },
+   {
+    "id": "d",
+    "text": "They delete volumes"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Change the database in steps both versions can handle."
+ },
+ {
+  "id": "dp-05",
+  "topic": "deployment",
+  "lesson": "compose-deployments",
+  "type": "single-choice",
+  "prompt": "How should the server's Compose file refer to the API?",
+  "options": [
+   {
+    "id": "a",
+    "text": "build: ./api"
+   },
+   {
+    "id": "b",
+    "text": "image: ghcr.io/corner-cafe/cafe-api:${API_VERSION}"
+   },
+   {
+    "id": "c",
+    "text": "image: cafe-api:latest"
+   },
+   {
+    "id": "d",
+    "text": "Through a bind mount of the code"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The server runs the exact tested image; it never builds."
+ },
+ {
+  "id": "dp-06",
+  "topic": "deployment",
+  "lesson": "compose-deployments",
+  "type": "ordering",
+  "prompt": "Put the steps of a Compose deploy in order.",
+  "items": [
+   {
+    "id": "a",
+    "text": "Set the new version in .env"
+   },
+   {
+    "id": "b",
+    "text": "docker compose pull api"
+   },
+   {
+    "id": "c",
+    "text": "docker compose up -d --wait api"
+   },
+   {
+    "id": "d",
+    "text": "Check docker compose ps and the logs"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": "Pulling first keeps the switch short; --wait gates on health."
+ },
+ {
+  "id": "dp-07",
+  "topic": "deployment",
+  "lesson": "compose-deployments",
+  "type": "single-choice",
+  "prompt": "How does the café roll back from 1.4.3 to 1.4.2 with Compose?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Rebuild 1.4.2 on the server"
+   },
+   {
+    "id": "b",
+    "text": "Set the version back to 1.4.2 and run pull and up again"
+   },
+   {
+    "id": "c",
+    "text": "Delete the volume"
+   },
+   {
+    "id": "d",
+    "text": "Restart Docker"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The old image is still in the registry; nothing is rebuilt."
+ },
+ {
+  "id": "dp-08",
+  "topic": "deployment",
+  "lesson": "compose-deployments",
+  "type": "single-choice",
+  "prompt": "You changed nginx's upstream to api-green. What else is needed?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nothing"
+   },
+   {
+    "id": "b",
+    "text": "Reload nginx: docker compose exec web nginx -s reload"
+   },
+   {
+    "id": "c",
+    "text": "Rebuild nginx"
+   },
+   {
+    "id": "d",
+    "text": "Remove api-blue"
+   }
+  ],
+  "answer": "b",
+  "explanation": "nginx applies configuration changes only after a reload."
+ },
+ {
+  "id": "dp-09",
+  "topic": "deployment",
+  "lesson": "infrastructure-as-code",
+  "type": "single-choice",
+  "prompt": "What is the difference between declarative and step-by-step setup?",
+  "options": [
+   {
+    "id": "a",
+    "text": "None"
+   },
+   {
+    "id": "b",
+    "text": "Declarative files describe the end state and the tool works out the steps"
+   },
+   {
+    "id": "c",
+    "text": "Declarative files are shell scripts"
+   },
+   {
+    "id": "d",
+    "text": "Step-by-step files are always safer"
+   }
+  ],
+  "answer": "b",
+  "explanation": "compose.yaml is already declarative: up only changes what differs."
+ },
+ {
+  "id": "dp-10",
+  "topic": "deployment",
+  "lesson": "infrastructure-as-code",
+  "type": "single-choice",
+  "prompt": "What do Terraform and OpenTofu create?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Docker images"
+   },
+   {
+    "id": "b",
+    "text": "Infrastructure such as servers, firewalls and DNS records"
+   },
+   {
+    "id": "c",
+    "text": "Kubernetes pods only"
+   },
+   {
+    "id": "d",
+    "text": "Log files"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Terraform creates the server; Docker and Compose decide what runs on it."
+ },
+ {
+  "id": "dp-11",
+  "topic": "deployment",
+  "lesson": "infrastructure-as-code",
+  "type": "multiple-choice",
+  "prompt": "Which are OpenGitOps principles? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Declarative"
+   },
+   {
+    "id": "b",
+    "text": "Versioned and immutable"
+   },
+   {
+    "id": "c",
+    "text": "Pulled automatically"
+   },
+   {
+    "id": "d",
+    "text": "Edited by hand on the server"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "The fourth principle is continuously reconciled: agents correct any difference from the desired state."
+ }
+]

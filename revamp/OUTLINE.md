@@ -178,9 +178,9 @@ _Ship a new version of the café without breaking it, and roll back when you mus
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 16.1 | **Deployment strategies** | `deployment-strategies` | Concept | Recreate, rolling, blue-green, canary; health gates; rolling back to the previous tag. | `recreate-vs-rolling-deployment`, `blue-green-deployments`, `canary-deployments-health-gates` | L19 | ⬜ |
-| 16.2 | **Deployments with Compose** | `compose-deployments` | How-to | Update the café on one server: pull a new tag, docker compose up -d --wait, roll back; a blue-green switch with nginx. | *(new)* | L19 | ⬜ |
-| 16.3 | **Infrastructure as code and GitOps** | `infrastructure-as-code` | Concept | Declarative vs. step-by-step; Terraform/OpenTofu and GitOps tools in brief; where Compose files and Kubernetes manifests fit. | `declarative-iac-gitops` | L22 | ⬜ |
+| 16.1 | **Deployment strategies** | `deployment-strategies` | Concept | Recreate, rolling, blue-green, canary; health gates; rolling back to the previous tag. | `recreate-vs-rolling-deployment`, `blue-green-deployments`, `canary-deployments-health-gates` | L19 | ✅ |
+| 16.2 | **Deployments with Compose** | `compose-deployments` | How-to | Update the café on one server: pull a new tag, docker compose up -d --wait, roll back; a blue-green switch with nginx. | *(new)* | L19 | ✅ |
+| 16.3 | **Infrastructure as code and GitOps** | `infrastructure-as-code` | Concept | Declarative vs. step-by-step; Terraform/OpenTofu and GitOps tools in brief; where Compose files and Kubernetes manifests fit. | `declarative-iac-gitops` | L22 | ✅ |
 
 ### 17. Orchestration
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 52 written.
+**18 chapters, 59 lessons**, 55 written.
