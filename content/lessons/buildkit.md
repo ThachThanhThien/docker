@@ -70,7 +70,7 @@ A **cache mount** fixes this. It mounts a folder that BuildKit keeps from build 
 that one `RUN` step:
 
 ```docker
-# cafe/api/Dockerfile (runtime stage, changed line)
+# cafe/api/Dockerfile (changed line)
 RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev
 ```
 

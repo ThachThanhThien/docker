@@ -3299,5 +3299,274 @@
     ],
     "answer": "b",
     "explanation": "Emulation runs the other processor's programs in software."
+  },
+  {
+    "id": "rg-01",
+    "topic": "registries",
+    "lesson": "image-registries",
+    "type": "single-choice",
+    "prompt": "Where does docker push ghcr.io/corner-cafe/cafe-api:1.1 send the image?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Docker Hub"
+      },
+      {
+        "id": "b",
+        "text": "GitHub's container registry"
+      },
+      {
+        "id": "c",
+        "text": "A registry on your computer"
+      },
+      {
+        "id": "d",
+        "text": "Nowhere"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The registry part of the name decides where a push goes."
+  },
+  {
+    "id": "rg-02",
+    "topic": "registries",
+    "lesson": "image-registries",
+    "type": "single-choice",
+    "prompt": "What does docker tag cafe-api:1.1 localhost:5000/cafe-api:1.1 do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Copies the image"
+      },
+      {
+        "id": "b",
+        "text": "Adds a second name to the same image"
+      },
+      {
+        "id": "c",
+        "text": "Pushes the image"
+      },
+      {
+        "id": "d",
+        "text": "Renames and deletes the old name"
+      }
+    ],
+    "answer": "b",
+    "explanation": "docker tag doesn't copy anything; both names point to the same image."
+  },
+  {
+    "id": "rg-03",
+    "topic": "registries",
+    "lesson": "image-registries",
+    "type": "single-choice",
+    "prompt": "You push a new version of cafe-api that only changed server.js. What is uploaded?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every layer again"
+      },
+      {
+        "id": "b",
+        "text": "Only the layers the registry doesn't have yet"
+      },
+      {
+        "id": "c",
+        "text": "Only the tag"
+      },
+      {
+        "id": "d",
+        "text": "The whole base image"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Layers the registry already has are skipped."
+  },
+  {
+    "id": "rg-04",
+    "topic": "registries",
+    "lesson": "image-registries",
+    "type": "single-choice",
+    "prompt": "How should you log in to ghcr.io from a terminal, following GitHub's documentation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Type your GitHub password after -p"
+      },
+      {
+        "id": "b",
+        "text": "Pipe a personal access token (classic) into docker login --password-stdin"
+      },
+      {
+        "id": "c",
+        "text": "Use docker login with no arguments"
+      },
+      {
+        "id": "d",
+        "text": "Put the token in the image"
+      }
+    ],
+    "answer": "b",
+    "explanation": "--password-stdin keeps the token out of your shell's history; the token needs write:packages to push."
+  },
+  {
+    "id": "rg-05",
+    "topic": "registries",
+    "lesson": "image-registries",
+    "type": "single-choice",
+    "prompt": "What is the visibility of a package the first time you publish it to ghcr.io?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Public"
+      },
+      {
+        "id": "b",
+        "text": "Private"
+      },
+      {
+        "id": "c",
+        "text": "Internal"
+      },
+      {
+        "id": "d",
+        "text": "Deleted after a day"
+      }
+    ],
+    "answer": "b",
+    "explanation": "New packages are private; the server needs a login to pull, or you change the visibility."
+  },
+  {
+    "id": "rg-06",
+    "topic": "registries",
+    "lesson": "image-registries",
+    "type": "single-choice",
+    "prompt": "Without a credential store, how does Docker keep your registry login?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Encrypted in the image"
+      },
+      {
+        "id": "b",
+        "text": "Base64-encoded in config.json"
+      },
+      {
+        "id": "c",
+        "text": "Not at all"
+      },
+      {
+        "id": "d",
+        "text": "In Docker Hub"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Base64 is an encoding, not encryption. Configure a credential helper."
+  },
+  {
+    "id": "rg-07",
+    "topic": "registries",
+    "lesson": "tagging-strategies",
+    "type": "single-choice",
+    "prompt": "The server runs cafe-api:latest and breaks. What's the problem with latest?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's too slow"
+      },
+      {
+        "id": "b",
+        "text": "It doesn't say which version runs, and it moves"
+      },
+      {
+        "id": "c",
+        "text": "It can't be pulled"
+      },
+      {
+        "id": "d",
+        "text": "It's only for official images"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Deploy exact versions so you know what runs and can roll back."
+  },
+  {
+    "id": "rg-08",
+    "topic": "registries",
+    "lesson": "tagging-strategies",
+    "type": "match-pair",
+    "prompt": "Match each tag to what it tells you.",
+    "pairs": [
+      {
+        "left": "1.4.2",
+        "right": "One exact release"
+      },
+      {
+        "left": "1.4",
+        "right": "The newest 1.4.x release"
+      },
+      {
+        "left": "sha-3f9c2e1",
+        "right": "The exact commit that was built"
+      },
+      {
+        "left": "latest",
+        "right": "The newest build, whatever it is"
+      }
+    ],
+    "explanation": "Give each build several tags, each answering a different question."
+  },
+  {
+    "id": "rg-09",
+    "topic": "registries",
+    "lesson": "tagging-strategies",
+    "type": "single-choice",
+    "prompt": "Version 1.4.2 has a bug. What should the café do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Push the fix as 1.4.2 again"
+      },
+      {
+        "id": "b",
+        "text": "Release the fix as 1.4.3"
+      },
+      {
+        "id": "c",
+        "text": "Delete 1.4.2 from every server"
+      },
+      {
+        "id": "d",
+        "text": "Tag the fix latest only"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Never reuse a version tag; people who pulled 1.4.2 would have a different image under the same name."
+  },
+  {
+    "id": "rg-10",
+    "topic": "registries",
+    "lesson": "tagging-strategies",
+    "type": "single-choice",
+    "prompt": "Which reference can never point to a different image?",
+    "options": [
+      {
+        "id": "a",
+        "text": "cafe-api:1.4.2"
+      },
+      {
+        "id": "b",
+        "text": "cafe-api:latest"
+      },
+      {
+        "id": "c",
+        "text": "cafe-api@sha256:<digest>"
+      },
+      {
+        "id": "d",
+        "text": "cafe-api:1.4"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Tags are mutable; a digest identifies the content."
   }
 ]

@@ -116,8 +116,8 @@ _Share images between machines, and name them so you always know what runs._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 10.1 | **Image registries** | `image-registries` | How-to | Tag and push to a registry, pull it elsewhere; a local registry for practice; Docker Hub and GHCR login; private repositories; credential helpers. | `private-registries-auth`, `github-container-registry` | L13 | ⬜ |
-| 10.2 | **Tagging strategies** | `tagging-strategies` | Concept | Version tags, git commit tags, latest, immutable tags, deploying by digest; cleaning up old images in a registry. | `tagging-strategies`, `image-retention-and-cleanup` | L13 | ⬜ |
+| 10.1 | **Image registries** | `image-registries` | How-to | Tag and push to a registry, pull it elsewhere; a local registry for practice; Docker Hub and GHCR login; private repositories; credential helpers. | `private-registries-auth`, `github-container-registry` | L13 | ✅ |
+| 10.2 | **Tagging strategies** | `tagging-strategies` | Concept | Version tags, git commit tags, latest, immutable tags, deploying by digest; cleaning up old images in a registry. | `tagging-strategies`, `image-retention-and-cleanup` | L13 | ✅ |
 
 ## Track: Docker in production (advanced)
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 36 written.
+**18 chapters, 59 lessons**, 38 written.

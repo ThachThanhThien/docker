@@ -421,6 +421,13 @@ lessons are based on the **official documentation**, not on runs on this machine
   still lists the 41 unwritten lessons); every Track 1 page checked at 375 px. All facts from the
   docs listed in §5; the café's `server.js` was run with local Node (the `SIGTERM` handler only
   syntax-checked: Windows can't deliver `SIGTERM`). Waiting at step 4 (check-in).
+- **Track 2 written** (2026-11-29, "Continue Track 2"): chapters 6–10, 38 lessons and 133 quiz
+  questions in total, one commit per chapter, every page checked at 375 px (text-node check too).
+  Compose files validated against the official compose-spec JSON schema (compose-go, draft
+  2020-12, with ajv); the café API with `pg` 8.23.1 and its `node --test` test run with local Node.
+  Corrections from the docs: PostgreSQL 18+ volume at `/var/lib/postgresql` (17 and older:
+  `/var/lib/postgresql/data`); COPY cache checksum uses file metadata; the registry project is now
+  "Distribution" (`registry:3`). Waiting before Track 3.
 - **Shell change needed:** a code block's file tab needed a file extension, so `# Dockerfile` got
   no tab. Fixed on course-shell branch `feature/extensionless-file-tabs` (`af8112b`, in the private
   worktree `course-shell-docker`, not pushed): also `.dockerignore`, `.env`, `Containerfile`,

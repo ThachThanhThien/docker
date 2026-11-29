@@ -111,6 +111,14 @@
     "definedIn": "docker-engine-and-desktop"
   },
   {
+    "term": "commit tag",
+    "aliases": [
+      "sha tag"
+    ],
+    "definition": "An image tag made from the Git commit the image was built from.",
+    "definedIn": "tagging-strategies"
+  },
+  {
     "term": "Compose Specification",
     "aliases": [],
     "definition": "The open standard that defines the format of Compose files.",
@@ -153,6 +161,15 @@
     "aliases": [],
     "definition": "The way a container changes a file from an image: the file is first copied into the container's writable layer, then changed there.",
     "definedIn": "images-and-layers"
+  },
+  {
+    "term": "credential helper",
+    "aliases": [
+      "credential store",
+      "credential helpers"
+    ],
+    "definition": "A program that keeps registry logins in a proper secret store instead of config.json.",
+    "definedIn": "image-registries"
   },
   {
     "term": "daemon",
@@ -303,6 +320,15 @@
     ],
     "definition": "The number a program reports when it ends: 0 for success, anything else for a problem.",
     "definedIn": "container-lifecycle"
+  },
+  {
+    "term": "ghcr.io",
+    "aliases": [
+      "GHCR",
+      "GitHub Container Registry"
+    ],
+    "definition": "GitHub's container registry; image names look like ghcr.io/NAMESPACE/IMAGE:TAG.",
+    "definedIn": "image-registries"
   },
   {
     "term": "glibc",
@@ -497,6 +523,15 @@
     "definedIn": "compose-for-development"
   },
   {
+    "term": "personal access token",
+    "aliases": [
+      "token",
+      "PAT"
+    ],
+    "definition": "A password-like key for an account, limited to chosen scopes such as write:packages.",
+    "definedIn": "image-registries"
+  },
+  {
     "term": "PID 1",
     "aliases": [],
     "definition": "The process id of a container's main program. PID 1 ignores signals it has no handler for.",
@@ -574,6 +609,16 @@
     "definedIn": "docker-engine-and-desktop"
   },
   {
+    "term": "push",
+    "aliases": [
+      "pushes",
+      "pushed",
+      "pushing"
+    ],
+    "definition": "To upload an image to a registry.",
+    "definedIn": "image-registries"
+  },
+  {
     "term": "registry",
     "aliases": [
       "registries"
@@ -610,6 +655,14 @@
     "aliases": [],
     "definition": "An empty base image, used for programs that need nothing else.",
     "definedIn": "base-images"
+  },
+  {
+    "term": "semantic versioning",
+    "aliases": [
+      "semver"
+    ],
+    "definition": "Version numbers MAJOR.MINOR.PATCH: major for breaking changes, minor for features, patch for fixes.",
+    "definedIn": "tagging-strategies"
   },
   {
     "term": "service",
