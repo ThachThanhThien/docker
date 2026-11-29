@@ -188,6 +188,14 @@
     "definedIn": "images-and-layers"
   },
   {
+    "term": "counter",
+    "aliases": [
+      "gauge"
+    ],
+    "definition": "A metric that only increases, such as orders placed; a gauge can go up and down.",
+    "definedIn": "metrics"
+  },
+  {
     "term": "credential helper",
     "aliases": [
       "credential store",
@@ -501,6 +509,24 @@
     "definedIn": "docker-run"
   },
   {
+    "term": "log rotation",
+    "aliases": [
+      "rotation"
+    ],
+    "definition": "Starting a new log file at a size limit and keeping only the newest few.",
+    "definedIn": "logging"
+  },
+  {
+    "term": "logging driver",
+    "aliases": [
+      "logging drivers",
+      "json-file",
+      "local driver"
+    ],
+    "definition": "The part of Docker that stores or forwards a container's logs; json-file is the default.",
+    "definedIn": "logging"
+  },
+  {
     "term": "loopback",
     "aliases": [
       "127.0.0.1"
@@ -519,6 +545,14 @@
     "aliases": [],
     "definition": "A program keeping memory it no longer needs, so its use grows until it hits a limit.",
     "definedIn": "restarting-containers"
+  },
+  {
+    "term": "metrics",
+    "aliases": [
+      "metric"
+    ],
+    "definition": "Numbers measured regularly over time, such as orders per minute or memory use.",
+    "definedIn": "metrics"
   },
   {
     "term": "mount",
@@ -588,6 +622,14 @@
     "aliases": [],
     "definition": "A widely used web server. Its official image serves the café's placeholder site.",
     "definedIn": "docker-run"
+  },
+  {
+    "term": "observability",
+    "aliases": [
+      "telemetry"
+    ],
+    "definition": "Being able to see what a running system does, through logs, metrics and traces.",
+    "definedIn": "metrics"
   },
   {
     "term": "OCI",
@@ -679,6 +721,12 @@
     ],
     "definition": "One Compose app; its name comes from the folder unless set with name: or --project-name.",
     "definedIn": "compose-networks-and-volumes"
+  },
+  {
+    "term": "Prometheus",
+    "aliases": [],
+    "definition": "An open-source monitoring system that scrapes metrics over HTTP and stores them as time series.",
+    "definedIn": "metrics"
   },
   {
     "term": "provenance",
@@ -810,6 +858,16 @@
     "definedIn": "image-vulnerabilities"
   },
   {
+    "term": "scrape",
+    "aliases": [
+      "scrapes",
+      "scraping",
+      "target"
+    ],
+    "definition": "Prometheus requesting a target's /metrics endpoint to collect its numbers.",
+    "definedIn": "metrics"
+  },
+  {
     "term": "scratch",
     "aliases": [],
     "definition": "An empty base image, used for programs that need nothing else.",
@@ -879,6 +937,14 @@
     "definedIn": "logs-and-shells"
   },
   {
+    "term": "structured logs",
+    "aliases": [
+      "structured logging"
+    ],
+    "definition": "Logs written as one JSON object per line with fixed field names.",
+    "definedIn": "logging"
+  },
+  {
     "term": "tag",
     "aliases": [
       "tags"
@@ -893,6 +959,15 @@
     ],
     "definition": "A mount that keeps files only in the host's memory; it disappears when the container stops.",
     "definedIn": "bind-mounts"
+  },
+  {
+    "term": "trace",
+    "aliases": [
+      "traces",
+      "tracing"
+    ],
+    "definition": "The path of one request through several services, with timings.",
+    "definedIn": "metrics"
   },
   {
     "term": "USER",

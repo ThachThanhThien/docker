@@ -160,8 +160,8 @@ _See what the café's containers are doing: logs and metrics._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 14.1 | **Logging** | `logging` | Concept | Write to stdout/stderr; logging drivers (json-file, local); log rotation; structured JSON logs. | `docker-logs-and-drivers`, `structured-json-logging` | L15, L23 | ⬜ |
-| 14.2 | **Metrics** | `metrics` | How-to | Logs, metrics and traces in plain words; a /metrics endpoint on the API; Prometheus in the Compose file scraping it. | `three-pillars-observability`, `prometheus-metrics-scraping` | L23 | ⬜ |
+| 14.1 | **Logging** | `logging` | Concept | Write to stdout/stderr; logging drivers (json-file, local); log rotation; structured JSON logs. | `docker-logs-and-drivers`, `structured-json-logging` | L15, L23 | ✅ |
+| 14.2 | **Metrics** | `metrics` | How-to | Logs, metrics and traces in plain words; a /metrics endpoint on the API; Prometheus in the Compose file scraping it. | `three-pillars-observability`, `prometheus-metrics-scraping` | L23 | ✅ |
 
 ### 15. CI/CD pipelines
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 48 written.
+**18 chapters, 59 lessons**, 50 written.

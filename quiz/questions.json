@@ -4508,5 +4508,270 @@
     ],
     "answer": "b",
     "explanation": "A non-zero exit without OOM is a crash; the last lines before each start show the error."
+  },
+  {
+    "id": "ob-01",
+    "topic": "observability",
+    "lesson": "logging",
+    "type": "single-choice",
+    "prompt": "Where should a containerised program write its logs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A file in /var/log inside the container"
+      },
+      {
+        "id": "b",
+        "text": "Standard output and standard error"
+      },
+      {
+        "id": "c",
+        "text": "A volume only"
+      },
+      {
+        "id": "d",
+        "text": "Docker Hub"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Docker captures stdout and stderr; files inside the container are invisible to docker logs."
+  },
+  {
+    "id": "ob-02",
+    "topic": "observability",
+    "lesson": "logging",
+    "type": "single-choice",
+    "prompt": "What does the default json-file logging driver do with old logs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Deletes them after a day"
+      },
+      {
+        "id": "b",
+        "text": "Keeps them all; no rotation is performed by default"
+      },
+      {
+        "id": "c",
+        "text": "Compresses them weekly"
+      },
+      {
+        "id": "d",
+        "text": "Sends them to Docker Hub"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Set max-size and max-file, or use the local driver, which rotates by default."
+  },
+  {
+    "id": "ob-03",
+    "topic": "observability",
+    "lesson": "logging",
+    "type": "single-choice",
+    "prompt": "You change log options in daemon.json and restart the daemon. Which containers use them?",
+    "options": [
+      {
+        "id": "a",
+        "text": "All running containers"
+      },
+      {
+        "id": "b",
+        "text": "Only containers created afterwards"
+      },
+      {
+        "id": "c",
+        "text": "None until reboot"
+      },
+      {
+        "id": "d",
+        "text": "Only Compose containers"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Existing containers keep their logging configuration; recreate them."
+  },
+  {
+    "id": "ob-04",
+    "topic": "observability",
+    "lesson": "logging",
+    "type": "single-choice",
+    "prompt": "Which Compose snippet keeps at most three 10 MB log files?",
+    "options": [
+      {
+        "id": "a",
+        "text": "logging: {driver: local, options: {max-size: \"10m\", max-file: \"3\"}}"
+      },
+      {
+        "id": "b",
+        "text": "logs: 30m"
+      },
+      {
+        "id": "c",
+        "text": "restart: logs"
+      },
+      {
+        "id": "d",
+        "text": "log_limit: 3"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The logging key sets the driver and its options per service."
+  },
+  {
+    "id": "ob-05",
+    "topic": "observability",
+    "lesson": "logging",
+    "type": "single-choice",
+    "prompt": "Why log one JSON object per line?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's shorter"
+      },
+      {
+        "id": "b",
+        "text": "Log tools can filter and count by field, such as level or orderId"
+      },
+      {
+        "id": "c",
+        "text": "Docker requires it"
+      },
+      {
+        "id": "d",
+        "text": "It encrypts the log"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Structured logs make logs searchable."
+  },
+  {
+    "id": "ob-06",
+    "topic": "observability",
+    "lesson": "metrics",
+    "type": "match-pair",
+    "prompt": "Match each kind of telemetry to what it is.",
+    "pairs": [
+      {
+        "left": "Logs",
+        "right": "One record per event"
+      },
+      {
+        "left": "Metrics",
+        "right": "Numbers measured over time"
+      },
+      {
+        "left": "Traces",
+        "right": "One request's path through services"
+      }
+    ],
+    "explanation": "Each answers different questions; the café starts with logs and metrics."
+  },
+  {
+    "id": "ob-07",
+    "topic": "observability",
+    "lesson": "metrics",
+    "type": "single-choice",
+    "prompt": "How does Prometheus get the API's metrics?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The API pushes them by email"
+      },
+      {
+        "id": "b",
+        "text": "Prometheus scrapes the API's /metrics endpoint over HTTP"
+      },
+      {
+        "id": "c",
+        "text": "From docker logs"
+      },
+      {
+        "id": "d",
+        "text": "From the image"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Prometheus uses a pull model over HTTP."
+  },
+  {
+    "id": "ob-08",
+    "topic": "observability",
+    "lesson": "metrics",
+    "type": "single-choice",
+    "prompt": "Which target should prometheus.yml use for the API in the café's Compose stack?",
+    "options": [
+      {
+        "id": "a",
+        "text": "localhost:3000"
+      },
+      {
+        "id": "b",
+        "text": "api:3000"
+      },
+      {
+        "id": "c",
+        "text": "127.0.0.1:8080"
+      },
+      {
+        "id": "d",
+        "text": "cafe-api.local"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Prometheus is on the project network: service name and container port."
+  },
+  {
+    "id": "ob-09",
+    "topic": "observability",
+    "lesson": "metrics",
+    "type": "single-choice",
+    "prompt": "Which kind of metric only ever increases?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gauge"
+      },
+      {
+        "id": "b",
+        "text": "Counter"
+      },
+      {
+        "id": "c",
+        "text": "Histogram bucket limit"
+      },
+      {
+        "id": "d",
+        "text": "Label"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Use a gauge for values that go up and down, such as memory."
+  },
+  {
+    "id": "ob-10",
+    "topic": "observability",
+    "lesson": "metrics",
+    "type": "single-choice",
+    "prompt": "nginx forwards /api/ to the API. What risk does the new /metrics route create?",
+    "options": [
+      {
+        "id": "a",
+        "text": "None"
+      },
+      {
+        "id": "b",
+        "text": "It becomes public at /api/metrics unless you block it"
+      },
+      {
+        "id": "c",
+        "text": "It slows nginx down"
+      },
+      {
+        "id": "d",
+        "text": "It breaks the health check"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Block it in nginx or serve metrics on an internal port."
   }
 ]

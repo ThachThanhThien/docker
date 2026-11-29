@@ -1,0 +1,77 @@
+[
+ {
+  "term": "logging driver",
+  "aliases": [
+   "logging drivers",
+   "json-file",
+   "local driver"
+  ],
+  "definition": "The part of Docker that stores or forwards a container's logs; json-file is the default.",
+  "definedIn": "logging"
+ },
+ {
+  "term": "log rotation",
+  "aliases": [
+   "rotation"
+  ],
+  "definition": "Starting a new log file at a size limit and keeping only the newest few.",
+  "definedIn": "logging"
+ },
+ {
+  "term": "structured logs",
+  "aliases": [
+   "structured logging"
+  ],
+  "definition": "Logs written as one JSON object per line with fixed field names.",
+  "definedIn": "logging"
+ },
+ {
+  "term": "observability",
+  "aliases": [
+   "telemetry"
+  ],
+  "definition": "Being able to see what a running system does, through logs, metrics and traces.",
+  "definedIn": "metrics"
+ },
+ {
+  "term": "metrics",
+  "aliases": [
+   "metric"
+  ],
+  "definition": "Numbers measured regularly over time, such as orders per minute or memory use.",
+  "definedIn": "metrics"
+ },
+ {
+  "term": "trace",
+  "aliases": [
+   "traces",
+   "tracing"
+  ],
+  "definition": "The path of one request through several services, with timings.",
+  "definedIn": "metrics"
+ },
+ {
+  "term": "Prometheus",
+  "aliases": [],
+  "definition": "An open-source monitoring system that scrapes metrics over HTTP and stores them as time series.",
+  "definedIn": "metrics"
+ },
+ {
+  "term": "scrape",
+  "aliases": [
+   "scrapes",
+   "scraping",
+   "target"
+  ],
+  "definition": "Prometheus requesting a target's /metrics endpoint to collect its numbers.",
+  "definedIn": "metrics"
+ },
+ {
+  "term": "counter",
+  "aliases": [
+   "gauge"
+  ],
+  "definition": "A metric that only increases, such as orders placed; a gauge can go up and down.",
+  "definedIn": "metrics"
+ }
+]
