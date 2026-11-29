@@ -1,0 +1,352 @@
+[
+ {
+  "id": "da-01",
+  "topic": "data",
+  "lesson": "writable-layer",
+  "type": "single-choice",
+  "prompt": "The café runs PostgreSQL without any mount and later replaces the container. What happens to the orders?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They move to the new container"
+   },
+   {
+    "id": "b",
+    "text": "They are lost with the old container's writable layer"
+   },
+   {
+    "id": "c",
+    "text": "They are saved in the image"
+   },
+   {
+    "id": "d",
+    "text": "They are kept in Docker Hub"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Data written to the container layer doesn't persist when the container is removed."
+ },
+ {
+  "id": "da-02",
+  "topic": "data",
+  "lesson": "writable-layer",
+  "type": "match-pair",
+  "prompt": "Match each kind of mount to a typical use at the café.",
+  "pairs": [
+   {
+    "left": "Volume",
+    "right": "The database's files"
+   },
+   {
+    "left": "Bind mount",
+    "right": "Website files while a developer edits them"
+   },
+   {
+    "left": "tmpfs",
+    "right": "Temporary files that must never touch the disk"
+   }
+  ],
+  "explanation": "Volumes keep data, bind mounts share host folders, tmpfs keeps files in memory."
+ },
+ {
+  "id": "da-03",
+  "topic": "data",
+  "lesson": "writable-layer",
+  "type": "single-choice",
+  "prompt": "Which data belongs in the writable layer?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The orders table"
+   },
+   {
+    "id": "b",
+    "text": "Uploaded menu photos"
+   },
+   {
+    "id": "c",
+    "text": "Temporary files nobody needs after the container is gone"
+   },
+   {
+    "id": "d",
+    "text": "Customer accounts"
+   }
+  ],
+  "answer": "c",
+  "explanation": "If losing it would hurt, it doesn't belong in the writable layer."
+ },
+ {
+  "id": "da-04",
+  "topic": "data",
+  "lesson": "volumes",
+  "type": "single-choice",
+  "prompt": "You remove the cafe-db container and start a new one with -v cafe-data:/var/lib/postgresql. What does it find?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An empty database"
+   },
+   {
+    "id": "b",
+    "text": "The orders stored before, because they live in the volume"
+   },
+   {
+    "id": "c",
+    "text": "An error: the volume was deleted"
+   },
+   {
+    "id": "d",
+    "text": "Only the table, not the rows"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A named volume outlives the containers that use it."
+ },
+ {
+  "id": "da-05",
+  "topic": "data",
+  "lesson": "volumes",
+  "type": "single-choice",
+  "prompt": "Where should the volume be mounted for the postgres:18 image?",
+  "options": [
+   {
+    "id": "a",
+    "text": "/var/lib/postgresql/data"
+   },
+   {
+    "id": "b",
+    "text": "/var/lib/postgresql"
+   },
+   {
+    "id": "c",
+    "text": "/data"
+   },
+   {
+    "id": "d",
+    "text": "/app"
+   }
+  ],
+  "answer": "b",
+  "explanation": "From version 18 the image's documentation says to mount at /var/lib/postgresql; 17 and older used /var/lib/postgresql/data."
+ },
+ {
+  "id": "da-06",
+  "topic": "data",
+  "lesson": "volumes",
+  "type": "single-choice",
+  "prompt": "What does docker run -v /var/lib/postgresql postgres:18 (no name before the colon) create?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A bind mount"
+   },
+   {
+    "id": "b",
+    "text": "An anonymous volume with a random name"
+   },
+   {
+    "id": "c",
+    "text": "A tmpfs mount"
+   },
+   {
+    "id": "d",
+    "text": "Nothing"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Without a name, Docker creates an anonymous volume. Give data volumes a name so you can find them."
+ },
+ {
+  "id": "da-07",
+  "topic": "data",
+  "lesson": "volumes",
+  "type": "single-choice",
+  "prompt": "How do you back up a volume, following Docker's documentation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Copy it from Docker Hub"
+   },
+   {
+    "id": "b",
+    "text": "Mount it into a helper container that packs it into an archive with tar"
+   },
+   {
+    "id": "c",
+    "text": "Run docker volume backup"
+   },
+   {
+    "id": "d",
+    "text": "Commit the container"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The helper container mounts the volume and a host folder, and writes the archive there."
+ },
+ {
+  "id": "da-08",
+  "topic": "data",
+  "lesson": "bind-mounts",
+  "type": "single-choice",
+  "prompt": "You edit index.html in a folder bind-mounted into nginx. When does the container see the change?",
+  "options": [
+   {
+    "id": "a",
+    "text": "After a rebuild"
+   },
+   {
+    "id": "b",
+    "text": "After a restart"
+   },
+   {
+    "id": "c",
+    "text": "Immediately; it sees your folder itself"
+   },
+   {
+    "id": "d",
+    "text": "Never"
+   }
+  ],
+  "answer": "c",
+  "explanation": "A bind mount shows the host folder inside the container; nothing is copied."
+ },
+ {
+  "id": "da-09",
+  "topic": "data",
+  "lesson": "bind-mounts",
+  "type": "single-choice",
+  "prompt": "You mistype the host path. What is the difference between -v and --mount?",
+  "options": [
+   {
+    "id": "a",
+    "text": "None"
+   },
+   {
+    "id": "b",
+    "text": "-v quietly creates an empty folder; --mount stops with an error"
+   },
+   {
+    "id": "c",
+    "text": "--mount creates the folder; -v stops with an error"
+   },
+   {
+    "id": "d",
+    "text": "Both copy the image's files"
+   }
+  ],
+  "answer": "b",
+  "explanation": "--mount doesn't create a missing source by default, so typos show up as errors."
+ },
+ {
+  "id": "da-10",
+  "topic": "data",
+  "lesson": "bind-mounts",
+  "type": "single-choice",
+  "prompt": "On Windows with WSL 2, where should a project you bind-mount live for good performance?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Under C:\\"
+   },
+   {
+    "id": "b",
+    "text": "In the WSL Linux filesystem, such as ~/cafe-site"
+   },
+   {
+    "id": "c",
+    "text": "In a volume"
+   },
+   {
+    "id": "d",
+    "text": "On a USB drive"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Docker's best practices: performance is much higher when files are bind-mounted from the Linux filesystem."
+ },
+ {
+  "id": "da-11",
+  "topic": "data",
+  "lesson": "bind-mounts",
+  "type": "multiple-choice",
+  "prompt": "Which statements about tmpfs mounts are true? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Files are kept in the host's memory"
+   },
+   {
+    "id": "b",
+    "text": "They disappear when the container stops"
+   },
+   {
+    "id": "c",
+    "text": "They can be shared between containers"
+   },
+   {
+    "id": "d",
+    "text": "They count against the container's memory limit"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "tmpfs mounts can't be shared, unlike volumes and bind mounts."
+ },
+ {
+  "id": "da-12",
+  "topic": "data",
+  "lesson": "volume-permission-denied",
+  "type": "single-choice",
+  "prompt": "A container started with --user node can't write to a new volume, but works as root. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The volume is read-only"
+   },
+   {
+    "id": "b",
+    "text": "The mount point belongs to root (UID 0), and node is UID 1000"
+   },
+   {
+    "id": "c",
+    "text": "node can't use volumes"
+   },
+   {
+    "id": "d",
+    "text": "The volume is full"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Linux compares the process's user id with the folder's owner and permissions."
+ },
+ {
+  "id": "da-13",
+  "topic": "data",
+  "lesson": "volume-permission-denied",
+  "type": "single-choice",
+  "prompt": "Which is a safe fix?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Run the API as root again"
+   },
+   {
+    "id": "b",
+    "text": "chmod 777 the folder"
+   },
+   {
+    "id": "c",
+    "text": "Change the owner once with chown -R 1000:1000 in a root helper container"
+   },
+   {
+    "id": "d",
+    "text": "Delete the volume"
+   }
+  ],
+  "answer": "c",
+  "explanation": "Give the folder to the user that needs it; don't open it to everyone or go back to root."
+ }
+]

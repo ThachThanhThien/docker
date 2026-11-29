@@ -8,12 +8,28 @@
     "definedIn": "build-context"
   },
   {
+    "term": "anonymous volume",
+    "aliases": [
+      "anonymous volumes"
+    ],
+    "definition": "A volume created without a name; Docker gives it a random one.",
+    "definedIn": "volumes"
+  },
+  {
     "term": "base image",
     "aliases": [
       "base images"
     ],
     "definition": "The image a Dockerfile starts from with FROM.",
     "definedIn": "docker-hub"
+  },
+  {
+    "term": "bind mount",
+    "aliases": [
+      "bind mounts"
+    ],
+    "definition": "A file or folder on the host mounted into a container; both see the same files.",
+    "definedIn": "bind-mounts"
   },
   {
     "term": "build argument",
@@ -201,6 +217,14 @@
     "definedIn": "cmd-and-entrypoint"
   },
   {
+    "term": "host",
+    "aliases": [
+      "Docker host"
+    ],
+    "definition": "The computer Docker runs on; with Docker Desktop, its Linux VM.",
+    "definedIn": "writable-layer"
+  },
+  {
     "term": "hypervisor",
     "aliases": [],
     "definition": "The program that runs virtual machines and shares the real hardware between them.",
@@ -245,6 +269,15 @@
     ],
     "definition": "The address a computer uses for itself.",
     "definedIn": "docker-run"
+  },
+  {
+    "term": "mount",
+    "aliases": [
+      "mounts",
+      "mounted"
+    ],
+    "definition": "Storage from outside the writable layer, connected to a folder in a container.",
+    "definedIn": "writable-layer"
   },
   {
     "term": "namespace",
@@ -338,6 +371,14 @@
     "definedIn": "tags-and-digests"
   },
   {
+    "term": "root",
+    "aliases": [
+      "root user"
+    ],
+    "definition": "The all-powerful Linux user, UID 0. Containers run as root by default.",
+    "definedIn": "volume-permission-denied"
+  },
+  {
     "term": "shell",
     "aliases": [
       "sh"
@@ -383,6 +424,24 @@
     "definedIn": "tags-and-digests"
   },
   {
+    "term": "tmpfs mount",
+    "aliases": [
+      "tmpfs"
+    ],
+    "definition": "A mount that keeps files only in the host's memory; it disappears when the container stops.",
+    "definedIn": "bind-mounts"
+  },
+  {
+    "term": "user id",
+    "aliases": [
+      "UID",
+      "UIDs",
+      "user ids"
+    ],
+    "definition": "The number Linux uses for a user. Files have an owner UID and programs run as a UID.",
+    "definedIn": "volume-permission-denied"
+  },
+  {
     "term": "virtual machine",
     "aliases": [
       "virtual machines",
@@ -391,6 +450,23 @@
     ],
     "definition": "A computer simulated in software, with its own virtual hardware and its own complete operating system.",
     "definedIn": "containers-and-virtual-machines"
+  },
+  {
+    "term": "volume",
+    "aliases": [
+      "volumes",
+      "named volume"
+    ],
+    "definition": "A persistent data store for containers, created and managed by Docker, that outlives the containers using it.",
+    "definedIn": "volumes"
+  },
+  {
+    "term": "volume driver",
+    "aliases": [
+      "volume drivers"
+    ],
+    "definition": "A plugin that stores a volume's data somewhere other than the host's disk.",
+    "definedIn": "volumes"
   },
   {
     "term": "writable layer",

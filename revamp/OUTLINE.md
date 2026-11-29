@@ -70,10 +70,10 @@ _Where a container's files live, and how to keep the data that matters._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 6.1 | **The writable layer** | `writable-layer` | Concept | Copy-on-write in plain words; why orders vanish after docker rm; why databases never keep data there. | `writable-layer-storage`, `storage-best-practices` | L6 | ⬜ |
-| 6.2 | **Volumes** | `volumes` | How-to | A named volume for PostgreSQL; docker volume commands; it survives rm; backup and restore with a helper container; volume drivers in brief. | `named-volumes`, `volume-inspection-backup`, `volume-drivers-and-plugins` | L6 | ⬜ |
-| 6.3 | **Bind mounts** | `bind-mounts` | How-to | Mount the café's site folder into nginx and edit live; -v vs. --mount; read-only mounts; slow mounts from the Windows file system; tmpfs for scratch files. | `bind-mounts`, `tmpfs-mounts` | L6 | ⬜ |
-| 6.4 | **Permission denied on a volume** | `volume-permission-denied` | Fix it | The app (not running as root) can't write to its volume: who owns the files (user ids), and three fixes. | `volume-permissions` | L6 | ⬜ |
+| 6.1 | **The writable layer** | `writable-layer` | Concept | Copy-on-write in plain words; why orders vanish after docker rm; why databases never keep data there. | `writable-layer-storage`, `storage-best-practices` | L6 | ✅ |
+| 6.2 | **Volumes** | `volumes` | How-to | A named volume for PostgreSQL; docker volume commands; it survives rm; backup and restore with a helper container; volume drivers in brief. | `named-volumes`, `volume-inspection-backup`, `volume-drivers-and-plugins` | L6 | ✅ |
+| 6.3 | **Bind mounts** | `bind-mounts` | How-to | Mount the café's site folder into nginx and edit live; -v vs. --mount; read-only mounts; slow mounts from the Windows file system; tmpfs for scratch files. | `bind-mounts`, `tmpfs-mounts` | L6 | ✅ |
+| 6.4 | **Permission denied on a volume** | `volume-permission-denied` | Fix it | The app (not running as root) can't write to its volume: who owns the files (user ids), and three fixes. | `volume-permissions` | L6 | ✅ |
 
 ### 7. Networking
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 18 written.
+**18 chapters, 59 lessons**, 22 written.
