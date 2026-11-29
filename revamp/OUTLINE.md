@@ -150,9 +150,9 @@ _Keep the café running when a process crashes or runs out of memory._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 13.1 | **Restart policies** | `restart-policies` | Concept | no, on-failure, always, unless-stopped; in Compose; what they do after a reboot. | `container-restart-policies` | L8 | ⬜ |
-| 13.2 | **Resource limits** | `resource-limits` | How-to | --memory, --cpus; the out-of-memory kill and exit code 137; docker stats; limits in Compose. | `container-resource-limits` | L15 | ⬜ |
-| 13.3 | **A container that keeps restarting** | `restarting-containers` | Fix it | The API restarts every few minutes at lunchtime: docker inspect state, OOMKilled, an unhealthy health check, a crash loop with a restart policy. | *(new)* | L15 | ⬜ |
+| 13.1 | **Restart policies** | `restart-policies` | Concept | no, on-failure, always, unless-stopped; in Compose; what they do after a reboot. | `container-restart-policies` | L8 | ✅ |
+| 13.2 | **Resource limits** | `resource-limits` | How-to | --memory, --cpus; the out-of-memory kill and exit code 137; docker stats; limits in Compose. | `container-resource-limits` | L15 | ✅ |
+| 13.3 | **A container that keeps restarting** | `restarting-containers` | Fix it | The API restarts every few minutes at lunchtime: docker inspect state, OOMKilled, an unhealthy health check, a crash loop with a restart policy. | *(new)* | L15 | ✅ |
 
 ### 14. Observability
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 45 written.
+**18 chapters, 59 lessons**, 48 written.

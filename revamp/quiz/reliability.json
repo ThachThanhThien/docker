@@ -1,0 +1,298 @@
+[
+ {
+  "id": "rl-01",
+  "topic": "reliability",
+  "lesson": "restart-policies",
+  "type": "match-pair",
+  "prompt": "Match each restart policy to when Docker restarts the container.",
+  "pairs": [
+   {
+    "left": "no",
+    "right": "Never"
+   },
+   {
+    "left": "on-failure",
+    "right": "After an exit with an error"
+   },
+   {
+    "left": "always",
+    "right": "Whenever it stops, and after the daemon restarts"
+   },
+   {
+    "left": "unless-stopped",
+    "right": "Like always, except after you stopped it yourself"
+   }
+  ],
+  "explanation": "unless-stopped is the usual choice for services."
+ },
+ {
+  "id": "rl-02",
+  "topic": "reliability",
+  "lesson": "restart-policies",
+  "type": "single-choice",
+  "prompt": "You stopped cafe-web for maintenance, then the server rebooted. With restart: unless-stopped, what happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It starts again"
+   },
+   {
+    "id": "b",
+    "text": "It stays stopped"
+   },
+   {
+    "id": "c",
+    "text": "It is removed"
+   },
+   {
+    "id": "d",
+    "text": "It restarts every 10 seconds"
+   }
+  ],
+  "answer": "b",
+  "explanation": "unless-stopped respects a manual stop even after the daemon restarts; always would bring it back."
+ },
+ {
+  "id": "rl-03",
+  "topic": "reliability",
+  "lesson": "restart-policies",
+  "type": "single-choice",
+  "prompt": "The API still runs but no longer answers requests. Does a restart policy help?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes, always restarts it"
+   },
+   {
+    "id": "b",
+    "text": "No, restart policies react only to containers that stopped"
+   },
+   {
+    "id": "c",
+    "text": "Only on-failure does"
+   },
+   {
+    "id": "d",
+    "text": "Only with --rm"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A running but broken container needs monitoring or an orchestrator that acts on health checks."
+ },
+ {
+  "id": "rl-04",
+  "topic": "reliability",
+  "lesson": "restart-policies",
+  "type": "single-choice",
+  "prompt": "When does a restart policy start to apply?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Immediately"
+   },
+   {
+    "id": "b",
+    "text": "After the container has been up for at least 10 seconds"
+   },
+   {
+    "id": "c",
+    "text": "After one hour"
+   },
+   {
+    "id": "d",
+    "text": "Only after a reboot"
+   }
+  ],
+  "answer": "b",
+  "explanation": "This stops pointless loops for containers that can never start."
+ },
+ {
+  "id": "rl-05",
+  "topic": "reliability",
+  "lesson": "resource-limits",
+  "type": "single-choice",
+  "prompt": "What does --cpus 0.5 mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Half of the server's CPUs"
+   },
+   {
+    "id": "b",
+    "text": "At most half of one CPU's time"
+   },
+   {
+    "id": "c",
+    "text": "CPU number 0 or 5"
+   },
+   {
+    "id": "d",
+    "text": "50 processes"
+   }
+  ],
+  "answer": "b",
+  "explanation": "--cpus 1.5 would allow one and a half CPUs."
+ },
+ {
+  "id": "rl-06",
+  "topic": "reliability",
+  "lesson": "resource-limits",
+  "type": "single-choice",
+  "prompt": "The API reaches its --memory limit. What usually happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It gets slower"
+   },
+   {
+    "id": "b",
+    "text": "The kernel's OOM killer ends its process and the container exits with 137"
+   },
+   {
+    "id": "c",
+    "text": "Docker adds more memory"
+   },
+   {
+    "id": "d",
+    "text": "Nothing"
+   }
+  ],
+  "answer": "b",
+  "explanation": "CPU limits slow a container down; memory limits can kill it."
+ },
+ {
+  "id": "rl-07",
+  "topic": "reliability",
+  "lesson": "resource-limits",
+  "type": "single-choice",
+  "prompt": "How much memory may a container use if you set no limit?",
+  "options": [
+   {
+    "id": "a",
+    "text": "256 MB"
+   },
+   {
+    "id": "b",
+    "text": "As much as the host has"
+   },
+   {
+    "id": "c",
+    "text": "1 GB"
+   },
+   {
+    "id": "d",
+    "text": "Whatever docker stats says"
+   }
+  ],
+  "answer": "b",
+  "explanation": "By default a container has no resource constraints."
+ },
+ {
+  "id": "rl-08",
+  "topic": "reliability",
+  "lesson": "resource-limits",
+  "type": "single-choice",
+  "prompt": "Which Compose keys set memory and CPU limits for a service?",
+  "options": [
+   {
+    "id": "a",
+    "text": "memory and processor"
+   },
+   {
+    "id": "b",
+    "text": "mem_limit and cpus"
+   },
+   {
+    "id": "c",
+    "text": "limits and cores"
+   },
+   {
+    "id": "d",
+    "text": "ram and cpu_count"
+   }
+  ],
+  "answer": "b",
+  "explanation": "mem_limit and cpus are the service-level keys."
+ },
+ {
+  "id": "rl-09",
+  "topic": "reliability",
+  "lesson": "restarting-containers",
+  "type": "single-choice",
+  "prompt": "docker inspect shows OOMKilled true and exit code 137. What happened?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The program crashed with an error"
+   },
+   {
+    "id": "b",
+    "text": "The container hit its memory limit and was killed"
+   },
+   {
+    "id": "c",
+    "text": "Someone ran docker stop"
+   },
+   {
+    "id": "d",
+    "text": "The image is missing"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Check docker stats: steady high use means raise the limit; ever-growing use means a leak."
+ },
+ {
+  "id": "rl-10",
+  "topic": "reliability",
+  "lesson": "restarting-containers",
+  "type": "single-choice",
+  "prompt": "Which value tells you a container is in a restart loop?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Image"
+   },
+   {
+    "id": "b",
+    "text": "A growing RestartCount"
+   },
+   {
+    "id": "c",
+    "text": "Platform"
+   },
+   {
+    "id": "d",
+    "text": "Name"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Together with a short uptime in docker compose ps, it shows the policy is hiding repeated stops."
+ },
+ {
+  "id": "rl-11",
+  "topic": "reliability",
+  "lesson": "restarting-containers",
+  "type": "single-choice",
+  "prompt": "The API keeps restarting with exit code 1 and OOMKilled false. Where do you look next?",
+  "options": [
+   {
+    "id": "a",
+    "text": "docker stats only"
+   },
+   {
+    "id": "b",
+    "text": "The logs from before each restart"
+   },
+   {
+    "id": "c",
+    "text": "The volume"
+   },
+   {
+    "id": "d",
+    "text": "Docker Hub"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A non-zero exit without OOM is a crash; the last lines before each start show the error."
+ }
+]

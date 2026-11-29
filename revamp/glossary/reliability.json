@@ -1,0 +1,44 @@
+[
+ {
+  "term": "restart policy",
+  "aliases": [
+   "restart policies",
+   "unless-stopped"
+  ],
+  "definition": "A container setting that tells Docker when to start it again by itself: no, on-failure, always or unless-stopped.",
+  "definedIn": "restart-policies"
+ },
+ {
+  "term": "resource limit",
+  "aliases": [
+   "resource limits",
+   "memory limit",
+   "--memory",
+   "--cpus"
+  ],
+  "definition": "A cap on how much memory or CPU a container may use, enforced by its cgroup.",
+  "definedIn": "resource-limits"
+ },
+ {
+  "term": "OOM killer",
+  "aliases": [
+   "out-of-memory",
+   "OOM",
+   "OOMKilled"
+  ],
+  "definition": "The kernel feature that ends processes when memory runs out or a container exceeds its memory limit.",
+  "definedIn": "resource-limits"
+ },
+ {
+  "term": "restart loop",
+  "aliases": [],
+  "definition": "A container that keeps stopping and being restarted by its restart policy.",
+  "definedIn": "restarting-containers"
+ },
+ {
+  "term": "memory leak",
+  "aliases": [],
+  "definition": "A program keeping memory it no longer needs, so its use grows until it hits a limit.",
+  "definedIn": "restarting-containers"
+ }
+]
