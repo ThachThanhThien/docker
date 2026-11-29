@@ -4,11 +4,9 @@
     "slug": "what-is-docker",
     "title": "What Is Docker & Why Containers?",
     "lessons": [
-      "what-is-a-container",
-      "containers-vs-vms",
-      "namespaces-and-cgroups",
-      "docker-architecture",
-      "oci-standards"
+      "containers",
+      "containers-and-virtual-machines",
+      "docker-engine-and-desktop"
     ]
   },
   {
@@ -16,10 +14,8 @@
     "slug": "installing-docker",
     "title": "Installing Docker & Running Your First Container",
     "lessons": [
-      "docker-desktop-vs-engine",
-      "container-lifecycle-states",
-      "running-first-container",
-      "docker-run-flags"
+      "installing-docker",
+      "docker-run"
     ]
   },
   {
@@ -27,9 +23,8 @@
     "slug": "images-and-docker-hub",
     "title": "Images, Tags & Docker Hub",
     "lessons": [
-      "image-layers",
+      "images-and-layers",
       "tags-and-digests",
-      "pulling-and-inspecting-images",
       "docker-hub"
     ]
   },
@@ -38,12 +33,10 @@
     "slug": "managing-containers",
     "title": "Managing Containers",
     "lessons": [
-      "lifecycle-commands",
-      "removing-containers",
-      "executing-commands",
-      "container-logs",
-      "port-publishing",
-      "clean-system-prune"
+      "container-lifecycle",
+      "published-ports",
+      "logs-and-shells",
+      "disk-space"
     ]
   },
   {
@@ -51,10 +44,9 @@
     "slug": "your-first-dockerfile",
     "title": "Your First Dockerfile",
     "lessons": [
-      "dockerfile-anatomy",
-      "cmd-vs-entrypoint",
-      "exec-vs-shell-form",
-      "build-context-dockerignore"
+      "dockerfiles",
+      "build-context",
+      "cmd-and-entrypoint"
     ]
   },
   {
@@ -62,14 +54,9 @@
     "slug": "volumes-and-bind-mounts",
     "title": "Data Persistence: Volumes & Bind Mounts",
     "lessons": [
-      "writable-layer-storage",
-      "named-volumes",
-      "bind-mounts",
-      "tmpfs-mounts",
-      "volume-inspection-backup",
-      "volume-permissions",
-      "volume-drivers-and-plugins",
-      "storage-best-practices"
+      "writable-layer",
+      "volumes",
+      "bind-mounts"
     ]
   },
   {
@@ -77,14 +64,8 @@
     "slug": "container-networking",
     "title": "Container Networking Basics",
     "lessons": [
-      "default-bridge-network",
-      "user-defined-bridge",
-      "host-and-none-networking",
-      "port-publishing-vs-expose",
-      "custom-networks-cli",
-      "container-dns-troubleshooting",
-      "macvlan-and-ipvlan",
-      "network-security-isolation"
+      "container-networks",
+      "user-defined-networks"
     ]
   },
   {
@@ -92,11 +73,8 @@
     "slug": "configuration-and-lifecycle",
     "title": "Configuration & the Container Lifecycle",
     "lessons": [
-      "arg-vs-env",
-      "environment-files",
-      "container-restart-policies",
-      "stop-signals-and-exit-codes",
-      "dockerfile-instruction-reference"
+      "environment-variables",
+      "restart-policies"
     ]
   },
   {
@@ -104,8 +82,7 @@
     "slug": "dockerfile-best-practices",
     "title": "Dockerfile Best Practices & Layer Caching",
     "lessons": [
-      "layer-caching-order",
-      "combining-run-commands"
+      "layer-caching"
     ]
   },
   {
@@ -114,8 +91,7 @@
     "title": "Multi-Stage Builds & Small Images",
     "lessons": [
       "multi-stage-builds",
-      "copy-from-stages",
-      "minimal-base-images"
+      "base-images"
     ]
   },
   {
@@ -123,10 +99,8 @@
     "slug": "docker-compose-basics",
     "title": "Docker Compose: Multi-Container Apps",
     "lessons": [
-      "compose-specification",
-      "compose-services-and-build",
-      "compose-up-and-down",
-      "compose-networking-dns"
+      "docker-compose",
+      "compose-networks-and-volumes"
     ]
   },
   {
@@ -134,10 +108,9 @@
     "slug": "docker-compose-in-depth",
     "title": "Compose in Depth",
     "lessons": [
-      "compose-named-volumes",
-      "compose-depends-on-health",
-      "compose-env-interpolation",
-      "compose-profiles-and-overrides"
+      "startup-order-and-health-checks",
+      "compose-variables",
+      "compose-for-development"
     ]
   },
   {
@@ -145,10 +118,8 @@
     "slug": "registries-and-tagging",
     "title": "Registries & Tagging Strategies",
     "lessons": [
-      "github-container-registry",
-      "private-registries-auth",
-      "tagging-strategies",
-      "image-retention-and-cleanup"
+      "image-registries",
+      "tagging-strategies"
     ]
   },
   {
@@ -156,14 +127,11 @@
     "slug": "container-security",
     "title": "Container Security Fundamentals",
     "lessons": [
-      "non-root-user",
-      "dropping-linux-capabilities",
-      "secrets-hygiene",
-      "buildkit-secrets",
-      "vulnerability-scanning",
-      "read-only-rootfs",
-      "base-image-provenance",
-      "docker-daemon-security"
+      "non-root-containers",
+      "capabilities-and-read-only",
+      "secrets",
+      "image-vulnerabilities",
+      "docker-socket"
     ]
   },
   {
@@ -171,11 +139,10 @@
     "slug": "logging-and-debugging",
     "title": "Logging, Monitoring & Debugging Containers",
     "lessons": [
-      "docker-logs-and-drivers",
-      "healthcheck-instruction",
-      "container-resource-limits",
-      "docker-inspect-formatting",
-      "debugging-crashing-containers"
+      "logs-and-shells",
+      "container-exits-at-once",
+      "resource-limits",
+      "logging"
     ]
   },
   {
@@ -183,9 +150,8 @@
     "slug": "buildkit-and-multi-platform",
     "title": "BuildKit, Buildx & Multi-Platform Images",
     "lessons": [
-      "buildkit-features",
-      "buildkit-cache-mounts",
-      "docker-buildx-multiarch"
+      "buildkit",
+      "multi-platform-images"
     ]
   },
   {
@@ -193,8 +159,7 @@
     "slug": "devops-and-cicd",
     "title": "DevOps & the CI/CD Lifecycle",
     "lessons": [
-      "twelve-factor-containers",
-      "devops-pipeline-stages"
+      "delivery-pipelines"
     ]
   },
   {
@@ -202,9 +167,7 @@
     "slug": "cicd-with-github-actions",
     "title": "CI/CD with GitHub Actions",
     "lessons": [
-      "github-actions-docker-build",
-      "github-actions-cache",
-      "pushing-to-ghcr-actions"
+      "github-actions-builds"
     ]
   },
   {
@@ -212,9 +175,8 @@
     "slug": "deployment-strategies",
     "title": "Deployment Strategies",
     "lessons": [
-      "recreate-vs-rolling-deployment",
-      "blue-green-deployments",
-      "canary-deployments-health-gates"
+      "deployment-strategies",
+      "compose-deployments"
     ]
   },
   {
@@ -222,8 +184,7 @@
     "slug": "orchestration-concepts",
     "title": "Orchestration Concepts",
     "lessons": [
-      "why-orchestration",
-      "docker-swarm-vs-kubernetes"
+      "container-orchestration"
     ]
   },
   {
@@ -231,10 +192,8 @@
     "slug": "introduction-to-kubernetes",
     "title": "Introduction to Kubernetes",
     "lessons": [
-      "kubernetes-architecture",
-      "kubernetes-pods-and-deployments",
-      "kubernetes-services-networking",
-      "kubectl-basics"
+      "kubernetes",
+      "cafe-on-kubernetes"
     ]
   },
   {
@@ -242,7 +201,7 @@
     "slug": "infrastructure-as-code",
     "title": "Infrastructure as Code",
     "lessons": [
-      "declarative-iac-gitops"
+      "infrastructure-as-code"
     ]
   },
   {
@@ -250,9 +209,8 @@
     "slug": "observability",
     "title": "Observability: Logs, Metrics & Health",
     "lessons": [
-      "three-pillars-observability",
-      "structured-json-logging",
-      "prometheus-metrics-scraping"
+      "logging",
+      "metrics"
     ]
   },
   {

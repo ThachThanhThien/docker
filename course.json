@@ -3,7 +3,54 @@
   "id": "docker",
   "name": "Docker Learn",
   "subject": "Docker & DevOps",
-  "description": "Learn Docker and DevOps in five-minute bites: containers, images, Dockerfiles, Compose, multi-stage builds, CI/CD, security, and orchestration.",
+  "format": "guided",
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "blurb": "From \"what is a container\" to the café's order API running in an image you built yourself.",
+      "level": "beginner"
+    },
+    {
+      "id": "multi-container",
+      "title": "Multi-container apps",
+      "blurb": "Data, networks, Docker Compose, faster and smaller builds, and registries.",
+      "level": "intermediate"
+    },
+    {
+      "id": "production",
+      "title": "Docker in production",
+      "blurb": "Deep dives, picked as you need them: security, how containers work, reliability, observability, CI/CD, deployment and orchestration.",
+      "level": "advanced"
+    }
+  ],
+  "kinds": [
+    {
+      "id": "concept",
+      "label": "Concept",
+      "hint": "What something is and why it exists",
+      "tone": "violet"
+    },
+    {
+      "id": "task",
+      "label": "How-to",
+      "hint": "Steps to get one job done",
+      "tone": "emerald"
+    },
+    {
+      "id": "build",
+      "label": "Project",
+      "hint": "Put a chapter together in a small project",
+      "tone": "orange"
+    },
+    {
+      "id": "troubleshoot",
+      "label": "Fix it",
+      "hint": "A symptom, its cause and the fix",
+      "tone": "blue"
+    }
+  ],
+  "description": "Learn Docker step by step: containers, images and Dockerfiles, then multi-container apps with Compose, and running Docker in production with CI/CD, deployment and orchestration, with one running example, quizzes and progress tracking.",
   "brand": {
     "color": "#2496ed",
     "scale": {
@@ -31,10 +78,10 @@
     ]
   },
   "home": {
-    "badge": "Current Docker Engine (29.x) & Compose v2",
+    "badge": "Docker Engine 29.10 & Compose 5.8",
     "headline": [
-      "Master Docker and DevOps in ",
-      "five-minute bites",
+      "Learn Docker and DevOps ",
+      "step by step",
       "."
     ],
     "searchExamples": [
@@ -42,7 +89,7 @@
       "compose.yaml",
       "multi-stage"
     ],
-    "featuredLesson": "what-is-a-container",
+    "featuredLesson": "images-and-layers",
     "featuredCode": {
       "lang": "docker",
       "code": "FROM alpine:3.20\nRUN apk add --no-cache nodejs\nWORKDIR /app\nCOPY package.json ./\nRUN npm install --omit=dev\nCOPY src/ ./src/\nUSER node\nCMD [\"node\", \"src/index.js\"]"
@@ -63,6 +110,10 @@
     "docker",
     "yaml",
     "bash",
+    "powershell",
+    "javascript",
+    "nginx",
+    "sql",
     "json"
   ]
 }

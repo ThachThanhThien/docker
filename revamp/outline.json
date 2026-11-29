@@ -1,0 +1,1143 @@
+{
+ "tracks": [
+  {
+   "id": "foundations",
+   "title": "Foundations",
+   "level": "beginner",
+   "blurb": "From \"what is a container\" to the café's order API running in an image you built yourself."
+  },
+  {
+   "id": "multi-container",
+   "title": "Multi-container apps",
+   "level": "intermediate",
+   "blurb": "Data, networks, Docker Compose, faster and smaller builds, and registries."
+  },
+  {
+   "id": "production",
+   "title": "Docker in production",
+   "level": "advanced",
+   "blurb": "Deep dives, picked as you need them: security, how containers work, reliability, observability, CI/CD, deployment and orchestration."
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "id": "containers",
+   "track": "foundations",
+   "title": "Containers",
+   "blurb": "What a container is, and how it differs from a virtual machine.",
+   "lessons": [
+    {
+     "slug": "containers",
+     "title": "Containers",
+     "kind": "concept",
+     "aliases": [
+      "what-is-a-container"
+     ],
+     "from": [
+      1
+     ],
+     "content": "The café's \"works on my machine\" problem; a container = an app plus everything it needs, isolated from the rest of the computer; image vs. container."
+    },
+    {
+     "slug": "containers-and-virtual-machines",
+     "title": "Containers and virtual machines",
+     "kind": "concept",
+     "aliases": [
+      "containers-vs-vms"
+     ],
+     "from": [
+      1
+     ],
+     "content": "What a kernel is; a VM brings its own OS, a container shares the host's kernel; size and start-up measured; why Docker on Windows and macOS runs a small Linux VM."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "id": "docker",
+   "track": "foundations",
+   "title": "Docker",
+   "blurb": "The pieces Docker is made of, and getting it onto your computer.",
+   "lessons": [
+    {
+     "slug": "docker-engine-and-desktop",
+     "title": "Docker Engine and Docker Desktop",
+     "kind": "concept",
+     "aliases": [
+      "docker-architecture",
+      "docker-desktop-vs-engine"
+     ],
+     "from": [
+      1
+     ],
+     "content": "Client, daemon (dockerd) and API, registries; what docker run asks the daemon to do (stepped diagram); Docker Desktop = Engine in a VM plus a GUI, and its licence terms."
+    },
+    {
+     "slug": "installing-docker",
+     "title": "Installing Docker",
+     "kind": "task",
+     "aliases": [],
+     "from": [
+      2
+     ],
+     "content": "Docker Desktop on Windows (WSL 2) and macOS, Docker Engine on Linux; docker version, docker run hello-world and what its output says; the docker group warning."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "id": "running-containers",
+   "track": "foundations",
+   "title": "Running containers",
+   "blurb": "Start, stop, reach and look inside containers.",
+   "lessons": [
+    {
+     "slug": "docker-run",
+     "title": "The docker run command",
+     "kind": "task",
+     "aliases": [
+      "running-first-container",
+      "docker-run-flags"
+     ],
+     "from": [
+      2
+     ],
+     "content": "Serve a placeholder café page with nginx: -d, --name, --rm, -p 8080:80, docker ps; what happened step by step (pull, create, start)."
+    },
+    {
+     "slug": "container-lifecycle",
+     "title": "The container lifecycle",
+     "kind": "concept",
+     "aliases": [
+      "container-lifecycle-states",
+      "lifecycle-commands",
+      "removing-containers"
+     ],
+     "from": [
+      4
+     ],
+     "content": "Created, running, paused, exited; stop, start, restart, kill, rm; files survive a stop but not rm; exit codes in brief."
+    },
+    {
+     "slug": "published-ports",
+     "title": "Published ports",
+     "kind": "concept",
+     "aliases": [
+      "port-publishing",
+      "port-publishing-vs-expose"
+     ],
+     "from": [
+      4
+     ],
+     "content": "A container has its own network; -p host:container; binding to 127.0.0.1; port already allocated; EXPOSE only documents a port."
+    },
+    {
+     "slug": "logs-and-shells",
+     "title": "Logs and shells",
+     "kind": "task",
+     "aliases": [
+      "container-logs",
+      "executing-commands",
+      "docker-inspect-formatting"
+     ],
+     "from": [
+      4,
+      15
+     ],
+     "content": "docker logs -f --tail, docker exec -it ... sh, docker inspect --format, docker stats."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "id": "images",
+   "track": "foundations",
+   "title": "Images",
+   "blurb": "What an image is made of, how it is named, where it comes from, and the disk space it takes.",
+   "lessons": [
+    {
+     "slug": "images-and-layers",
+     "title": "Images and layers",
+     "kind": "concept",
+     "aliases": [
+      "image-layers"
+     ],
+     "from": [
+      3
+     ],
+     "content": "An image = read-only layers plus settings; layers shared between images; each container's thin writable layer (stepped diagram); docker image history."
+    },
+    {
+     "slug": "tags-and-digests",
+     "title": "Tags and digests",
+     "kind": "concept",
+     "aliases": [
+      "pulling-and-inspecting-images"
+     ],
+     "from": [
+      3
+     ],
+     "content": "name:tag, why latest is just a name, digests pin one exact image, pulling by digest; one tag for several platforms in brief."
+    },
+    {
+     "slug": "docker-hub",
+     "title": "Docker Hub",
+     "kind": "concept",
+     "aliases": [],
+     "from": [
+      3
+     ],
+     "content": "Registries; Docker Official Images and verified publishers; pull limits; how to choose an image: official, maintained, small."
+    },
+    {
+     "slug": "disk-space",
+     "title": "Disk space",
+     "kind": "task",
+     "aliases": [
+      "clean-system-prune"
+     ],
+     "from": [
+      4
+     ],
+     "content": "What fills the disk; docker system df; each prune command and what it deletes (volumes only when asked)."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "id": "dockerfiles",
+   "track": "foundations",
+   "title": "Dockerfiles",
+   "blurb": "Build your own image for the café's order API, start it the right way and configure it.",
+   "lessons": [
+    {
+     "slug": "dockerfiles",
+     "title": "Dockerfiles",
+     "kind": "task",
+     "aliases": [
+      "dockerfile-anatomy",
+      "dockerfile-instruction-reference"
+     ],
+     "from": [
+      5
+     ],
+     "content": "The order API's first Dockerfile: FROM, WORKDIR, COPY, RUN npm ci, CMD; docker build -t cafe-api .; run it and call it with curl."
+    },
+    {
+     "slug": "build-context",
+     "title": "The build context",
+     "kind": "concept",
+     "aliases": [
+      "build-context-dockerignore"
+     ],
+     "from": [
+      5
+     ],
+     "content": "What docker build . sends to the builder; COPY paths are relative to it; .dockerignore for node_modules, .env, .git."
+    },
+    {
+     "slug": "cmd-and-entrypoint",
+     "title": "CMD and ENTRYPOINT",
+     "kind": "concept",
+     "aliases": [
+      "cmd-vs-entrypoint",
+      "exec-vs-shell-form",
+      "stop-signals-and-exit-codes"
+     ],
+     "from": [
+      5
+     ],
+     "content": "Exec form vs. shell form; the main process (PID 1) and signals; why docker stop sometimes takes 10 seconds; --init and STOPSIGNAL."
+    },
+    {
+     "slug": "environment-variables",
+     "title": "Environment variables and build arguments",
+     "kind": "concept",
+     "aliases": [
+      "arg-vs-env",
+      "environment-files"
+     ],
+     "from": [
+      8
+     ],
+     "content": "ENV defaults, -e, --env-file; settings live outside the image; ARG vs. ENV and their scope; why neither is a place for passwords."
+    },
+    {
+     "slug": "container-exits-at-once",
+     "title": "A container that exits at once",
+     "kind": "troubleshoot",
+     "aliases": [
+      "debugging-crashing-containers"
+     ],
+     "from": [
+      15
+     ],
+     "content": "The API container stops right after it starts: exit code and logs, a wrong CMD, a missing file, a process that goes to the background; a shell in the image to look."
+    },
+    {
+     "slug": "project-order-api-container",
+     "title": "Project: the order API in a container",
+     "kind": "build",
+     "aliases": [],
+     "from": [
+      5
+     ],
+     "content": "Dockerfile, .dockerignore, PORT from the environment, build, run, test, stop cleanly, rebuild after a code change."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "id": "data",
+   "track": "multi-container",
+   "title": "Data",
+   "blurb": "Where a container's files live, and how to keep the data that matters.",
+   "lessons": [
+    {
+     "slug": "writable-layer",
+     "title": "The writable layer",
+     "kind": "concept",
+     "aliases": [
+      "writable-layer-storage",
+      "storage-best-practices"
+     ],
+     "from": [
+      6
+     ],
+     "content": "Copy-on-write in plain words; why orders vanish after docker rm; why databases never keep data there."
+    },
+    {
+     "slug": "volumes",
+     "title": "Volumes",
+     "kind": "task",
+     "aliases": [
+      "named-volumes",
+      "volume-inspection-backup",
+      "volume-drivers-and-plugins"
+     ],
+     "from": [
+      6
+     ],
+     "content": "A named volume for PostgreSQL; docker volume commands; it survives rm; backup and restore with a helper container; volume drivers in brief."
+    },
+    {
+     "slug": "bind-mounts",
+     "title": "Bind mounts",
+     "kind": "task",
+     "aliases": [
+      "tmpfs-mounts"
+     ],
+     "from": [
+      6
+     ],
+     "content": "Mount the café's site folder into nginx and edit live; -v vs. --mount; read-only mounts; slow mounts from the Windows file system; tmpfs for scratch files."
+    },
+    {
+     "slug": "volume-permission-denied",
+     "title": "Permission denied on a volume",
+     "kind": "troubleshoot",
+     "aliases": [
+      "volume-permissions"
+     ],
+     "from": [
+      6
+     ],
+     "content": "The app (not running as root) can't write to its volume: who owns the files (user ids), and three fixes."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "id": "networking",
+   "track": "multi-container",
+   "title": "Networking",
+   "blurb": "How containers reach each other and the outside world.",
+   "lessons": [
+    {
+     "slug": "container-networks",
+     "title": "Container networks",
+     "kind": "concept",
+     "aliases": [
+      "default-bridge-network",
+      "host-and-none-networking",
+      "macvlan-and-ipvlan"
+     ],
+     "from": [
+      7
+     ],
+     "content": "The default bridge network, each container's own address, how -p fits in; host and none; macvlan and ipvlan in two sentences."
+    },
+    {
+     "slug": "user-defined-networks",
+     "title": "User-defined networks",
+     "kind": "task",
+     "aliases": [
+      "user-defined-bridge",
+      "custom-networks-cli",
+      "network-security-isolation"
+     ],
+     "from": [
+      7
+     ],
+     "content": "Create cafe-net, run PostgreSQL and the API on it, reach the database by name; why the default bridge has no names; keeping networks apart."
+    },
+    {
+     "slug": "unreachable-containers",
+     "title": "Containers that can't reach each other",
+     "kind": "troubleshoot",
+     "aliases": [
+      "container-dns-troubleshooting"
+     ],
+     "from": [
+      7
+     ],
+     "content": "ECONNREFUSED / ENOTFOUND: localhost inside a container, the default bridge, different networks, an app listening on 127.0.0.1, published vs. internal port."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "id": "docker-compose",
+   "track": "multi-container",
+   "title": "Docker Compose",
+   "blurb": "Describe the whole café app in one file and start it with one command.",
+   "lessons": [
+    {
+     "slug": "docker-compose",
+     "title": "Docker Compose",
+     "kind": "task",
+     "aliases": [
+      "compose-specification",
+      "compose-services-and-build",
+      "compose-up-and-down"
+     ],
+     "from": [
+      11
+     ],
+     "content": "compose.yaml for web + api + db; docker compose up -d, ps, logs, down; the Compose Specification; version: is obsolete."
+    },
+    {
+     "slug": "compose-networks-and-volumes",
+     "title": "Compose networks and volumes",
+     "kind": "concept",
+     "aliases": [
+      "compose-networking-dns",
+      "compose-named-volumes"
+     ],
+     "from": [
+      11
+     ],
+     "content": "The project network and service names; named volumes in Compose; what down and down -v remove; publishing only the web port."
+    },
+    {
+     "slug": "startup-order-and-health-checks",
+     "title": "Startup order and health checks",
+     "kind": "concept",
+     "aliases": [
+      "compose-depends-on-health",
+      "healthcheck-instruction"
+     ],
+     "from": [
+      12
+     ],
+     "content": "depends_on starts containers in order but doesn't wait for ready; healthcheck and condition: service_healthy; the HEALTHCHECK instruction."
+    },
+    {
+     "slug": "compose-variables",
+     "title": "Variables in Compose",
+     "kind": "task",
+     "aliases": [
+      "compose-env-interpolation"
+     ],
+     "from": [
+      12
+     ],
+     "content": "${VAR:-default}, the .env file vs. env_file:, docker compose config to see the result."
+    },
+    {
+     "slug": "compose-for-development",
+     "title": "Compose for development",
+     "kind": "task",
+     "aliases": [
+      "compose-profiles-and-overrides"
+     ],
+     "from": [
+      12
+     ],
+     "content": "compose.override.yaml, -f, profiles for extra tools, docker compose watch for live code changes."
+    },
+    {
+     "slug": "project-cafe-compose",
+     "title": "Project: the café app with Compose",
+     "kind": "build",
+     "aliases": [],
+     "from": [
+      11,
+      12
+     ],
+     "content": "nginx serving the site and forwarding /api, the API, PostgreSQL with a volume and health check, settings in .env; one command to start it all."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "id": "image-builds",
+   "track": "multi-container",
+   "title": "Image builds",
+   "blurb": "Faster builds and smaller images.",
+   "lessons": [
+    {
+     "slug": "layer-caching",
+     "title": "Layer caching",
+     "kind": "concept",
+     "aliases": [
+      "layer-caching-order",
+      "combining-run-commands"
+     ],
+     "from": [
+      9
+     ],
+     "content": "When a step is reused and when everything after it is rebuilt (stepped diagram); copy package*.json first; one RUN that installs and cleans up."
+    },
+    {
+     "slug": "multi-stage-builds",
+     "title": "Multi-stage builds",
+     "kind": "task",
+     "aliases": [
+      "copy-from-stages"
+     ],
+     "from": [
+      10
+     ],
+     "content": "A build stage and a small runtime stage; COPY --from; --target; measured image sizes before and after."
+    },
+    {
+     "slug": "base-images",
+     "title": "Base images",
+     "kind": "concept",
+     "aliases": [
+      "minimal-base-images"
+     ],
+     "from": [
+      10
+     ],
+     "content": "Full, -slim, Alpine (musl), distroless, scratch: sizes measured for the café API, and what each costs you."
+    },
+    {
+     "slug": "buildkit",
+     "title": "BuildKit",
+     "kind": "concept",
+     "aliases": [
+      "buildkit-features",
+      "buildkit-cache-mounts"
+     ],
+     "from": [
+      16
+     ],
+     "content": "BuildKit is the default builder; docker buildx; cache mounts for npm; builders and build output in brief."
+    },
+    {
+     "slug": "multi-platform-images",
+     "title": "Multi-platform images",
+     "kind": "task",
+     "aliases": [
+      "docker-buildx-multiarch"
+     ],
+     "from": [
+      16
+     ],
+     "content": "amd64 vs. arm64; docker buildx build --platform; emulation and its speed; one tag that serves both."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "id": "registries",
+   "track": "multi-container",
+   "title": "Registries",
+   "blurb": "Share images between machines, and name them so you always know what runs.",
+   "lessons": [
+    {
+     "slug": "image-registries",
+     "title": "Image registries",
+     "kind": "task",
+     "aliases": [
+      "private-registries-auth",
+      "github-container-registry"
+     ],
+     "from": [
+      13
+     ],
+     "content": "Tag and push to a registry, pull it elsewhere; a local registry for practice; Docker Hub and GHCR login; private repositories; credential helpers."
+    },
+    {
+     "slug": "tagging-strategies",
+     "title": "Tagging strategies",
+     "kind": "concept",
+     "aliases": [
+      "image-retention-and-cleanup"
+     ],
+     "from": [
+      13
+     ],
+     "content": "Version tags, git commit tags, latest, immutable tags, deploying by digest; cleaning up old images in a registry."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "id": "security",
+   "track": "production",
+   "title": "Security",
+   "blurb": "Make the café's containers hard to break into and hard to misuse.",
+   "lessons": [
+    {
+     "slug": "non-root-containers",
+     "title": "Non-root containers",
+     "kind": "task",
+     "aliases": [
+      "non-root-user"
+     ],
+     "from": [
+      14
+     ],
+     "content": "Containers run as root by default; USER (the node user in the official image); --user; rootless mode in brief."
+    },
+    {
+     "slug": "capabilities-and-read-only",
+     "title": "Capabilities and read-only containers",
+     "kind": "task",
+     "aliases": [
+      "dropping-linux-capabilities",
+      "read-only-rootfs"
+     ],
+     "from": [
+      14
+     ],
+     "content": "--cap-drop ALL, --cap-add, no-new-privileges, --read-only plus tmpfs; why --privileged is dangerous."
+    },
+    {
+     "slug": "secrets",
+     "title": "Secrets",
+     "kind": "concept",
+     "aliases": [
+      "secrets-hygiene",
+      "buildkit-secrets"
+     ],
+     "from": [
+      14
+     ],
+     "content": "Why ENV, ARG and COPY leak passwords (image history); build secrets; Compose secrets in /run/secrets."
+    },
+    {
+     "slug": "image-vulnerabilities",
+     "title": "Image vulnerabilities",
+     "kind": "task",
+     "aliases": [
+      "vulnerability-scanning",
+      "base-image-provenance"
+     ],
+     "from": [
+      14
+     ],
+     "content": "What a CVE is; scanning the café image; fixing by updating the base image; SBOMs and provenance in brief."
+    },
+    {
+     "slug": "docker-socket",
+     "title": "The Docker socket",
+     "kind": "concept",
+     "aliases": [
+      "docker-daemon-security"
+     ],
+     "from": [
+      14
+     ],
+     "content": "Access to the daemon = root on the host; the docker group; mounting /var/run/docker.sock; the API over TCP needs TLS."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "id": "under-the-hood",
+   "track": "production",
+   "title": "Under the hood",
+   "blurb": "The Linux features and the standards that make containers work.",
+   "lessons": [
+    {
+     "slug": "namespaces-and-cgroups",
+     "title": "Namespaces and cgroups",
+     "kind": "concept",
+     "aliases": [],
+     "from": [
+      1
+     ],
+     "content": "What a container's process can see (namespaces) and use (cgroups), shown on a running container."
+    },
+    {
+     "slug": "oci-and-runtimes",
+     "title": "OCI and container runtimes",
+     "kind": "concept",
+     "aliases": [
+      "oci-standards"
+     ],
+     "from": [
+      1
+     ],
+     "content": "The three OCI specs; dockerd → containerd → runc; the containerd image store; other tools that run the same images."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "id": "reliability",
+   "track": "production",
+   "title": "Reliability",
+   "blurb": "Keep the café running when a process crashes or runs out of memory.",
+   "lessons": [
+    {
+     "slug": "restart-policies",
+     "title": "Restart policies",
+     "kind": "concept",
+     "aliases": [
+      "container-restart-policies"
+     ],
+     "from": [
+      8
+     ],
+     "content": "no, on-failure, always, unless-stopped; in Compose; what they do after a reboot."
+    },
+    {
+     "slug": "resource-limits",
+     "title": "Resource limits",
+     "kind": "task",
+     "aliases": [
+      "container-resource-limits"
+     ],
+     "from": [
+      15
+     ],
+     "content": "--memory, --cpus; the out-of-memory kill and exit code 137; docker stats; limits in Compose."
+    },
+    {
+     "slug": "restarting-containers",
+     "title": "A container that keeps restarting",
+     "kind": "troubleshoot",
+     "aliases": [],
+     "from": [
+      15
+     ],
+     "content": "The API restarts every few minutes at lunchtime: docker inspect state, OOMKilled, an unhealthy health check, a crash loop with a restart policy."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "id": "observability",
+   "track": "production",
+   "title": "Observability",
+   "blurb": "See what the café's containers are doing: logs and metrics.",
+   "lessons": [
+    {
+     "slug": "logging",
+     "title": "Logging",
+     "kind": "concept",
+     "aliases": [
+      "docker-logs-and-drivers",
+      "structured-json-logging"
+     ],
+     "from": [
+      15,
+      23
+     ],
+     "content": "Write to stdout/stderr; logging drivers (json-file, local); log rotation; structured JSON logs."
+    },
+    {
+     "slug": "metrics",
+     "title": "Metrics",
+     "kind": "task",
+     "aliases": [
+      "three-pillars-observability",
+      "prometheus-metrics-scraping"
+     ],
+     "from": [
+      23
+     ],
+     "content": "Logs, metrics and traces in plain words; a /metrics endpoint on the API; Prometheus in the Compose file scraping it."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "id": "ci-cd",
+   "track": "production",
+   "title": "CI/CD pipelines",
+   "blurb": "Build, test and publish the café image automatically on every change.",
+   "lessons": [
+    {
+     "slug": "delivery-pipelines",
+     "title": "Delivery pipelines",
+     "kind": "concept",
+     "aliases": [
+      "devops-pipeline-stages",
+      "twelve-factor-containers"
+     ],
+     "from": [
+      17
+     ],
+     "content": "DevOps in one paragraph; build, test, scan, push, deploy for an image; build once, deploy the same image everywhere (Twelve-Factor)."
+    },
+    {
+     "slug": "github-actions-builds",
+     "title": "Image builds in GitHub Actions",
+     "kind": "task",
+     "aliases": [
+      "github-actions-docker-build",
+      "github-actions-cache",
+      "pushing-to-ghcr-actions"
+     ],
+     "from": [
+      18
+     ],
+     "content": "A workflow that builds the café image, tags it (metadata-action), pushes it to GHCR with GITHUB_TOKEN and permissions, and reuses the build cache (type=gha)."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "id": "deployment",
+   "track": "production",
+   "title": "Deployment",
+   "blurb": "Ship a new version of the café without breaking it, and roll back when you must.",
+   "lessons": [
+    {
+     "slug": "deployment-strategies",
+     "title": "Deployment strategies",
+     "kind": "concept",
+     "aliases": [
+      "recreate-vs-rolling-deployment",
+      "blue-green-deployments",
+      "canary-deployments-health-gates"
+     ],
+     "from": [
+      19
+     ],
+     "content": "Recreate, rolling, blue-green, canary; health gates; rolling back to the previous tag."
+    },
+    {
+     "slug": "compose-deployments",
+     "title": "Deployments with Compose",
+     "kind": "task",
+     "aliases": [],
+     "from": [
+      19
+     ],
+     "content": "Update the café on one server: pull a new tag, docker compose up -d --wait, roll back; a blue-green switch with nginx."
+    },
+    {
+     "slug": "infrastructure-as-code",
+     "title": "Infrastructure as code and GitOps",
+     "kind": "concept",
+     "aliases": [
+      "declarative-iac-gitops"
+     ],
+     "from": [
+      22
+     ],
+     "content": "Declarative vs. step-by-step; Terraform/OpenTofu and GitOps tools in brief; where Compose files and Kubernetes manifests fit."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "id": "orchestration",
+   "track": "production",
+   "title": "Orchestration",
+   "blurb": "When one server is not enough: orchestrators and a first look at Kubernetes.",
+   "lessons": [
+    {
+     "slug": "container-orchestration",
+     "title": "Container orchestration",
+     "kind": "concept",
+     "aliases": [
+      "why-orchestration",
+      "docker-swarm-vs-kubernetes"
+     ],
+     "from": [
+      20
+     ],
+     "content": "What one server can't do; Swarm, Kubernetes and managed services compared; desired state."
+    },
+    {
+     "slug": "kubernetes",
+     "title": "Kubernetes",
+     "kind": "concept",
+     "aliases": [
+      "kubernetes-architecture",
+      "kubernetes-pods-and-deployments",
+      "kubernetes-services-networking"
+     ],
+     "from": [
+      21
+     ],
+     "content": "Control plane and nodes; Pods, Deployments, ReplicaSets, Services, in plain words."
+    },
+    {
+     "slug": "cafe-on-kubernetes",
+     "title": "The café on Kubernetes",
+     "kind": "task",
+     "aliases": [
+      "kubectl-basics"
+     ],
+     "from": [
+      21
+     ],
+     "content": "A Deployment and a Service for the API on a local cluster; kubectl apply, get, describe, logs, scale, a rolling update."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "id": "final-project",
+   "track": "production",
+   "title": "Final project",
+   "blurb": "Everything together: build, ship and run the café.",
+   "lessons": [
+    {
+     "slug": "capstone-containerize-ship-operate",
+     "title": "Project: build, ship and run the café",
+     "kind": "build",
+     "aliases": [],
+     "from": [
+      24
+     ],
+     "content": "A hardened multi-stage image, Compose with health checks and limits, a workflow that pushes to GHCR, a deploy with a health gate and a rollback, logs and metrics."
+    }
+   ]
+  }
+ ],
+ "legacy": [
+  {
+   "n": 1,
+   "slug": "what-is-docker",
+   "title": "What Is Docker & Why Containers?",
+   "lessons": [
+    "containers",
+    "containers-and-virtual-machines",
+    "docker-engine-and-desktop"
+   ]
+  },
+  {
+   "n": 2,
+   "slug": "installing-docker",
+   "title": "Installing Docker & Running Your First Container",
+   "lessons": [
+    "installing-docker",
+    "docker-run"
+   ]
+  },
+  {
+   "n": 3,
+   "slug": "images-and-docker-hub",
+   "title": "Images, Tags & Docker Hub",
+   "lessons": [
+    "images-and-layers",
+    "tags-and-digests",
+    "docker-hub"
+   ]
+  },
+  {
+   "n": 4,
+   "slug": "managing-containers",
+   "title": "Managing Containers",
+   "lessons": [
+    "container-lifecycle",
+    "published-ports",
+    "logs-and-shells",
+    "disk-space"
+   ]
+  },
+  {
+   "n": 5,
+   "slug": "your-first-dockerfile",
+   "title": "Your First Dockerfile",
+   "lessons": [
+    "dockerfiles",
+    "build-context",
+    "cmd-and-entrypoint"
+   ]
+  },
+  {
+   "n": 6,
+   "slug": "volumes-and-bind-mounts",
+   "title": "Data Persistence: Volumes & Bind Mounts",
+   "lessons": [
+    "writable-layer",
+    "volumes",
+    "bind-mounts"
+   ]
+  },
+  {
+   "n": 7,
+   "slug": "container-networking",
+   "title": "Container Networking Basics",
+   "lessons": [
+    "container-networks",
+    "user-defined-networks"
+   ]
+  },
+  {
+   "n": 8,
+   "slug": "configuration-and-lifecycle",
+   "title": "Configuration & the Container Lifecycle",
+   "lessons": [
+    "environment-variables",
+    "restart-policies"
+   ]
+  },
+  {
+   "n": 9,
+   "slug": "dockerfile-best-practices",
+   "title": "Dockerfile Best Practices & Layer Caching",
+   "lessons": [
+    "layer-caching"
+   ]
+  },
+  {
+   "n": 10,
+   "slug": "multi-stage-builds",
+   "title": "Multi-Stage Builds & Small Images",
+   "lessons": [
+    "multi-stage-builds",
+    "base-images"
+   ]
+  },
+  {
+   "n": 11,
+   "slug": "docker-compose-basics",
+   "title": "Docker Compose: Multi-Container Apps",
+   "lessons": [
+    "docker-compose",
+    "compose-networks-and-volumes"
+   ]
+  },
+  {
+   "n": 12,
+   "slug": "docker-compose-in-depth",
+   "title": "Compose in Depth",
+   "lessons": [
+    "startup-order-and-health-checks",
+    "compose-variables",
+    "compose-for-development"
+   ]
+  },
+  {
+   "n": 13,
+   "slug": "registries-and-tagging",
+   "title": "Registries & Tagging Strategies",
+   "lessons": [
+    "image-registries",
+    "tagging-strategies"
+   ]
+  },
+  {
+   "n": 14,
+   "slug": "container-security",
+   "title": "Container Security Fundamentals",
+   "lessons": [
+    "non-root-containers",
+    "capabilities-and-read-only",
+    "secrets",
+    "image-vulnerabilities",
+    "docker-socket"
+   ]
+  },
+  {
+   "n": 15,
+   "slug": "logging-and-debugging",
+   "title": "Logging, Monitoring & Debugging Containers",
+   "lessons": [
+    "logs-and-shells",
+    "container-exits-at-once",
+    "resource-limits",
+    "logging"
+   ]
+  },
+  {
+   "n": 16,
+   "slug": "buildkit-and-multi-platform",
+   "title": "BuildKit, Buildx & Multi-Platform Images",
+   "lessons": [
+    "buildkit",
+    "multi-platform-images"
+   ]
+  },
+  {
+   "n": 17,
+   "slug": "devops-and-cicd",
+   "title": "DevOps & the CI/CD Lifecycle",
+   "lessons": [
+    "delivery-pipelines"
+   ]
+  },
+  {
+   "n": 18,
+   "slug": "cicd-with-github-actions",
+   "title": "CI/CD with GitHub Actions",
+   "lessons": [
+    "github-actions-builds"
+   ]
+  },
+  {
+   "n": 19,
+   "slug": "deployment-strategies",
+   "title": "Deployment Strategies",
+   "lessons": [
+    "deployment-strategies",
+    "compose-deployments"
+   ]
+  },
+  {
+   "n": 20,
+   "slug": "orchestration-concepts",
+   "title": "Orchestration Concepts",
+   "lessons": [
+    "container-orchestration"
+   ]
+  },
+  {
+   "n": 21,
+   "slug": "introduction-to-kubernetes",
+   "title": "Introduction to Kubernetes",
+   "lessons": [
+    "kubernetes",
+    "cafe-on-kubernetes"
+   ]
+  },
+  {
+   "n": 22,
+   "slug": "infrastructure-as-code",
+   "title": "Infrastructure as Code",
+   "lessons": [
+    "infrastructure-as-code"
+   ]
+  },
+  {
+   "n": 23,
+   "slug": "observability",
+   "title": "Observability: Logs, Metrics & Health",
+   "lessons": [
+    "logging",
+    "metrics"
+   ]
+  },
+  {
+   "n": 24,
+   "slug": "capstone-containerize-ship-operate",
+   "title": "Capstone: Containerize, Ship & Operate an App",
+   "lessons": [
+    "capstone-containerize-ship-operate"
+   ]
+  }
+ ]
+}

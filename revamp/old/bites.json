@@ -1,0 +1,386 @@
+{
+ "arg-vs-env": {
+  "title": "ARG vs ENV in Builds",
+  "topic": "dockerfiles"
+ },
+ "base-image-provenance": {
+  "title": "Base Image Provenance & Trust",
+  "topic": "security"
+ },
+ "bind-mounts": {
+  "title": "Bind Mounts for Local Development",
+  "topic": "storage-and-volumes"
+ },
+ "blue-green-deployments": {
+  "title": "Blue-Green Deployments with Containers",
+  "topic": "cicd-and-deployment"
+ },
+ "build-context-dockerignore": {
+  "title": "Build Context & .dockerignore",
+  "topic": "dockerfiles"
+ },
+ "buildkit-cache-mounts": {
+  "title": "BuildKit Cache Mounts",
+  "topic": "advanced-builds"
+ },
+ "buildkit-features": {
+  "title": "BuildKit Engine & Build Architecture",
+  "topic": "advanced-builds"
+ },
+ "buildkit-secrets": {
+  "title": "BuildKit Secret Mounts",
+  "topic": "security"
+ },
+ "canary-deployments-health-gates": {
+  "title": "Canary Deployments & Health Gates",
+  "topic": "cicd-and-deployment"
+ },
+ "capstone-containerize-ship-operate": {
+  "title": "Capstone: Containerize, Ship & Operate",
+  "topic": "orchestration-and-iac"
+ },
+ "clean-system-prune": {
+  "title": "Reclaiming Space with docker system prune",
+  "topic": "container-management"
+ },
+ "cmd-vs-entrypoint": {
+  "title": "CMD vs ENTRYPOINT",
+  "topic": "dockerfiles"
+ },
+ "combining-run-commands": {
+  "title": "Combining RUN Commands & Cleaning Caches",
+  "topic": "advanced-builds"
+ },
+ "compose-depends-on-health": {
+  "title": "Service Readiness with depends_on",
+  "topic": "compose"
+ },
+ "compose-env-interpolation": {
+  "title": "Environment Variables in Compose",
+  "topic": "compose"
+ },
+ "compose-named-volumes": {
+  "title": "Persistent Volumes in Compose",
+  "topic": "compose"
+ },
+ "compose-networking-dns": {
+  "title": "Automatic Service Discovery in Compose",
+  "topic": "compose"
+ },
+ "compose-profiles-and-overrides": {
+  "title": "Compose Profiles & File Overrides",
+  "topic": "compose"
+ },
+ "compose-services-and-build": {
+  "title": "Defining Services & Builds in Compose",
+  "topic": "compose"
+ },
+ "compose-specification": {
+  "title": "The Compose Specification",
+  "topic": "compose"
+ },
+ "compose-up-and-down": {
+  "title": "Managing Compose Stacks: up & down",
+  "topic": "compose"
+ },
+ "container-dns-troubleshooting": {
+  "title": "Troubleshooting Container DNS",
+  "topic": "networking"
+ },
+ "container-lifecycle-states": {
+  "title": "Container Lifecycle States",
+  "topic": "foundations"
+ },
+ "container-logs": {
+  "title": "Inspecting Container Logs",
+  "topic": "container-management"
+ },
+ "container-resource-limits": {
+  "title": "Container Resource Limits: CPU & Memory",
+  "topic": "debugging-observability"
+ },
+ "container-restart-policies": {
+  "title": "Container Restart Policies",
+  "topic": "container-management"
+ },
+ "containers-vs-vms": {
+  "title": "Containers vs Virtual Machines",
+  "topic": "foundations"
+ },
+ "copy-from-stages": {
+  "title": "COPY --from Across Build Stages",
+  "topic": "advanced-builds"
+ },
+ "custom-networks-cli": {
+  "title": "Managing Networks with the CLI",
+  "topic": "networking"
+ },
+ "debugging-crashing-containers": {
+  "title": "Debugging Crashing Containers",
+  "topic": "debugging-observability"
+ },
+ "declarative-iac-gitops": {
+  "title": "Infrastructure as Code & GitOps",
+  "topic": "orchestration-and-iac"
+ },
+ "default-bridge-network": {
+  "title": "The Default Bridge Network",
+  "topic": "networking"
+ },
+ "devops-pipeline-stages": {
+  "title": "Container CI/CD Pipeline Stages",
+  "topic": "cicd-and-deployment"
+ },
+ "docker-architecture": {
+  "title": "The Docker Architecture",
+  "topic": "foundations"
+ },
+ "docker-buildx-multiarch": {
+  "title": "Multi-Platform Builds with docker buildx",
+  "topic": "advanced-builds"
+ },
+ "docker-daemon-security": {
+  "title": "Securing the Docker Daemon Socket",
+  "topic": "security"
+ },
+ "docker-desktop-vs-engine": {
+  "title": "Docker Engine vs Docker Desktop",
+  "topic": "foundations"
+ },
+ "docker-hub": {
+  "title": "Docker Hub Repositories",
+  "topic": "images-and-registries"
+ },
+ "docker-inspect-formatting": {
+  "title": "Inspecting Containers with Go Templates",
+  "topic": "debugging-observability"
+ },
+ "docker-logs-and-drivers": {
+  "title": "Logging Drivers & Output Handling",
+  "topic": "debugging-observability"
+ },
+ "docker-run-flags": {
+  "title": "Everyday docker run Flags",
+  "topic": "container-management"
+ },
+ "docker-swarm-vs-kubernetes": {
+  "title": "Docker Swarm vs Kubernetes",
+  "topic": "orchestration-and-iac"
+ },
+ "dockerfile-anatomy": {
+  "title": "Dockerfile Core Instructions",
+  "topic": "dockerfiles"
+ },
+ "dockerfile-instruction-reference": {
+  "title": "Dockerfile Instructions Reference",
+  "topic": "dockerfiles"
+ },
+ "dropping-linux-capabilities": {
+  "title": "Dropping Linux Capabilities",
+  "topic": "security"
+ },
+ "environment-files": {
+  "title": "Environment Variables & --env-file",
+  "topic": "dockerfiles"
+ },
+ "exec-vs-shell-form": {
+  "title": "Exec Form vs Shell Form",
+  "topic": "dockerfiles"
+ },
+ "executing-commands": {
+  "title": "Executing Commands with docker exec",
+  "topic": "container-management"
+ },
+ "github-actions-cache": {
+  "title": "GitHub Actions Build Caching",
+  "topic": "cicd-and-deployment"
+ },
+ "github-actions-docker-build": {
+  "title": "Building Docker Images in GitHub Actions",
+  "topic": "cicd-and-deployment"
+ },
+ "github-container-registry": {
+  "title": "GitHub Container Registry (GHCR)",
+  "topic": "images-and-registries"
+ },
+ "healthcheck-instruction": {
+  "title": "The HEALTHCHECK Instruction",
+  "topic": "debugging-observability"
+ },
+ "host-and-none-networking": {
+  "title": "Host and None Network Drivers",
+  "topic": "networking"
+ },
+ "image-layers": {
+  "title": "Image Layers & Immutability",
+  "topic": "images-and-registries"
+ },
+ "image-retention-and-cleanup": {
+  "title": "Image Retention & Cleanup",
+  "topic": "images-and-registries"
+ },
+ "kubectl-basics": {
+  "title": "Cluster Operations with kubectl",
+  "topic": "orchestration-and-iac"
+ },
+ "kubernetes-architecture": {
+  "title": "Kubernetes Control Plane & Nodes",
+  "topic": "orchestration-and-iac"
+ },
+ "kubernetes-pods-and-deployments": {
+  "title": "Pods, ReplicaSets & Deployments",
+  "topic": "orchestration-and-iac"
+ },
+ "kubernetes-services-networking": {
+  "title": "Kubernetes Services & Networking",
+  "topic": "orchestration-and-iac"
+ },
+ "layer-caching-order": {
+  "title": "Layer Caching & Instruction Order",
+  "topic": "advanced-builds"
+ },
+ "lifecycle-commands": {
+  "title": "Container Lifecycle Commands",
+  "topic": "container-management"
+ },
+ "macvlan-and-ipvlan": {
+  "title": "Macvlan & IPvlan Networks",
+  "topic": "networking"
+ },
+ "minimal-base-images": {
+  "title": "Minimal Base Images: Alpine, Slim, Distroless",
+  "topic": "advanced-builds"
+ },
+ "multi-stage-builds": {
+  "title": "Multi-Stage Builds Pattern",
+  "topic": "advanced-builds"
+ },
+ "named-volumes": {
+  "title": "Data Persistence with Named Volumes",
+  "topic": "storage-and-volumes"
+ },
+ "namespaces-and-cgroups": {
+  "title": "Kernel Namespaces & Cgroups",
+  "topic": "foundations"
+ },
+ "network-security-isolation": {
+  "title": "Network Security & Service Isolation",
+  "topic": "networking"
+ },
+ "non-root-user": {
+  "title": "Running Containers as Non-Root",
+  "topic": "security"
+ },
+ "oci-standards": {
+  "title": "The OCI Standards",
+  "topic": "foundations"
+ },
+ "port-publishing-vs-expose": {
+  "title": "EXPOSE vs Port Publishing -p",
+  "topic": "networking"
+ },
+ "port-publishing": {
+  "title": "Port Publishing with -p",
+  "topic": "container-management"
+ },
+ "private-registries-auth": {
+  "title": "Private Registries & Authentication",
+  "topic": "images-and-registries"
+ },
+ "prometheus-metrics-scraping": {
+  "title": "Container Metrics & Prometheus",
+  "topic": "debugging-observability"
+ },
+ "pulling-and-inspecting-images": {
+  "title": "Pulling & Inspecting Images",
+  "topic": "images-and-registries"
+ },
+ "pushing-to-ghcr-actions": {
+  "title": "Publishing to GHCR with GitHub Actions",
+  "topic": "cicd-and-deployment"
+ },
+ "read-only-rootfs": {
+  "title": "Read-Only Root Filesystems",
+  "topic": "security"
+ },
+ "recreate-vs-rolling-deployment": {
+  "title": "Recreate vs Rolling Deployments",
+  "topic": "cicd-and-deployment"
+ },
+ "removing-containers": {
+  "title": "Removing Containers Safely",
+  "topic": "container-management"
+ },
+ "running-first-container": {
+  "title": "Running Your First Container",
+  "topic": "foundations"
+ },
+ "secrets-hygiene": {
+  "title": "Secrets Hygiene in Images & Layers",
+  "topic": "security"
+ },
+ "stop-signals-and-exit-codes": {
+  "title": "Stop Signals & Exit Codes",
+  "topic": "dockerfiles"
+ },
+ "storage-best-practices": {
+  "title": "Container Storage Best Practices",
+  "topic": "storage-and-volumes"
+ },
+ "structured-json-logging": {
+  "title": "Structured JSON Logging in Containers",
+  "topic": "debugging-observability"
+ },
+ "tagging-strategies": {
+  "title": "Production Tagging Strategies",
+  "topic": "images-and-registries"
+ },
+ "tags-and-digests": {
+  "title": "Tags vs Immutable Digests",
+  "topic": "images-and-registries"
+ },
+ "three-pillars-observability": {
+  "title": "The Three Pillars in Containers",
+  "topic": "debugging-observability"
+ },
+ "tmpfs-mounts": {
+  "title": "Ephemeral Memory with tmpfs",
+  "topic": "storage-and-volumes"
+ },
+ "twelve-factor-containers": {
+  "title": "Twelve-Factor App Design for Containers",
+  "topic": "cicd-and-deployment"
+ },
+ "user-defined-bridge": {
+  "title": "User-Defined Bridge & DNS Resolution",
+  "topic": "networking"
+ },
+ "volume-drivers-and-plugins": {
+  "title": "Volume Drivers & Cloud Storage",
+  "topic": "storage-and-volumes"
+ },
+ "volume-inspection-backup": {
+  "title": "Inspecting & Backing Up Volumes",
+  "topic": "storage-and-volumes"
+ },
+ "volume-permissions": {
+  "title": "Volume Permissions & UID Ownership",
+  "topic": "storage-and-volumes"
+ },
+ "vulnerability-scanning": {
+  "title": "Container Image Vulnerability Scanning",
+  "topic": "security"
+ },
+ "what-is-a-container": {
+  "title": "What Is a Container?",
+  "topic": "foundations"
+ },
+ "why-orchestration": {
+  "title": "Why Container Orchestration?",
+  "topic": "orchestration-and-iac"
+ },
+ "writable-layer-storage": {
+  "title": "The Container Writable Layer",
+  "topic": "storage-and-volumes"
+ }
+}

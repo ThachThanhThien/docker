@@ -1,74 +1,223 @@
 [
   {
-    "id": "foundations",
-    "title": "Containers & Architecture",
-    "blurb": "Understand kernel namespaces, cgroups, images versus containers, OCI standards, and the Docker daemon architecture.",
-    "order": 1
+    "id": "containers",
+    "title": "Containers",
+    "blurb": "What a container is, and how it differs from a virtual machine.",
+    "order": 1,
+    "track": "foundations",
+    "lessons": [
+      "containers",
+      "containers-and-virtual-machines"
+    ]
   },
   {
-    "id": "container-management",
-    "title": "Container Operations & CLI",
-    "blurb": "Master everyday container lifecycle commands, interactive execution, log inspection, port mapping, and resource cleanup.",
-    "order": 2
+    "id": "docker",
+    "title": "Docker",
+    "blurb": "The pieces Docker is made of, and getting it onto your computer.",
+    "order": 2,
+    "track": "foundations",
+    "lessons": [
+      "docker-engine-and-desktop",
+      "installing-docker"
+    ]
   },
   {
-    "id": "images-and-registries",
-    "title": "Images, Layers & Registries",
-    "blurb": "Work with read-only image layers, tags, digests, Docker Hub, GHCR, and production image tagging strategies.",
-    "order": 3
+    "id": "running-containers",
+    "title": "Running containers",
+    "blurb": "Start, stop, reach and look inside containers.",
+    "order": 3,
+    "track": "foundations",
+    "lessons": [
+      "docker-run",
+      "container-lifecycle",
+      "published-ports",
+      "logs-and-shells"
+    ]
+  },
+  {
+    "id": "images",
+    "title": "Images",
+    "blurb": "What an image is made of, how it is named, where it comes from, and the disk space it takes.",
+    "order": 4,
+    "track": "foundations",
+    "lessons": [
+      "images-and-layers",
+      "tags-and-digests",
+      "docker-hub",
+      "disk-space"
+    ]
   },
   {
     "id": "dockerfiles",
-    "title": "Building Images & Dockerfiles",
-    "blurb": "Write robust Dockerfiles with WORKDIR, COPY, RUN, CMD, ENTRYPOINT, build context, ARG, and ENV.",
-    "order": 4
+    "title": "Dockerfiles",
+    "blurb": "Build your own image for the café's order API, start it the right way and configure it.",
+    "order": 5,
+    "track": "foundations",
+    "lessons": [
+      "dockerfiles",
+      "build-context",
+      "cmd-and-entrypoint",
+      "environment-variables",
+      "container-exits-at-once",
+      "project-order-api-container"
+    ]
   },
   {
-    "id": "storage-and-volumes",
-    "title": "Data Persistence & Storage",
-    "blurb": "Persist data across container lifetimes using named volumes, bind mounts, tmpfs, and backup strategies.",
-    "order": 5
+    "id": "data",
+    "title": "Data",
+    "blurb": "Where a container's files live, and how to keep the data that matters.",
+    "order": 6,
+    "track": "multi-container",
+    "lessons": [
+      "writable-layer",
+      "volumes",
+      "bind-mounts",
+      "volume-permission-denied"
+    ]
   },
   {
     "id": "networking",
-    "title": "Container Networking",
-    "blurb": "Connect containers using default bridges, user-defined networks with automatic DNS, host networking, and port binding.",
-    "order": 6
+    "title": "Networking",
+    "blurb": "How containers reach each other and the outside world.",
+    "order": 7,
+    "track": "multi-container",
+    "lessons": [
+      "container-networks",
+      "user-defined-networks",
+      "unreachable-containers"
+    ]
   },
   {
-    "id": "advanced-builds",
-    "title": "BuildKit, Caching & Multi-Stage",
-    "blurb": "Speed up builds and shrink image size with layer caching, multi-stage builds, Distroless images, cache mounts, and buildx.",
-    "order": 7
+    "id": "docker-compose",
+    "title": "Docker Compose",
+    "blurb": "Describe the whole café app in one file and start it with one command.",
+    "order": 8,
+    "track": "multi-container",
+    "lessons": [
+      "docker-compose",
+      "compose-networks-and-volumes",
+      "startup-order-and-health-checks",
+      "compose-variables",
+      "compose-for-development",
+      "project-cafe-compose"
+    ]
   },
   {
-    "id": "compose",
-    "title": "Multi-Container Apps with Compose",
-    "blurb": "Define and orchestrate multi-service applications using Compose Specification files, networks, healthchecks, and profiles.",
-    "order": 8
+    "id": "image-builds",
+    "title": "Image builds",
+    "blurb": "Faster builds and smaller images.",
+    "order": 9,
+    "track": "multi-container",
+    "lessons": [
+      "layer-caching",
+      "multi-stage-builds",
+      "base-images",
+      "buildkit",
+      "multi-platform-images"
+    ]
+  },
+  {
+    "id": "registries",
+    "title": "Registries",
+    "blurb": "Share images between machines, and name them so you always know what runs.",
+    "order": 10,
+    "track": "multi-container",
+    "lessons": [
+      "image-registries",
+      "tagging-strategies"
+    ]
   },
   {
     "id": "security",
-    "title": "Container Hardening & Security",
-    "blurb": "Protect containerized workloads with non-root users, dropped capabilities, vulnerability scans, and read-only filesystems.",
-    "order": 9
+    "title": "Security",
+    "blurb": "Make the café's containers hard to break into and hard to misuse.",
+    "order": 11,
+    "track": "production",
+    "lessons": [
+      "non-root-containers",
+      "capabilities-and-read-only",
+      "secrets",
+      "image-vulnerabilities",
+      "docker-socket"
+    ]
   },
   {
-    "id": "debugging-observability",
-    "title": "Logging, Inspection & Observability",
-    "blurb": "Troubleshoot crashing containers, configure healthchecks, set resource limits, and collect logs, metrics, and traces.",
-    "order": 10
+    "id": "under-the-hood",
+    "title": "Under the hood",
+    "blurb": "The Linux features and the standards that make containers work.",
+    "order": 12,
+    "track": "production",
+    "lessons": [
+      "namespaces-and-cgroups",
+      "oci-and-runtimes"
+    ]
   },
   {
-    "id": "cicd-and-deployment",
-    "title": "CI/CD & Production Deployment",
-    "blurb": "Automate container pipelines with GitHub Actions, publish to GHCR, and implement rolling, blue-green, and canary deployments.",
-    "order": 11
+    "id": "reliability",
+    "title": "Reliability",
+    "blurb": "Keep the café running when a process crashes or runs out of memory.",
+    "order": 13,
+    "track": "production",
+    "lessons": [
+      "restart-policies",
+      "resource-limits",
+      "restarting-containers"
+    ]
   },
   {
-    "id": "orchestration-and-iac",
-    "title": "Orchestration, Kubernetes & IaC",
-    "blurb": "Explore container orchestration, Kubernetes pods and deployments, kubectl, declarative IaC, and end-to-end production operations.",
-    "order": 12
+    "id": "observability",
+    "title": "Observability",
+    "blurb": "See what the café's containers are doing: logs and metrics.",
+    "order": 14,
+    "track": "production",
+    "lessons": [
+      "logging",
+      "metrics"
+    ]
+  },
+  {
+    "id": "ci-cd",
+    "title": "CI/CD pipelines",
+    "blurb": "Build, test and publish the café image automatically on every change.",
+    "order": 15,
+    "track": "production",
+    "lessons": [
+      "delivery-pipelines",
+      "github-actions-builds"
+    ]
+  },
+  {
+    "id": "deployment",
+    "title": "Deployment",
+    "blurb": "Ship a new version of the café without breaking it, and roll back when you must.",
+    "order": 16,
+    "track": "production",
+    "lessons": [
+      "deployment-strategies",
+      "compose-deployments",
+      "infrastructure-as-code"
+    ]
+  },
+  {
+    "id": "orchestration",
+    "title": "Orchestration",
+    "blurb": "When one server is not enough: orchestrators and a first look at Kubernetes.",
+    "order": 17,
+    "track": "production",
+    "lessons": [
+      "container-orchestration",
+      "kubernetes",
+      "cafe-on-kubernetes"
+    ]
+  },
+  {
+    "id": "final-project",
+    "title": "Final project",
+    "blurb": "Everything together: build, ship and run the café.",
+    "order": 18,
+    "track": "production",
+    "lessons": [
+      "capstone-containerize-ship-operate"
+    ]
   }
 ]
