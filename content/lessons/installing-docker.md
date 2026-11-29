@@ -119,7 +119,7 @@ the people who would get the administrator password anyway. Lesson 11.5 explains
 
 From now on, commands in this course are the same on every system. When a lesson shows a command
 for a terminal, use any terminal: PowerShell or Windows Terminal on Windows, Terminal on macOS, a
-shell on Linux. Where Windows needs something different, the lesson says so.
+terminal window on Linux. Where Windows needs something different, the lesson says so.
 
 ## Common mistakes
 

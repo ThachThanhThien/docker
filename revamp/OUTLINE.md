@@ -31,10 +31,10 @@ _Start, stop, reach and look inside containers._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 3.1 | **The docker run command** | `docker-run` | How-to | Serve a placeholder café page with nginx: -d, --name, --rm, -p 8080:80, docker ps; what happened step by step (pull, create, start). | `running-first-container`, `docker-run-flags` | L2 | ⬜ |
-| 3.2 | **The container lifecycle** | `container-lifecycle` | Concept | Created, running, paused, exited; stop, start, restart, kill, rm; files survive a stop but not rm; exit codes in brief. | `container-lifecycle-states`, `lifecycle-commands`, `removing-containers` | L4 | ⬜ |
-| 3.3 | **Published ports** | `published-ports` | Concept | A container has its own network; -p host:container; binding to 127.0.0.1; port already allocated; EXPOSE only documents a port. | `port-publishing`, `port-publishing-vs-expose` | L4 | ⬜ |
-| 3.4 | **Logs and shells** | `logs-and-shells` | How-to | docker logs -f --tail, docker exec -it ... sh, docker inspect --format, docker stats. | `container-logs`, `executing-commands`, `docker-inspect-formatting` | L4, L15 | ⬜ |
+| 3.1 | **The docker run command** | `docker-run` | How-to | Serve a placeholder café page with nginx: -d, --name, --rm, -p 8080:80, docker ps; what happened step by step (pull, create, start). | `running-first-container`, `docker-run-flags` | L2 | ✅ |
+| 3.2 | **The container lifecycle** | `container-lifecycle` | Concept | Created, running, paused, exited; stop, start, restart, kill, rm; files survive a stop but not rm; exit codes in brief. | `container-lifecycle-states`, `lifecycle-commands`, `removing-containers` | L4 | ✅ |
+| 3.3 | **Published ports** | `published-ports` | Concept | A container has its own network; -p host:container; binding to 127.0.0.1; port already allocated; EXPOSE only documents a port. | `port-publishing`, `port-publishing-vs-expose` | L4 | ✅ |
+| 3.4 | **Logs and shells** | `logs-and-shells` | How-to | docker logs -f --tail, docker exec -it ... sh, docker inspect --format, docker stats. | `container-logs`, `executing-commands`, `docker-inspect-formatting` | L4, L15 | ✅ |
 
 ### 4. Images
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 6 written.
+**18 chapters, 59 lessons**, 10 written.

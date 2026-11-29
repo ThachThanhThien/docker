@@ -1,0 +1,80 @@
+[
+ {
+  "term": "container id",
+  "aliases": [
+   "container ID",
+   "id"
+  ],
+  "definition": "The unique identifier Docker gives a container; the short form appears in docker ps.",
+  "definedIn": "docker-run"
+ },
+ {
+  "term": "nginx",
+  "aliases": [],
+  "definition": "A widely used web server. Its official image serves the café's placeholder site.",
+  "definedIn": "docker-run"
+ },
+ {
+  "term": "exit code",
+  "aliases": [
+   "exit codes",
+   "exit status"
+  ],
+  "definition": "The number a program reports when it ends: 0 for success, anything else for a problem.",
+  "definedIn": "container-lifecycle"
+ },
+ {
+  "term": "signal",
+  "aliases": [
+   "signals",
+   "SIGTERM",
+   "SIGKILL"
+  ],
+  "definition": "A short message the operating system delivers to a program, such as SIGTERM (please end) or SIGKILL (end now).",
+  "definedIn": "container-lifecycle"
+ },
+ {
+  "term": "port",
+  "aliases": [
+   "ports"
+  ],
+  "definition": "A number from 1 to 65535 that, with an address, selects one program on a computer.",
+  "definedIn": "docker-run"
+ },
+ {
+  "term": "publish",
+  "aliases": [
+   "published",
+   "publishing",
+   "published port"
+  ],
+  "definition": "To forward a port of the computer to a port of a container, with -p or -P.",
+  "definedIn": "docker-run"
+ },
+ {
+  "term": "localhost",
+  "aliases": [
+   "127.0.0.1"
+  ],
+  "definition": "The address a computer uses for itself.",
+  "definedIn": "docker-run"
+ },
+ {
+  "term": "shell",
+  "aliases": [
+   "sh"
+  ],
+  "definition": "A program that reads commands you type and runs them.",
+  "definedIn": "docker-run"
+ },
+ {
+  "term": "standard output",
+  "aliases": [
+   "stdout",
+   "standard error",
+   "stderr"
+  ],
+  "definition": "The text a program prints, normally shown in a terminal. Docker collects it as the container's logs.",
+  "definedIn": "logs-and-shells"
+ }
+]

@@ -533,5 +533,386 @@
       "2"
     ],
     "explanation": "WSL 2 runs a real Linux kernel, which Linux containers need."
+  },
+  {
+    "id": "rc-01",
+    "topic": "running-containers",
+    "lesson": "docker-run",
+    "type": "ordering",
+    "prompt": "Put in order what docker run does for an image you don't have yet.",
+    "items": [
+      {
+        "id": "a",
+        "text": "Pull the image from the registry"
+      },
+      {
+        "id": "b",
+        "text": "Create a new container from it"
+      },
+      {
+        "id": "c",
+        "text": "Start the image's command in the container"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "docker run = pull if needed, create, start."
+  },
+  {
+    "id": "rc-02",
+    "topic": "running-containers",
+    "lesson": "docker-run",
+    "type": "single-choice",
+    "prompt": "What does docker run nginx -p 8080:80 do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Publishes port 80 on port 8080"
+      },
+      {
+        "id": "b",
+        "text": "Passes -p 8080:80 to nginx; no port is published"
+      },
+      {
+        "id": "c",
+        "text": "Fails because the flags are in the wrong order"
+      },
+      {
+        "id": "d",
+        "text": "Publishes port 8080 on port 80"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Everything after the image name goes to the program inside. Docker flags must come before the image name."
+  },
+  {
+    "id": "rc-03",
+    "topic": "running-containers",
+    "lesson": "docker-run",
+    "type": "single-choice",
+    "prompt": "You run docker run -d --name cafe-web nginx twice. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Two containers called cafe-web"
+      },
+      {
+        "id": "b",
+        "text": "The first container is restarted"
+      },
+      {
+        "id": "c",
+        "text": "The second command fails because the name is taken"
+      },
+      {
+        "id": "d",
+        "text": "The second command replaces the first container"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Every docker run creates a new container, and a name can be used by only one container at a time."
+  },
+  {
+    "id": "rc-04",
+    "topic": "running-containers",
+    "lesson": "docker-run",
+    "type": "match-pair",
+    "prompt": "Match each docker run flag to what it does.",
+    "pairs": [
+      {
+        "left": "-d",
+        "right": "Run in the background"
+      },
+      {
+        "left": "--rm",
+        "right": "Remove the container when it stops"
+      },
+      {
+        "left": "--name",
+        "right": "Give the container a name"
+      },
+      {
+        "left": "-it",
+        "right": "Interactive, with a terminal"
+      }
+    ],
+    "explanation": "These four, plus -p, cover most everyday docker run commands."
+  },
+  {
+    "id": "rc-05",
+    "topic": "running-containers",
+    "lesson": "container-lifecycle",
+    "type": "single-choice",
+    "prompt": "What does docker stop do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Deletes the container"
+      },
+      {
+        "id": "b",
+        "text": "Sends SIGTERM, then SIGKILL if the program hasn't ended after a grace period"
+      },
+      {
+        "id": "c",
+        "text": "Freezes all processes"
+      },
+      {
+        "id": "d",
+        "text": "Sends SIGKILL at once"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The default grace period is 10 seconds on Linux. docker kill sends SIGKILL at once; docker pause freezes."
+  },
+  {
+    "id": "rc-06",
+    "topic": "running-containers",
+    "lesson": "container-lifecycle",
+    "type": "single-choice",
+    "prompt": "The café's site container was stopped yesterday. What happened to the files it wrote?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They were deleted when it stopped"
+      },
+      {
+        "id": "b",
+        "text": "They are still in its writable layer until the container is removed"
+      },
+      {
+        "id": "c",
+        "text": "They were copied into the image"
+      },
+      {
+        "id": "d",
+        "text": "They were moved to a volume"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Stopping keeps the container and its writable layer; docker start carries on from there. docker rm deletes them."
+  },
+  {
+    "id": "rc-07",
+    "topic": "running-containers",
+    "lesson": "container-lifecycle",
+    "type": "single-choice",
+    "prompt": "Which command lists containers that have exited?",
+    "options": [
+      {
+        "id": "a",
+        "text": "docker ps"
+      },
+      {
+        "id": "b",
+        "text": "docker ps -a"
+      },
+      {
+        "id": "c",
+        "text": "docker images"
+      },
+      {
+        "id": "d",
+        "text": "docker logs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "docker ps shows only running containers; -a shows all of them."
+  },
+  {
+    "id": "rc-08",
+    "topic": "running-containers",
+    "lesson": "container-lifecycle",
+    "type": "match-pair",
+    "prompt": "Match each exit code to its meaning.",
+    "pairs": [
+      {
+        "left": "0",
+        "right": "The program ended successfully"
+      },
+      {
+        "left": "125",
+        "right": "The error is with the Docker daemon"
+      },
+      {
+        "left": "126",
+        "right": "The command can't be run"
+      },
+      {
+        "left": "127",
+        "right": "The command can't be found"
+      }
+    ],
+    "explanation": "Other codes are the container program's own exit code."
+  },
+  {
+    "id": "rc-09",
+    "topic": "running-containers",
+    "lesson": "published-ports",
+    "type": "single-choice",
+    "prompt": "nginx listens on port 80 in the container. Which flag lets your browser open it at http://localhost:8080?",
+    "options": [
+      {
+        "id": "a",
+        "text": "-p 80:8080"
+      },
+      {
+        "id": "b",
+        "text": "-p 8080:80"
+      },
+      {
+        "id": "c",
+        "text": "EXPOSE 8080"
+      },
+      {
+        "id": "d",
+        "text": "--port 8080"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The computer's port comes first and the container's port second."
+  },
+  {
+    "id": "rc-10",
+    "topic": "running-containers",
+    "lesson": "published-ports",
+    "type": "single-choice",
+    "prompt": "Who can reach a port published with -p 8080:80?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only your own computer"
+      },
+      {
+        "id": "b",
+        "text": "Anyone who can reach your computer on any of its network interfaces"
+      },
+      {
+        "id": "c",
+        "text": "Only other containers"
+      },
+      {
+        "id": "d",
+        "text": "Nobody until you add EXPOSE"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without an address Docker publishes on all interfaces (0.0.0.0). Use -p 127.0.0.1:8080:80 to keep it to your own computer."
+  },
+  {
+    "id": "rc-11",
+    "topic": "running-containers",
+    "lesson": "published-ports",
+    "type": "single-choice",
+    "prompt": "An image's Dockerfile says EXPOSE 3000. What does that do when you run it without -p?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Port 3000 is reachable from your browser"
+      },
+      {
+        "id": "b",
+        "text": "Nothing is published; EXPOSE only documents the port"
+      },
+      {
+        "id": "c",
+        "text": "Port 3000 is blocked"
+      },
+      {
+        "id": "d",
+        "text": "Docker picks a random port"
+      }
+    ],
+    "answer": "b",
+    "explanation": "EXPOSE doesn't publish. Only -p, or -P for exposed ports, publishes."
+  },
+  {
+    "id": "rc-12",
+    "topic": "running-containers",
+    "lesson": "logs-and-shells",
+    "type": "single-choice",
+    "prompt": "docker logs cafe-api shows nothing, but the API writes its log to /app/log.txt. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Logs are only kept for a minute"
+      },
+      {
+        "id": "b",
+        "text": "docker logs shows the main program's output, not files it writes"
+      },
+      {
+        "id": "c",
+        "text": "The container must be stopped first"
+      },
+      {
+        "id": "d",
+        "text": "You need -f"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Docker collects standard output and standard error. Programs in containers should print their logs."
+  },
+  {
+    "id": "rc-13",
+    "topic": "running-containers",
+    "lesson": "logs-and-shells",
+    "type": "single-choice",
+    "prompt": "You fix a typo in a page with docker exec, then remove the container and run a new one. Is the fix there?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, exec changes the image"
+      },
+      {
+        "id": "b",
+        "text": "No, the change lived only in the old container's writable layer"
+      },
+      {
+        "id": "c",
+        "text": "Yes, if the container had a name"
+      },
+      {
+        "id": "d",
+        "text": "Only if you used -it"
+      }
+    ],
+    "answer": "b",
+    "explanation": "exec changes the running container only. Real fixes go into the image."
+  },
+  {
+    "id": "rc-14",
+    "topic": "running-containers",
+    "lesson": "logs-and-shells",
+    "type": "multiple-choice",
+    "prompt": "Which commands work on a running container? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "docker logs -f"
+      },
+      {
+        "id": "b",
+        "text": "docker exec -it name sh"
+      },
+      {
+        "id": "c",
+        "text": "docker stats --no-stream"
+      },
+      {
+        "id": "d",
+        "text": "docker inspect"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "explanation": "All four work on a running container. Of them, only docker exec needs the container to be running."
   }
 ]
