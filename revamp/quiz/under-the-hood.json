@@ -1,0 +1,236 @@
+[
+ {
+  "id": "uh-01",
+  "topic": "under-the-hood",
+  "lesson": "namespaces-and-cgroups",
+  "type": "match-pair",
+  "prompt": "Match each kernel feature to what it does for a container.",
+  "pairs": [
+   {
+    "left": "Namespaces",
+    "right": "Decide what its processes can see"
+   },
+   {
+    "left": "Control groups",
+    "right": "Count and limit what they may use"
+   }
+  ],
+  "explanation": "Docker creates a set of namespaces and control groups for every container."
+ },
+ {
+  "id": "uh-02",
+  "topic": "under-the-hood",
+  "lesson": "namespaces-and-cgroups",
+  "type": "single-choice",
+  "prompt": "docker run --rm alpine ps lists only ps itself. Which namespace is responsible?",
+  "options": [
+   {
+    "id": "a",
+    "text": "network"
+   },
+   {
+    "id": "b",
+    "text": "PID"
+   },
+   {
+    "id": "c",
+    "text": "UTS"
+   },
+   {
+    "id": "d",
+    "text": "IPC"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The PID namespace gives the container its own list of processes, starting at PID 1."
+ },
+ {
+  "id": "uh-03",
+  "topic": "under-the-hood",
+  "lesson": "namespaces-and-cgroups",
+  "type": "single-choice",
+  "prompt": "What does docker run --pid=host alpine ps show?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only ps"
+   },
+   {
+    "id": "b",
+    "text": "Every process of the host"
+   },
+   {
+    "id": "c",
+    "text": "Nothing"
+   },
+   {
+    "id": "d",
+    "text": "Only Docker's processes"
+   }
+  ],
+  "answer": "b",
+  "explanation": "--pid=host removes the PID wall; use it only for debugging."
+ },
+ {
+  "id": "uh-04",
+  "topic": "under-the-hood",
+  "lesson": "namespaces-and-cgroups",
+  "type": "single-choice",
+  "prompt": "Where do the CPU % and memory numbers in docker stats come from?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The image"
+   },
+   {
+    "id": "b",
+    "text": "The container's cgroup"
+   },
+   {
+    "id": "c",
+    "text": "Docker Hub"
+   },
+   {
+    "id": "d",
+    "text": "The PID namespace"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Control groups implement resource accounting and limiting."
+ },
+ {
+  "id": "uh-05",
+  "topic": "under-the-hood",
+  "lesson": "namespaces-and-cgroups",
+  "type": "single-choice",
+  "prompt": "A container was started without --memory. How much memory may it use?",
+  "options": [
+   {
+    "id": "a",
+    "text": "128 MB"
+   },
+   {
+    "id": "b",
+    "text": "As much as the host has"
+   },
+   {
+    "id": "c",
+    "text": "Half of the host's memory"
+   },
+   {
+    "id": "d",
+    "text": "Whatever the image says"
+   }
+  ],
+  "answer": "b",
+  "explanation": "By default a container has no resource constraints."
+ },
+ {
+  "id": "uh-06",
+  "topic": "under-the-hood",
+  "lesson": "oci-and-runtimes",
+  "type": "match-pair",
+  "prompt": "Match each OCI specification to what it defines.",
+  "pairs": [
+   {
+    "left": "Image spec",
+    "right": "How an image's layers and settings are stored"
+   },
+   {
+    "left": "Runtime spec",
+    "right": "How to run a container from an unpacked image"
+   },
+   {
+    "left": "Distribution spec",
+    "right": "How registries store and hand out images"
+   }
+  ],
+  "explanation": "Together they make images portable between tools."
+ },
+ {
+  "id": "uh-07",
+  "topic": "under-the-hood",
+  "lesson": "oci-and-runtimes",
+  "type": "ordering",
+  "prompt": "Order the programs a docker run passes through, from the top.",
+  "items": [
+   {
+    "id": "a",
+    "text": "docker client"
+   },
+   {
+    "id": "b",
+    "text": "dockerd"
+   },
+   {
+    "id": "c",
+    "text": "containerd"
+   },
+   {
+    "id": "d",
+    "text": "runc"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "explanation": "dockerd hands lifecycle work to containerd, which uses runc to create the container's process."
+ },
+ {
+  "id": "uh-08",
+  "topic": "under-the-hood",
+  "lesson": "oci-and-runtimes",
+  "type": "single-choice",
+  "prompt": "Can the café's image run on a Kubernetes cluster without Docker?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No, it needs Docker"
+   },
+   {
+    "id": "b",
+    "text": "Yes, it's an OCI image that OCI-compliant tools can run"
+   },
+   {
+    "id": "c",
+    "text": "Only after converting it"
+   },
+   {
+    "id": "d",
+    "text": "Only on Windows"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Only the platform must match (lesson 9.5)."
+ },
+ {
+  "id": "uh-09",
+  "topic": "under-the-hood",
+  "lesson": "oci-and-runtimes",
+  "type": "single-choice",
+  "prompt": "Where does Docker Engine 29 store images on a fresh installation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In Docker Hub"
+   },
+   {
+    "id": "b",
+    "text": "In containerd's image store"
+   },
+   {
+    "id": "c",
+    "text": "In a volume"
+   },
+   {
+    "id": "d",
+    "text": "In the build cache"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The containerd image store is the default since Engine 29.0 on fresh installs."
+ }
+]

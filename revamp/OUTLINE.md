@@ -141,8 +141,8 @@ _The Linux features and the standards that make containers work._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 12.1 | **Namespaces and cgroups** | `namespaces-and-cgroups` | Concept | What a container's process can see (namespaces) and use (cgroups), shown on a running container. | `namespaces-and-cgroups` | L1 | ⬜ |
-| 12.2 | **OCI and container runtimes** | `oci-and-runtimes` | Concept | The three OCI specs; dockerd → containerd → runc; the containerd image store; other tools that run the same images. | `oci-standards` | L1 | ⬜ |
+| 12.1 | **Namespaces and cgroups** | `namespaces-and-cgroups` | Concept | What a container's process can see (namespaces) and use (cgroups), shown on a running container. | `namespaces-and-cgroups` | L1 | ✅ |
+| 12.2 | **OCI and container runtimes** | `oci-and-runtimes` | Concept | The three OCI specs; dockerd → containerd → runc; the containerd image store; other tools that run the same images. | `oci-standards` | L1 | ✅ |
 
 ### 13. Reliability
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 43 written.
+**18 chapters, 59 lessons**, 45 written.

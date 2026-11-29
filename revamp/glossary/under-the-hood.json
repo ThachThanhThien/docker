@@ -1,0 +1,53 @@
+[
+ {
+  "term": "namespace",
+  "aliases": [
+   "namespaces",
+   "PID namespace",
+   "network namespace"
+  ],
+  "definition": "A Linux kernel feature that gives a group of processes their own view of one kind of resource, such as processes or the network.",
+  "definedIn": "namespaces-and-cgroups"
+ },
+ {
+  "term": "control group",
+  "aliases": [
+   "control groups",
+   "cgroup",
+   "cgroups"
+  ],
+  "definition": "A Linux kernel feature that counts and limits the memory, CPU and other resources a group of processes uses.",
+  "definedIn": "namespaces-and-cgroups"
+ },
+ {
+  "term": "OCI",
+  "aliases": [
+   "Open Container Initiative"
+  ],
+  "definition": "The open project that maintains the image, runtime and distribution specifications for containers.",
+  "definedIn": "oci-and-runtimes"
+ },
+ {
+  "term": "OCI image",
+  "aliases": [
+   "OCI images"
+  ],
+  "definition": "An image in the standard format of the OCI image specification; Docker images are OCI images.",
+  "definedIn": "oci-and-runtimes"
+ },
+ {
+  "term": "runc",
+  "aliases": [
+   "runtime",
+   "container runtime"
+  ],
+  "definition": "The default program that creates a container's process according to the OCI runtime specification.",
+  "definedIn": "oci-and-runtimes"
+ },
+ {
+  "term": "containerd image store",
+  "aliases": [],
+  "definition": "Storing images in containerd's own store; the default for fresh Docker Engine 29 installations.",
+  "definedIn": "oci-and-runtimes"
+ }
+]
