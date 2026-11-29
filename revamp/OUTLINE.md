@@ -42,7 +42,7 @@ _What an image is made of, how it is named, where it comes from, and the disk sp
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 4.1 | **Images and layers** | `images-and-layers` | Concept | An image = read-only layers plus settings; layers shared between images; each container's thin writable layer (stepped diagram); docker image history. | `image-layers` | L3 | ⬜ |
+| 4.1 | **Images and layers** | `images-and-layers` | Concept | An image = read-only layers plus settings; layers shared between images; each container's thin writable layer (stepped diagram); docker image history. | `image-layers` | L3 | ✅ |
 | 4.2 | **Tags and digests** | `tags-and-digests` | Concept | name:tag, why latest is just a name, digests pin one exact image, pulling by digest; one tag for several platforms in brief. | `tags-and-digests`, `pulling-and-inspecting-images` | L3 | ⬜ |
 | 4.3 | **Docker Hub** | `docker-hub` | Concept | Registries; Docker Official Images and verified publishers; pull limits; how to choose an image: official, maintained, small. | `docker-hub` | L3 | ⬜ |
 | 4.4 | **Disk space** | `disk-space` | How-to | What fills the disk; docker system df; each prune command and what it deletes (volumes only when asked). | `clean-system-prune` | L4 | ⬜ |
@@ -53,7 +53,7 @@ _Build your own image for the café's order API, start it the right way and conf
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 5.1 | **Dockerfiles** | `dockerfiles` | How-to | The order API's first Dockerfile: FROM, WORKDIR, COPY, RUN npm ci, CMD; docker build -t cafe-api .; run it and call it with curl. | `dockerfile-anatomy`, `dockerfile-instruction-reference` | L5 | ⬜ |
+| 5.1 | **Dockerfiles** | `dockerfiles` | How-to | The order API's first Dockerfile: FROM, WORKDIR, COPY, RUN npm ci, CMD; docker build -t cafe-api .; run it and call it with curl. | `dockerfile-anatomy`, `dockerfile-instruction-reference` | L5 | ✅ |
 | 5.2 | **The build context** | `build-context` | Concept | What docker build . sends to the builder; COPY paths are relative to it; .dockerignore for node_modules, .env, .git. | `build-context-dockerignore` | L5 | ⬜ |
 | 5.3 | **CMD and ENTRYPOINT** | `cmd-and-entrypoint` | Concept | Exec form vs. shell form; the main process (PID 1) and signals; why docker stop sometimes takes 10 seconds; --init and STOPSIGNAL. | `cmd-vs-entrypoint`, `exec-vs-shell-form`, `stop-signals-and-exit-codes` | L5 | ⬜ |
 | 5.4 | **Environment variables and build arguments** | `environment-variables` | Concept | ENV defaults, -e, --env-file; settings live outside the image; ARG vs. ENV and their scope; why neither is a place for passwords. | `arg-vs-env`, `environment-files` | L8 | ⬜ |
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 0 written.
+**18 chapters, 59 lessons**, 2 written.

@@ -411,6 +411,15 @@ lessons are based on the **official documentation**, not on runs on this machine
   `docker-hub`, `bind-mounts`, `multi-stage-builds`, `tagging-strategies`,
   `namespaces-and-cgroups`, `capstone-containerize-ship-operate`); the other 89 bites are aliases.
   `validate` fails only because no lesson or quiz exists yet.
+- Step 2 (samples) written, waiting for your review: 4.1 *Images and layers* and 5.1
+  *Dockerfiles*, checked against the docs only (Docker storage drivers, image layers, `docker image
+  history`, Dockerfile reference, `docker buildx build`, `docker run`, `docker stop`, Node's Docker
+  best practices, npm ci). `server.js` and `package-lock.json` were run/generated with the local
+  Node 24. Both pages have no sideways scroll at 375 px; old bite URLs redirect.
+- **Shell change needed:** a code block's file tab needed a file extension, so `# Dockerfile` got
+  no tab. Fixed on course-shell branch `feature/extensionless-file-tabs` (`af8112b`, in the private
+  worktree `course-shell-docker`, not pushed): also `.dockerignore`, `.env`, `Containerfile`,
+  `Makefile`. It must reach course-shell `main` before this course is published.
 
 ## 6. Steps (⏸ = stop for your review)
 
