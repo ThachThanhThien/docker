@@ -1,0 +1,412 @@
+[
+ {
+  "id": "sc-01",
+  "topic": "security",
+  "lesson": "non-root-containers",
+  "type": "single-choice",
+  "prompt": "Which user runs a container's program if neither the image nor docker run says otherwise?",
+  "options": [
+   {
+    "id": "a",
+    "text": "node"
+   },
+   {
+    "id": "b",
+    "text": "root, UID 0"
+   },
+   {
+    "id": "c",
+    "text": "The user who typed docker run"
+   },
+   {
+    "id": "d",
+    "text": "nobody"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Use USER in the Dockerfile or --user at run time to change it."
+ },
+ {
+  "id": "sc-02",
+  "topic": "security",
+  "lesson": "non-root-containers",
+  "type": "ordering",
+  "prompt": "Put the end of the café's runtime stage in the right order.",
+  "items": [
+   {
+    "id": "a",
+    "text": "RUN npm ci --omit=dev"
+   },
+   {
+    "id": "b",
+    "text": "COPY server.js ./"
+   },
+   {
+    "id": "c",
+    "text": "RUN mkdir -p /app/uploads && chown node:node /app/uploads"
+   },
+   {
+    "id": "d",
+    "text": "USER node"
+   },
+   {
+    "id": "e",
+    "text": "CMD [\"node\", \"server.js\"]"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "explanation": "Install and prepare folders as root, then switch user; CMD runs as node."
+ },
+ {
+  "id": "sc-03",
+  "topic": "security",
+  "lesson": "non-root-containers",
+  "type": "single-choice",
+  "prompt": "What does Docker's rootless mode add on top of USER?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nothing"
+   },
+   {
+    "id": "b",
+    "text": "It runs the Docker daemon and containers as a non-root user"
+   },
+   {
+    "id": "c",
+    "text": "It removes the kernel"
+   },
+   {
+    "id": "d",
+    "text": "It encrypts images"
+   }
+  ],
+  "answer": "b",
+  "explanation": "USER protects inside the container; rootless mode also takes root away from the daemon."
+ },
+ {
+  "id": "sc-04",
+  "topic": "security",
+  "lesson": "capabilities-and-read-only",
+  "type": "single-choice",
+  "prompt": "What does --cap-drop ALL do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Stops all containers"
+   },
+   {
+    "id": "b",
+    "text": "Removes every Linux capability from the container"
+   },
+   {
+    "id": "c",
+    "text": "Deletes all files"
+   },
+   {
+    "id": "d",
+    "text": "Blocks the network"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Add back only what's needed with --cap-add; the café's API needs none."
+ },
+ {
+  "id": "sc-05",
+  "topic": "security",
+  "lesson": "capabilities-and-read-only",
+  "type": "single-choice",
+  "prompt": "A container runs with --read-only and fails because it can't write to /tmp. What's the fix?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Remove --read-only"
+   },
+   {
+    "id": "b",
+    "text": "Add --tmpfs /tmp"
+   },
+   {
+    "id": "c",
+    "text": "Run as root"
+   },
+   {
+    "id": "d",
+    "text": "Use --privileged"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A tmpfs mount gives a writable /tmp in memory while the rest stays read-only."
+ },
+ {
+  "id": "sc-06",
+  "topic": "security",
+  "lesson": "capabilities-and-read-only",
+  "type": "single-choice",
+  "prompt": "What does Docker's reference say about --privileged?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It's the recommended default"
+   },
+   {
+    "id": "b",
+    "text": "A privileged container is not a securely sandboxed process; use it with caution"
+   },
+   {
+    "id": "c",
+    "text": "It only affects networking"
+   },
+   {
+    "id": "d",
+    "text": "It makes containers read-only"
+   }
+  ],
+  "answer": "b",
+  "explanation": "It gives nearly every power of the host. Find the single missing capability instead."
+ },
+ {
+  "id": "sc-07",
+  "topic": "security",
+  "lesson": "secrets",
+  "type": "multiple-choice",
+  "prompt": "Which ways leave a password readable in the image? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "ENV DB_PASSWORD=..."
+   },
+   {
+    "id": "b",
+    "text": "ARG with --build-arg"
+   },
+   {
+    "id": "c",
+    "text": "COPY .env ./ followed by RUN rm .env"
+   },
+   {
+    "id": "d",
+    "text": "RUN --mount=type=secret"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "c"
+  ],
+  "explanation": "ENV is in the settings, ARG in the history, and a deleted file stays in its earlier layer. Secret mounts leave nothing."
+ },
+ {
+  "id": "sc-08",
+  "topic": "security",
+  "lesson": "secrets",
+  "type": "single-choice",
+  "prompt": "Where does a Compose secret named db_password appear inside a container that lists it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In the environment variable DB_PASSWORD"
+   },
+   {
+    "id": "b",
+    "text": "As the file /run/secrets/db_password"
+   },
+   {
+    "id": "c",
+    "text": "In /etc/passwd"
+   },
+   {
+    "id": "d",
+    "text": "In the image"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Compose mounts secrets as files under /run/secrets."
+ },
+ {
+  "id": "sc-09",
+  "topic": "security",
+  "lesson": "secrets",
+  "type": "single-choice",
+  "prompt": "How does the postgres image read its password from a secret file?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It can't"
+   },
+   {
+    "id": "b",
+    "text": "With POSTGRES_PASSWORD_FILE pointing to the file"
+   },
+   {
+    "id": "c",
+    "text": "From /etc/postgres.conf"
+   },
+   {
+    "id": "d",
+    "text": "Only through ARG"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The image supports _FILE versions of some variables, including POSTGRES_PASSWORD."
+ },
+ {
+  "id": "sc-10",
+  "topic": "security",
+  "lesson": "image-vulnerabilities",
+  "type": "single-choice",
+  "prompt": "What is a CVE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A Docker command"
+   },
+   {
+    "id": "b",
+    "text": "A public record of one known security flaw in one piece of software"
+   },
+   {
+    "id": "c",
+    "text": "A kind of image"
+   },
+   {
+    "id": "d",
+    "text": "An encryption method"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Scanners match the software in an image against databases of CVEs."
+ },
+ {
+  "id": "sc-11",
+  "topic": "security",
+  "lesson": "image-vulnerabilities",
+  "type": "single-choice",
+  "prompt": "Most findings in the café's API scan come from where?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The café's own JavaScript"
+   },
+   {
+    "id": "b",
+    "text": "The base image's packages and Node.js"
+   },
+   {
+    "id": "c",
+    "text": "Docker Scout itself"
+   },
+   {
+    "id": "d",
+    "text": "The volume"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Rebuild with --pull, or use a smaller or hardened base image."
+ },
+ {
+  "id": "sc-12",
+  "topic": "security",
+  "lesson": "image-vulnerabilities",
+  "type": "match-pair",
+  "prompt": "Match each record to what it says about an image.",
+  "pairs": [
+   {
+    "left": "SBOM",
+    "right": "Which software packages and versions it contains"
+   },
+   {
+    "left": "Provenance",
+    "right": "How and from what it was built"
+   }
+  ],
+  "explanation": "Both can be attached as attestations with docker buildx build --sbom=true --provenance=mode=max."
+ },
+ {
+  "id": "sc-13",
+  "topic": "security",
+  "lesson": "docker-socket",
+  "type": "single-choice",
+  "prompt": "Why is membership in the docker group dangerous on a server?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It slows Docker down"
+   },
+   {
+    "id": "b",
+    "text": "Control of the daemon is control of the host; the group grants root-level privileges"
+   },
+   {
+    "id": "c",
+    "text": "It deletes images"
+   },
+   {
+    "id": "d",
+    "text": "It disables logs"
+   }
+  ],
+  "answer": "b",
+  "explanation": "The daemon runs as root and can mount the host's files into a container."
+ },
+ {
+  "id": "sc-14",
+  "topic": "security",
+  "lesson": "docker-socket",
+  "type": "single-choice",
+  "prompt": "A monitoring tool asks you to mount /var/run/docker.sock. What does that give it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Read access to its own logs"
+   },
+   {
+    "id": "b",
+    "text": "Full access to create and manipulate the host's Docker daemon"
+   },
+   {
+    "id": "c",
+    "text": "Nothing; sockets are read-only"
+   },
+   {
+    "id": "d",
+    "text": "Access to Docker Hub"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Only mount it for tools you fully trust and that really need it."
+ },
+ {
+  "id": "sc-15",
+  "topic": "security",
+  "lesson": "docker-socket",
+  "type": "single-choice",
+  "prompt": "How should the café's developers run docker commands against the server?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Open the daemon's TCP port without TLS"
+   },
+   {
+    "id": "b",
+    "text": "Over SSH, with docker context or DOCKER_HOST=ssh://..."
+   },
+   {
+    "id": "c",
+    "text": "By copying the socket file"
+   },
+   {
+    "id": "d",
+    "text": "Through Docker Hub"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Exposing the daemon API over HTTP without TLS is not permitted; SSH uses the existing secure login."
+ }
+]

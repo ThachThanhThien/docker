@@ -129,11 +129,11 @@ _Make the café's containers hard to break into and hard to misuse._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 11.1 | **Non-root containers** | `non-root-containers` | How-to | Containers run as root by default; USER (the node user in the official image); --user; rootless mode in brief. | `non-root-user` | L14 | ⬜ |
-| 11.2 | **Capabilities and read-only containers** | `capabilities-and-read-only` | How-to | --cap-drop ALL, --cap-add, no-new-privileges, --read-only plus tmpfs; why --privileged is dangerous. | `dropping-linux-capabilities`, `read-only-rootfs` | L14 | ⬜ |
-| 11.3 | **Secrets** | `secrets` | Concept | Why ENV, ARG and COPY leak passwords (image history); build secrets; Compose secrets in /run/secrets. | `secrets-hygiene`, `buildkit-secrets` | L14 | ⬜ |
-| 11.4 | **Image vulnerabilities** | `image-vulnerabilities` | How-to | What a CVE is; scanning the café image; fixing by updating the base image; SBOMs and provenance in brief. | `vulnerability-scanning`, `base-image-provenance` | L14 | ⬜ |
-| 11.5 | **The Docker socket** | `docker-socket` | Concept | Access to the daemon = root on the host; the docker group; mounting /var/run/docker.sock; the API over TCP needs TLS. | `docker-daemon-security` | L14 | ⬜ |
+| 11.1 | **Non-root containers** | `non-root-containers` | How-to | Containers run as root by default; USER (the node user in the official image); --user; rootless mode in brief. | `non-root-user` | L14 | ✅ |
+| 11.2 | **Capabilities and read-only containers** | `capabilities-and-read-only` | How-to | --cap-drop ALL, --cap-add, no-new-privileges, --read-only plus tmpfs; why --privileged is dangerous. | `dropping-linux-capabilities`, `read-only-rootfs` | L14 | ✅ |
+| 11.3 | **Secrets** | `secrets` | Concept | Why ENV, ARG and COPY leak passwords (image history); build secrets; Compose secrets in /run/secrets. | `secrets-hygiene`, `buildkit-secrets` | L14 | ✅ |
+| 11.4 | **Image vulnerabilities** | `image-vulnerabilities` | How-to | What a CVE is; scanning the café image; fixing by updating the base image; SBOMs and provenance in brief. | `vulnerability-scanning`, `base-image-provenance` | L14 | ✅ |
+| 11.5 | **The Docker socket** | `docker-socket` | Concept | Access to the daemon = root on the host; the docker group; mounting /var/run/docker.sock; the API over TCP needs TLS. | `docker-daemon-security` | L14 | ✅ |
 
 ### 12. Under the hood
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 38 written.
+**18 chapters, 59 lessons**, 43 written.

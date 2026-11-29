@@ -1,0 +1,84 @@
+[
+ {
+  "term": "USER",
+  "aliases": [],
+  "definition": "The Dockerfile instruction that sets which user runs later steps and the container's command.",
+  "definedIn": "non-root-containers"
+ },
+ {
+  "term": "rootless mode",
+  "aliases": [],
+  "definition": "Running the Docker daemon and containers as a non-root user.",
+  "definedIn": "non-root-containers"
+ },
+ {
+  "term": "capability",
+  "aliases": [
+   "capabilities",
+   "Linux capabilities"
+  ],
+  "definition": "One part of root's power on Linux, such as binding to low ports, that can be granted or dropped separately.",
+  "definedIn": "capabilities-and-read-only"
+ },
+ {
+  "term": "hardening",
+  "aliases": [],
+  "definition": "Removing every power, tool and permission an app doesn't need.",
+  "definedIn": "capabilities-and-read-only"
+ },
+ {
+  "term": "secret",
+  "aliases": [
+   "secrets",
+   "build secret",
+   "Compose secret"
+  ],
+  "definition": "A value that gives access, such as a password or token. Docker can pass secrets to builds and containers without storing them in images.",
+  "definedIn": "secrets"
+ },
+ {
+  "term": "CVE",
+  "aliases": [
+   "CVEs",
+   "vulnerability",
+   "vulnerabilities"
+  ],
+  "definition": "A public record of one known security flaw in one piece of software.",
+  "definedIn": "image-vulnerabilities"
+ },
+ {
+  "term": "Docker Scout",
+  "aliases": [
+   "scout"
+  ],
+  "definition": "Docker's tool that lists an image's software and matches it against known vulnerabilities.",
+  "definedIn": "image-vulnerabilities"
+ },
+ {
+  "term": "SBOM",
+  "aliases": [
+   "software bill of materials"
+  ],
+  "definition": "A list of the software packages and versions an image contains.",
+  "definedIn": "image-vulnerabilities"
+ },
+ {
+  "term": "provenance",
+  "aliases": [
+   "attestation",
+   "attestations"
+  ],
+  "definition": "A record of how an image was built; SBOMs and provenance are attached to images as attestations.",
+  "definedIn": "image-vulnerabilities"
+ },
+ {
+  "term": "Docker context",
+  "aliases": [
+   "context",
+   "docker context",
+   "DOCKER_HOST"
+  ],
+  "definition": "A named connection the docker client uses to reach a daemon, local or remote.",
+  "definedIn": "docker-socket"
+ }
+]
