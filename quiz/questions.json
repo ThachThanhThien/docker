@@ -2088,5 +2088,304 @@
     ],
     "answer": "c",
     "explanation": "Give the folder to the user that needs it; don't open it to everyone or go back to root."
+  },
+  {
+    "id": "nw-01",
+    "topic": "networking",
+    "lesson": "container-networks",
+    "type": "single-choice",
+    "prompt": "Which network does a container join when you don't pass --network?",
+    "options": [
+      {
+        "id": "a",
+        "text": "host"
+      },
+      {
+        "id": "b",
+        "text": "none"
+      },
+      {
+        "id": "c",
+        "text": "The default bridge network"
+      },
+      {
+        "id": "d",
+        "text": "A new network named after the container"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Containers without --network join the network called bridge, the default bridge."
+  },
+  {
+    "id": "nw-02",
+    "topic": "networking",
+    "lesson": "container-networks",
+    "type": "single-choice",
+    "prompt": "How can containers on the default bridge reach each other?",
+    "options": [
+      {
+        "id": "a",
+        "text": "By container name"
+      },
+      {
+        "id": "b",
+        "text": "Only by IP address"
+      },
+      {
+        "id": "c",
+        "text": "Only through published ports"
+      },
+      {
+        "id": "d",
+        "text": "Not at all"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The default bridge has no name lookup; names work on user-defined networks."
+  },
+  {
+    "id": "nw-03",
+    "topic": "networking",
+    "lesson": "container-networks",
+    "type": "match-pair",
+    "prompt": "Match each network driver to what it does.",
+    "pairs": [
+      {
+        "left": "bridge",
+        "right": "A private network on one host"
+      },
+      {
+        "left": "host",
+        "right": "Shares the host's network"
+      },
+      {
+        "left": "none",
+        "right": "Only the loopback, no network"
+      },
+      {
+        "left": "overlay",
+        "right": "Connects containers across several hosts"
+      }
+    ],
+    "explanation": "The café uses bridge networks throughout."
+  },
+  {
+    "id": "nw-04",
+    "topic": "networking",
+    "lesson": "container-networks",
+    "type": "single-choice",
+    "prompt": "You run nginx with --network host -p 8080:80. What happens to -p?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It works as usual"
+      },
+      {
+        "id": "b",
+        "text": "It is ignored with a warning; nginx uses port 80 of the host"
+      },
+      {
+        "id": "c",
+        "text": "The container fails to start"
+      },
+      {
+        "id": "d",
+        "text": "It publishes port 8080 twice"
+      }
+    ],
+    "answer": "b",
+    "explanation": "With host networking the container already uses the host's ports, so published ports are discarded."
+  },
+  {
+    "id": "nw-05",
+    "topic": "networking",
+    "lesson": "user-defined-networks",
+    "type": "single-choice",
+    "prompt": "Why should the API use the name cafe-db instead of the database's IP address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Names are faster"
+      },
+      {
+        "id": "b",
+        "text": "Addresses change when containers restart; the name keeps working on a user-defined network"
+      },
+      {
+        "id": "c",
+        "text": "IP addresses are not allowed"
+      },
+      {
+        "id": "d",
+        "text": "PostgreSQL requires a name"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Docker's DNS on a user-defined network always returns the container's current address."
+  },
+  {
+    "id": "nw-06",
+    "topic": "networking",
+    "lesson": "user-defined-networks",
+    "type": "single-choice",
+    "prompt": "The API and cafe-db are on cafe-net. Which port does the API use to reach PostgreSQL, started with -p 5433:5432?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5433"
+      },
+      {
+        "id": "b",
+        "text": "5432"
+      },
+      {
+        "id": "c",
+        "text": "8080"
+      },
+      {
+        "id": "d",
+        "text": "Any port"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Between containers, use the container's own port. The published port is for traffic from outside the host."
+  },
+  {
+    "id": "nw-07",
+    "topic": "networking",
+    "lesson": "user-defined-networks",
+    "type": "single-choice",
+    "prompt": "nginx is on the front network, the database only on back. Can nginx reach the database?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, all containers on one host can"
+      },
+      {
+        "id": "b",
+        "text": "No, containers on different networks can't reach each other"
+      },
+      {
+        "id": "c",
+        "text": "Only by name"
+      },
+      {
+        "id": "d",
+        "text": "Only if the database publishes a port"
+      }
+    ],
+    "answer": "b",
+    "explanation": "User-defined networks block access from containers on other networks."
+  },
+  {
+    "id": "nw-08",
+    "topic": "networking",
+    "lesson": "user-defined-networks",
+    "type": "multiple-choice",
+    "prompt": "Which commands change a running container's networks? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "docker network connect"
+      },
+      {
+        "id": "b",
+        "text": "docker network disconnect"
+      },
+      {
+        "id": "c",
+        "text": "docker network ls"
+      },
+      {
+        "id": "d",
+        "text": "docker network inspect"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "ls lists networks and inspect shows details; connect and disconnect change membership."
+  },
+  {
+    "id": "nw-09",
+    "topic": "networking",
+    "lesson": "unreachable-containers",
+    "type": "single-choice",
+    "prompt": "The API's log says connect ECONNREFUSED 127.0.0.1:5432. What is the most likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The database name is misspelled"
+      },
+      {
+        "id": "b",
+        "text": "The settings say localhost, which inside a container is the container itself"
+      },
+      {
+        "id": "c",
+        "text": "The volume is full"
+      },
+      {
+        "id": "d",
+        "text": "The image is missing"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Use the database container's name instead of localhost."
+  },
+  {
+    "id": "nw-10",
+    "topic": "networking",
+    "lesson": "unreachable-containers",
+    "type": "single-choice",
+    "prompt": "The log says getaddrinfo ENOTFOUND cafe-db. What should you check first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The database password"
+      },
+      {
+        "id": "b",
+        "text": "That both containers are on the same user-defined network and the name is exact"
+      },
+      {
+        "id": "c",
+        "text": "The published port"
+      },
+      {
+        "id": "d",
+        "text": "The disk space"
+      }
+    ],
+    "answer": "b",
+    "explanation": "ENOTFOUND means the name couldn't be resolved: a missing network or a wrong name."
+  },
+  {
+    "id": "nw-11",
+    "topic": "networking",
+    "lesson": "unreachable-containers",
+    "type": "single-choice",
+    "prompt": "A server in a container listens only on 127.0.0.1. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Everything works"
+      },
+      {
+        "id": "b",
+        "text": "Other containers and published ports can't reach it"
+      },
+      {
+        "id": "c",
+        "text": "Only other containers can reach it"
+      },
+      {
+        "id": "d",
+        "text": "Docker changes it to 0.0.0.0"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Inside a container, 127.0.0.1 means only the container itself. Listen on all addresses instead."
   }
 ]

@@ -81,9 +81,9 @@ _How containers reach each other and the outside world._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 7.1 | **Container networks** | `container-networks` | Concept | The default bridge network, each container's own address, how -p fits in; host and none; macvlan and ipvlan in two sentences. | `default-bridge-network`, `host-and-none-networking`, `macvlan-and-ipvlan` | L7 | ⬜ |
-| 7.2 | **User-defined networks** | `user-defined-networks` | How-to | Create cafe-net, run PostgreSQL and the API on it, reach the database by name; why the default bridge has no names; keeping networks apart. | `user-defined-bridge`, `custom-networks-cli`, `network-security-isolation` | L7 | ⬜ |
-| 7.3 | **Containers that can't reach each other** | `unreachable-containers` | Fix it | ECONNREFUSED / ENOTFOUND: localhost inside a container, the default bridge, different networks, an app listening on 127.0.0.1, published vs. internal port. | `container-dns-troubleshooting` | L7 | ⬜ |
+| 7.1 | **Container networks** | `container-networks` | Concept | The default bridge network, each container's own address, how -p fits in; host and none; macvlan and ipvlan in two sentences. | `default-bridge-network`, `host-and-none-networking`, `macvlan-and-ipvlan` | L7 | ✅ |
+| 7.2 | **User-defined networks** | `user-defined-networks` | How-to | Create cafe-net, run PostgreSQL and the API on it, reach the database by name; why the default bridge has no names; keeping networks apart. | `user-defined-bridge`, `custom-networks-cli`, `network-security-isolation` | L7 | ✅ |
+| 7.3 | **Containers that can't reach each other** | `unreachable-containers` | Fix it | ECONNREFUSED / ENOTFOUND: localhost inside a container, the default bridge, different networks, an app listening on 127.0.0.1, published vs. internal port. | `container-dns-troubleshooting` | L7 | ✅ |
 
 ### 8. Docker Compose
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 22 written.
+**18 chapters, 59 lessons**, 25 written.

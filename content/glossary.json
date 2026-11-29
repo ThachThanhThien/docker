@@ -32,6 +32,15 @@
     "definedIn": "bind-mounts"
   },
   {
+    "term": "bridge network",
+    "aliases": [
+      "bridge",
+      "default bridge"
+    ],
+    "definition": "A private network on one Docker host. Containers join the default bridge unless told otherwise.",
+    "definedIn": "container-networks"
+  },
+  {
     "term": "build argument",
     "aliases": [
       "build arguments",
@@ -127,6 +136,15 @@
     ],
     "definition": "A checksum of an image's content that identifies exactly one image and never changes.",
     "definedIn": "tags-and-digests"
+  },
+  {
+    "term": "DNS",
+    "aliases": [
+      "Domain Name System",
+      "name lookup"
+    ],
+    "definition": "The system that turns names into addresses. Docker answers DNS questions for containers on user-defined networks.",
+    "definedIn": "user-defined-networks"
   },
   {
     "term": "Docker API",
@@ -225,6 +243,14 @@
     "definedIn": "writable-layer"
   },
   {
+    "term": "host name",
+    "aliases": [
+      "hostname"
+    ],
+    "definition": "The name a program uses to find another machine or container, such as cafe-db.",
+    "definedIn": "user-defined-networks"
+  },
+  {
     "term": "hypervisor",
     "aliases": [],
     "definition": "The program that runs virtual machines and shares the real hardware between them.",
@@ -246,6 +272,15 @@
     ],
     "definition": "One line of a Dockerfile, such as FROM, COPY or CMD, followed by its arguments.",
     "definedIn": "dockerfiles"
+  },
+  {
+    "term": "IP address",
+    "aliases": [
+      "IP addresses",
+      "address"
+    ],
+    "definition": "A number such as 172.17.0.2 that identifies a container or computer on a network.",
+    "definedIn": "container-networks"
   },
   {
     "term": "kernel",
@@ -271,6 +306,14 @@
     "definedIn": "docker-run"
   },
   {
+    "term": "loopback",
+    "aliases": [
+      "127.0.0.1"
+    ],
+    "definition": "The private address a machine or container uses to talk to itself.",
+    "definedIn": "container-networks"
+  },
+  {
     "term": "mount",
     "aliases": [
       "mounts",
@@ -286,6 +329,24 @@
     ],
     "definition": "The owner part of an image name. Docker Official Images use the namespace library.",
     "definedIn": "tags-and-digests"
+  },
+  {
+    "term": "network",
+    "aliases": [
+      "networks",
+      "Docker network"
+    ],
+    "definition": "A private network that Docker creates so containers can reach each other.",
+    "definedIn": "container-networks"
+  },
+  {
+    "term": "network driver",
+    "aliases": [
+      "network drivers",
+      "driver"
+    ],
+    "definition": "The part of Docker that decides what kind of network is built, such as bridge or host.",
+    "definedIn": "container-networks"
   },
   {
     "term": "nginx",
@@ -440,6 +501,15 @@
     ],
     "definition": "The number Linux uses for a user. Files have an owner UID and programs run as a UID.",
     "definedIn": "volume-permission-denied"
+  },
+  {
+    "term": "user-defined network",
+    "aliases": [
+      "user-defined networks",
+      "user-defined bridge"
+    ],
+    "definition": "A bridge network you create with docker network create; containers on it find each other by name.",
+    "definedIn": "user-defined-networks"
   },
   {
     "term": "virtual machine",
