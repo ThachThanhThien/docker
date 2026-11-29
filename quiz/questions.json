@@ -4773,5 +4773,280 @@
     ],
     "answer": "b",
     "explanation": "Block it in nginx or serve metrics on an internal port."
+  },
+  {
+    "id": "ci-01",
+    "topic": "ci-cd",
+    "lesson": "delivery-pipelines",
+    "type": "match-pair",
+    "prompt": "Match each term to what it means.",
+    "pairs": [
+      {
+        "left": "Continuous integration",
+        "right": "Every change is built and tested automatically"
+      },
+      {
+        "left": "Continuous delivery",
+        "right": "Every passing change is made ready to release"
+      },
+      {
+        "left": "DevOps",
+        "right": "Building and running software as one team, with automation in between"
+      }
+    ],
+    "explanation": "This chapter covers the container-specific part; the CI/CD Pipelines course covers the rest."
+  },
+  {
+    "id": "ci-02",
+    "topic": "ci-cd",
+    "lesson": "delivery-pipelines",
+    "type": "ordering",
+    "prompt": "Put the café's image pipeline in order.",
+    "items": [
+      {
+        "id": "a",
+        "text": "Build the test stage"
+      },
+      {
+        "id": "b",
+        "text": "Run the tests"
+      },
+      {
+        "id": "c",
+        "text": "Scan for known vulnerabilities"
+      },
+      {
+        "id": "d",
+        "text": "Build, tag and push the runtime image"
+      },
+      {
+        "id": "e",
+        "text": "Deploy it"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "explanation": "A failing stage stops the pipeline before a broken image is published."
+  },
+  {
+    "id": "ci-03",
+    "topic": "ci-cd",
+    "lesson": "delivery-pipelines",
+    "type": "single-choice",
+    "prompt": "Why shouldn't the café rebuild the image on the production server?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's slower"
+      },
+      {
+        "id": "b",
+        "text": "A rebuild can pick up different base images or dependencies, so it isn't the tested image"
+      },
+      {
+        "id": "c",
+        "text": "Servers can't build images"
+      },
+      {
+        "id": "d",
+        "text": "Tags don't work on servers"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Build once and deploy that exact image everywhere."
+  },
+  {
+    "id": "ci-04",
+    "topic": "ci-cd",
+    "lesson": "delivery-pipelines",
+    "type": "single-choice",
+    "prompt": "Where does the Twelve-Factor App keep config such as the database host?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the image"
+      },
+      {
+        "id": "b",
+        "text": "In environment variables"
+      },
+      {
+        "id": "c",
+        "text": "In the Dockerfile"
+      },
+      {
+        "id": "d",
+        "text": "In the logs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "One image runs everywhere; only the settings change."
+  },
+  {
+    "id": "ci-05",
+    "topic": "ci-cd",
+    "lesson": "github-actions-builds",
+    "type": "single-choice",
+    "prompt": "Where does a GitHub Actions workflow file live?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the image"
+      },
+      {
+        "id": "b",
+        "text": "In .github/workflows/ in the repository"
+      },
+      {
+        "id": "c",
+        "text": "In Docker Hub"
+      },
+      {
+        "id": "d",
+        "text": "In /etc/docker"
+      }
+    ],
+    "answer": "b",
+    "explanation": "GitHub reads workflows from that folder and runs them on runners."
+  },
+  {
+    "id": "ci-06",
+    "topic": "ci-cd",
+    "lesson": "github-actions-builds",
+    "type": "single-choice",
+    "prompt": "The workflow's push to ghcr.io is refused. Which setting is most likely missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "runs-on"
+      },
+      {
+        "id": "b",
+        "text": "permissions: packages: write"
+      },
+      {
+        "id": "c",
+        "text": "cache-to"
+      },
+      {
+        "id": "d",
+        "text": "platforms"
+      }
+    ],
+    "answer": "b",
+    "explanation": "GITHUB_TOKEN may only do what the workflow's permissions allow."
+  },
+  {
+    "id": "ci-07",
+    "topic": "ci-cd",
+    "lesson": "github-actions-builds",
+    "type": "single-choice",
+    "prompt": "How does the workflow make sure a failing test stops the push?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It doesn't"
+      },
+      {
+        "id": "b",
+        "text": "A step builds the test stage first; if it fails, the job stops before Build and push"
+      },
+      {
+        "id": "c",
+        "text": "Docker deletes the image"
+      },
+      {
+        "id": "d",
+        "text": "metadata-action checks tests"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Steps run in order and a failed step stops the job."
+  },
+  {
+    "id": "ci-08",
+    "topic": "ci-cd",
+    "lesson": "github-actions-builds",
+    "type": "single-choice",
+    "prompt": "What do cache-from: type=gha and cache-to: type=gha,mode=max do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cache Git files"
+      },
+      {
+        "id": "b",
+        "text": "Keep BuildKit's layer cache in GitHub's cache between runs"
+      },
+      {
+        "id": "c",
+        "text": "Push to two registries"
+      },
+      {
+        "id": "d",
+        "text": "Cache test results only"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Unchanged steps are reused like on a laptop; mode=max caches every stage."
+  },
+  {
+    "id": "ci-09",
+    "topic": "ci-cd",
+    "lesson": "github-actions-builds",
+    "type": "single-choice",
+    "prompt": "A push of the Git tag v1.4.2 runs metadata-action with type=semver patterns. Which tags result?",
+    "options": [
+      {
+        "id": "a",
+        "text": "v1.4.2 only"
+      },
+      {
+        "id": "b",
+        "text": "1.4.2 and 1.4 (plus the commit tag from type=sha)"
+      },
+      {
+        "id": "c",
+        "text": "latest only"
+      },
+      {
+        "id": "d",
+        "text": "main"
+      }
+    ],
+    "answer": "b",
+    "explanation": "metadata-action turns Git events into the tags planned in lesson 10.2."
+  },
+  {
+    "id": "ci-10",
+    "topic": "ci-cd",
+    "lesson": "github-actions-builds",
+    "type": "single-choice",
+    "prompt": "Where does secrets.GITHUB_TOKEN come from?",
+    "options": [
+      {
+        "id": "a",
+        "text": "You create it in Docker Hub"
+      },
+      {
+        "id": "b",
+        "text": "GitHub creates it automatically for each run"
+      },
+      {
+        "id": "c",
+        "text": "It's your personal access token"
+      },
+      {
+        "id": "d",
+        "text": "It's stored in the image"
+      }
+    ],
+    "answer": "b",
+    "explanation": "It is limited to the repository and to the permissions the workflow asks for."
   }
 ]

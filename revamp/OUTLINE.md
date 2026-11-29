@@ -169,8 +169,8 @@ _Build, test and publish the café image automatically on every change._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 15.1 | **Delivery pipelines** | `delivery-pipelines` | Concept | DevOps in one paragraph; build, test, scan, push, deploy for an image; build once, deploy the same image everywhere (Twelve-Factor). | `devops-pipeline-stages`, `twelve-factor-containers` | L17 | ⬜ |
-| 15.2 | **Image builds in GitHub Actions** | `github-actions-builds` | How-to | A workflow that builds the café image, tags it (metadata-action), pushes it to GHCR with GITHUB_TOKEN and permissions, and reuses the build cache (type=gha). | `github-actions-docker-build`, `github-actions-cache`, `pushing-to-ghcr-actions` | L18 | ⬜ |
+| 15.1 | **Delivery pipelines** | `delivery-pipelines` | Concept | DevOps in one paragraph; build, test, scan, push, deploy for an image; build once, deploy the same image everywhere (Twelve-Factor). | `devops-pipeline-stages`, `twelve-factor-containers` | L17 | ✅ |
+| 15.2 | **Image builds in GitHub Actions** | `github-actions-builds` | How-to | A workflow that builds the café image, tags it (metadata-action), pushes it to GHCR with GITHUB_TOKEN and permissions, and reuses the build cache (type=gha). | `github-actions-docker-build`, `github-actions-cache`, `pushing-to-ghcr-actions` | L18 | ✅ |
 
 ### 16. Deployment
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 50 written.
+**18 chapters, 59 lessons**, 52 written.

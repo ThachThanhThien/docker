@@ -172,6 +172,23 @@
     "definedIn": "oci-and-runtimes"
   },
   {
+    "term": "continuous delivery",
+    "aliases": [
+      "CD",
+      "continuous deployment"
+    ],
+    "definition": "Turning every passing change into a release-ready (or released) version automatically.",
+    "definedIn": "delivery-pipelines"
+  },
+  {
+    "term": "continuous integration",
+    "aliases": [
+      "CI"
+    ],
+    "definition": "Building and testing every change automatically, soon after it's made.",
+    "definedIn": "delivery-pipelines"
+  },
+  {
     "term": "control group",
     "aliases": [
       "control groups",
@@ -231,6 +248,12 @@
     ],
     "definition": "An image without a tag that no container uses, often left behind by a rebuild.",
     "definedIn": "disk-space"
+  },
+  {
+    "term": "DevOps",
+    "aliases": [],
+    "definition": "A way of working where building and running software is one team's job, with automation in between.",
+    "definedIn": "delivery-pipelines"
   },
   {
     "term": "digest",
@@ -390,6 +413,22 @@
     ],
     "definition": "GitHub's container registry; image names look like ghcr.io/NAMESPACE/IMAGE:TAG.",
     "definedIn": "image-registries"
+  },
+  {
+    "term": "GitHub Actions",
+    "aliases": [
+      "workflow",
+      "workflows",
+      "runner"
+    ],
+    "definition": "GitHub's automation: workflows in .github/workflows run steps on runners when events happen.",
+    "definedIn": "github-actions-builds"
+  },
+  {
+    "term": "GITHUB_TOKEN",
+    "aliases": [],
+    "definition": "The token GitHub creates for each workflow run, limited by the workflow's permissions.",
+    "definedIn": "github-actions-builds"
   },
   {
     "term": "glibc",
@@ -681,6 +720,15 @@
     "definedIn": "cmd-and-entrypoint"
   },
   {
+    "term": "pipeline",
+    "aliases": [
+      "pipelines",
+      "delivery pipeline"
+    ],
+    "definition": "A fixed list of automated stages, such as build, test and publish, that every change goes through.",
+    "definedIn": "delivery-pipelines"
+  },
+  {
     "term": "platform",
     "aliases": [
       "platforms",
@@ -968,6 +1016,14 @@
     ],
     "definition": "The path of one request through several services, with timings.",
     "definedIn": "metrics"
+  },
+  {
+    "term": "Twelve-Factor App",
+    "aliases": [
+      "twelve-factor"
+    ],
+    "definition": "A widely quoted set of principles for building services, such as config in the environment.",
+    "definedIn": "delivery-pipelines"
   },
   {
     "term": "USER",
