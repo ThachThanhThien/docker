@@ -271,5 +271,267 @@
     ],
     "answer": "b",
     "explanation": "Containers are light and start quickly, which suits many small apps on one machine. VMs fit when you need another operating system or the strongest separation."
+  },
+  {
+    "id": "dk-01",
+    "topic": "docker",
+    "lesson": "docker-engine-and-desktop",
+    "type": "match-pair",
+    "prompt": "Match each part of Docker Engine to what it does.",
+    "pairs": [
+      {
+        "left": "dockerd",
+        "right": "Builds images and runs containers in the background"
+      },
+      {
+        "left": "docker",
+        "right": "The command you type; sends requests"
+      },
+      {
+        "left": "API",
+        "right": "The requests programs can send to the daemon"
+      },
+      {
+        "left": "Docker Hub",
+        "right": "The default registry images are pulled from"
+      }
+    ],
+    "explanation": "The client turns your command into API requests; the daemon does the work; registries store images."
+  },
+  {
+    "id": "dk-02",
+    "topic": "docker",
+    "lesson": "docker-engine-and-desktop",
+    "type": "single-choice",
+    "prompt": "You type docker run nginx. Which program actually creates and starts the container?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The docker client"
+      },
+      {
+        "id": "b",
+        "text": "The dockerd daemon"
+      },
+      {
+        "id": "c",
+        "text": "Docker Hub"
+      },
+      {
+        "id": "d",
+        "text": "The nginx image"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The client only sends the request. The daemon pulls the image if needed, creates the container and starts it."
+  },
+  {
+    "id": "dk-03",
+    "topic": "docker",
+    "lesson": "docker-engine-and-desktop",
+    "type": "ordering",
+    "prompt": "Put in order what happens when you run an image that isn't on your computer yet.",
+    "items": [
+      {
+        "id": "a",
+        "text": "The client sends the request to the daemon"
+      },
+      {
+        "id": "b",
+        "text": "The daemon pulls the image from the registry"
+      },
+      {
+        "id": "c",
+        "text": "The daemon creates a container from the image"
+      },
+      {
+        "id": "d",
+        "text": "The container's output is shown in your terminal"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "explanation": "This is the conversation the hello-world image describes: client to daemon, pull, create and start, output back to the client."
+  },
+  {
+    "id": "dk-04",
+    "topic": "docker",
+    "lesson": "docker-engine-and-desktop",
+    "type": "single-choice",
+    "prompt": "On Linux, how does the docker client usually reach the daemon?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Through Docker Hub"
+      },
+      {
+        "id": "b",
+        "text": "Through a socket file at /var/run/docker.sock"
+      },
+      {
+        "id": "c",
+        "text": "By email"
+      },
+      {
+        "id": "d",
+        "text": "Through the Docker Desktop window"
+      }
+    ],
+    "answer": "b",
+    "explanation": "By default the daemon creates a Unix socket at /var/run/docker.sock and the client talks to it through that."
+  },
+  {
+    "id": "dk-05",
+    "topic": "docker",
+    "lesson": "docker-engine-and-desktop",
+    "type": "multiple-choice",
+    "prompt": "What does Docker Desktop include? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Docker Engine running in a Linux VM"
+      },
+      {
+        "id": "b",
+        "text": "Docker Compose"
+      },
+      {
+        "id": "c",
+        "text": "Kubernetes you can switch on"
+      },
+      {
+        "id": "d",
+        "text": "A Windows kernel for Linux containers"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Docker Desktop bundles Engine (in a Linux VM), Build, Compose, Scout, optional Kubernetes and a dashboard. Linux containers need a Linux kernel, not a Windows one."
+  },
+  {
+    "id": "dk-06",
+    "topic": "docker",
+    "lesson": "docker-engine-and-desktop",
+    "type": "single-choice",
+    "prompt": "Under Docker Desktop's licence terms, who may use it for free?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Any company"
+      },
+      {
+        "id": "b",
+        "text": "Small businesses with fewer than 250 employees and under $10 million yearly revenue, plus personal, education and non-commercial open-source use"
+      },
+      {
+        "id": "c",
+        "text": "Only students"
+      },
+      {
+        "id": "d",
+        "text": "Nobody; it always needs a subscription"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Larger companies need a paid subscription. Check the licence page, because terms can change."
+  },
+  {
+    "id": "dk-07",
+    "topic": "docker",
+    "lesson": "installing-docker",
+    "type": "single-choice",
+    "prompt": "docker version prints the Client part followed by an error about connecting to the daemon. What does that mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Docker isn't installed"
+      },
+      {
+        "id": "b",
+        "text": "The client works, but the daemon isn't running or can't be reached"
+      },
+      {
+        "id": "c",
+        "text": "The image is broken"
+      },
+      {
+        "id": "d",
+        "text": "You need a Docker Hub account"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The Server part comes from the daemon. If it is missing, start Docker Desktop or the docker service."
+  },
+  {
+    "id": "dk-08",
+    "topic": "docker",
+    "lesson": "installing-docker",
+    "type": "single-choice",
+    "prompt": "Why does docker run hello-world print lines about pulling only the first time?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The image is deleted after each run"
+      },
+      {
+        "id": "b",
+        "text": "After the first pull the image is stored on your computer"
+      },
+      {
+        "id": "c",
+        "text": "Docker Hub blocks repeat downloads"
+      },
+      {
+        "id": "d",
+        "text": "The second run doesn't start a container"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The daemon keeps pulled images locally, so later runs start straight from the stored image."
+  },
+  {
+    "id": "dk-09",
+    "topic": "docker",
+    "lesson": "installing-docker",
+    "type": "single-choice",
+    "prompt": "Docker's docs warn about the docker group on Linux. What is the warning?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It slows down containers"
+      },
+      {
+        "id": "b",
+        "text": "It grants root-level privileges to its members"
+      },
+      {
+        "id": "c",
+        "text": "It only works with Docker Desktop"
+      },
+      {
+        "id": "d",
+        "text": "It deletes images"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Anyone who can talk to the daemon can use it to do anything on that machine, so membership equals administrator rights."
+  },
+  {
+    "id": "dk-10",
+    "topic": "docker",
+    "lesson": "installing-docker",
+    "type": "fill-blank",
+    "prompt": "On Windows, Docker Desktop normally runs its Linux VM using WSL ___.",
+    "answer": [
+      "2"
+    ],
+    "explanation": "WSL 2 runs a real Linux kernel, which Linux containers need."
   }
 ]

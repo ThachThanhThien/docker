@@ -1,11 +1,62 @@
 [
   {
+    "term": "client",
+    "aliases": [
+      "docker client",
+      "Docker CLI"
+    ],
+    "definition": "The docker command you type. It sends your requests to the daemon through its API.",
+    "definedIn": "docker-engine-and-desktop"
+  },
+  {
     "term": "container",
     "aliases": [
       "containers"
     ],
     "definition": "A running app together with its own files, settings and libraries, kept separate from the rest of the computer. Started from an image.",
     "definedIn": "containers"
+  },
+  {
+    "term": "containerd",
+    "aliases": [],
+    "definition": "A program Docker Engine hands lower-level container and image work to.",
+    "definedIn": "docker-engine-and-desktop"
+  },
+  {
+    "term": "daemon",
+    "aliases": [
+      "daemons",
+      "dockerd",
+      "Docker daemon"
+    ],
+    "definition": "A program that runs in the background and waits for requests. Docker's daemon, dockerd, builds images and runs containers.",
+    "definedIn": "docker-engine-and-desktop"
+  },
+  {
+    "term": "Docker API",
+    "aliases": [
+      "Engine API"
+    ],
+    "definition": "The set of requests programs can send to the Docker daemon.",
+    "definedIn": "docker-engine-and-desktop"
+  },
+  {
+    "term": "Docker Desktop",
+    "aliases": [],
+    "definition": "Docker for laptops: Docker Engine in a managed Linux VM, plus a dashboard and tools such as Compose, Scout and Kubernetes.",
+    "definedIn": "docker-engine-and-desktop"
+  },
+  {
+    "term": "Docker Engine",
+    "aliases": [],
+    "definition": "Docker's core: the dockerd daemon, its API and the docker client.",
+    "definedIn": "docker-engine-and-desktop"
+  },
+  {
+    "term": "docker group",
+    "aliases": [],
+    "definition": "On Linux, a user group whose members may use the Docker daemon without sudo. It grants root-level privileges.",
+    "definedIn": "installing-docker"
   },
   {
     "term": "Docker Hub",
@@ -43,12 +94,31 @@
     "definedIn": "containers"
   },
   {
+    "term": "pull",
+    "aliases": [
+      "pulls",
+      "pulled",
+      "pulling"
+    ],
+    "definition": "To download an image from a registry to your computer.",
+    "definedIn": "docker-engine-and-desktop"
+  },
+  {
     "term": "registry",
     "aliases": [
       "registries"
     ],
     "definition": "An online store for images, such as Docker Hub, where images are shared.",
     "definedIn": "containers"
+  },
+  {
+    "term": "socket",
+    "aliases": [
+      "Docker socket",
+      "docker.sock"
+    ],
+    "definition": "A special file programs use to talk to each other. The Docker client reaches the daemon through /var/run/docker.sock on Linux.",
+    "definedIn": "docker-engine-and-desktop"
   },
   {
     "term": "virtual machine",

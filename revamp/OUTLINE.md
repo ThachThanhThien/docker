@@ -22,8 +22,8 @@ _The pieces Docker is made of, and getting it onto your computer._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 2.1 | **Docker Engine and Docker Desktop** | `docker-engine-and-desktop` | Concept | Client, daemon (dockerd) and API, registries; what docker run asks the daemon to do (stepped diagram); Docker Desktop = Engine in a VM plus a GUI, and its licence terms. | `docker-architecture`, `docker-desktop-vs-engine` | L1 | ⬜ |
-| 2.2 | **Installing Docker** | `installing-docker` | How-to | Docker Desktop on Windows (WSL 2) and macOS, Docker Engine on Linux; docker version, docker run hello-world and what its output says; the docker group warning. | *(new)* | L2 | ⬜ |
+| 2.1 | **Docker Engine and Docker Desktop** | `docker-engine-and-desktop` | Concept | Client, daemon (dockerd) and API, registries; what docker run asks the daemon to do (stepped diagram); Docker Desktop = Engine in a VM plus a GUI, and its licence terms. | `docker-architecture`, `docker-desktop-vs-engine` | L1 | ✅ |
+| 2.2 | **Installing Docker** | `installing-docker` | How-to | Docker Desktop on Windows (WSL 2) and macOS, Docker Engine on Linux; docker version, docker run hello-world and what its output says; the docker group warning. | *(new)* | L2 | ✅ |
 
 ### 3. Running containers
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 4 written.
+**18 chapters, 59 lessons**, 6 written.
