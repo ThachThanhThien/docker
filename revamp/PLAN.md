@@ -3,12 +3,12 @@
 Draft, 2026-11-29. Goal: rebuild the Docker & DevOps course in the same **guided** format as the
 Angular revamp (live since 2026-11-27) and the courses that followed it (Web Performance, Claude,
 Clean Architecture, Kafka): an ordered path in tracks and chapters, chapters and lessons named by
-nouns, lessons that are easy to read, every command actually run, and nothing invented.
+nouns, lessons that are easy to read, every command checked against the official docs, and nothing
+invented.
 
-**Approved 2026-11-29** with the defaults in §7: 59 lessons as outlined, Docker Desktop installed
-by you for checking, DevOps kept but focused on containers, a private scratch GitHub repository for
-the Actions lessons, Node.js, Corner Café. Work happens in the worktree `docker-revamp`, branch
-`revamp/topics`; the live course and the local `docker/` checkout are untouched.
+**Approved 2026-11-29** with the defaults in §7: 59 lessons as outlined, DevOps kept but focused on containers, Node.js, Corner Café. Work happens in the worktree `docker-revamp`, branch
+`revamp/topics`; the live course and the local `docker/` checkout are untouched. Later the same
+day you chose **no Docker install for now**: lessons are checked against the official docs (§5).
 
 ---
 
@@ -88,7 +88,7 @@ remote branches: no half-done conversion to work around. `prompts/docker-authori
   in 3-column tables) instead of ASCII boxes. No screenshots.
 - **Code blocks** start with the file path (`# Dockerfile`, `# compose.yaml`, `// server.js`) so
   the shell shows a file tab; at most 25 lines per block. Terminal output goes in a `text` block,
-  copied from a real run (ids, digests and times marked as values that will differ).
+  shown only where the docs show that output, introduced as "something like this" (see §5).
 
 ---
 
@@ -130,7 +130,7 @@ that bite's slug so the old URL opens it directly (decided at step 1).
 | # | Lesson | Kind | Content | From |
 |---|---|---|---|---|
 | 1.1 | **Containers** | Concept | The café's "works on my machine" problem; a container = an app plus everything it needs, running isolated from the rest of the computer; image vs. container (recipe vs. dish). | what-is-a-container |
-| 1.2 | **Containers and virtual machines** | Concept | What a kernel is; a VM brings its own operating system, a container shares the host's kernel; size and start-up compared (measured, not quoted); why Docker on Windows and macOS runs a small Linux VM. | containers-vs-vms |
+| 1.2 | **Containers and virtual machines** | Concept | What a kernel is; a VM brings its own operating system, a container shares the host's kernel; size and start-up compared (in words, no invented numbers); why Docker on Windows and macOS runs a small Linux VM. | containers-vs-vms |
 
 #### 2. Docker
 | # | Lesson | Kind | Content | From |
@@ -196,8 +196,8 @@ that bite's slug so the old URL opens it directly (decided at step 1).
 | # | Lesson | Kind | Content | From |
 |---|---|---|---|---|
 | 9.1 | **Layer caching** | Concept | When a step is reused and when everything after it is rebuilt (stepped diagram); copy `package*.json` first; one `RUN` that installs and cleans up. Real build times. | layer-caching-order, combining-run-commands |
-| 9.2 | **Multi-stage builds** | How-to | A build stage and a small runtime stage; `COPY --from`; `--target`; measured image sizes before and after. | multi-stage-builds, copy-from-stages |
-| 9.3 | **Base images** | Concept | Full, `-slim`, Alpine (musl), distroless, `scratch`: sizes measured for the café API, and what each costs you (debugging, compatibility). | minimal-base-images |
+| 9.2 | **Multi-stage builds** | How-to | A build stage and a small runtime stage; `COPY --from`; `--target`; why the final image is smaller and how to check it (`docker images`). | multi-stage-builds, copy-from-stages |
+| 9.3 | **Base images** | Concept | Full, `-slim`, Alpine (musl), distroless, `scratch`: what each leaves out and what that costs you (debugging, compatibility). | minimal-base-images |
 | 9.4 | **BuildKit** | Concept | BuildKit is the default builder; `docker buildx`; cache mounts for `npm`; builders and build output in brief. | buildkit-features, buildkit-cache-mounts |
 | 9.5 | **Multi-platform images** | How-to | `amd64` vs. `arm64`; `docker buildx build --platform`; emulation and its speed; one tag that serves both. | docker-buildx-multiarch |
 
@@ -363,23 +363,31 @@ versions of `actions/checkout` and the `docker/*` actions; whether `docker init`
 `docker compose watch` work as documented; what Docker Scout needs (account, plan); the Kubernetes
 version in Docker Desktop.
 
-**Running everything:** a scratch setup in the session scratchpad (not shipped):
+**How lessons are checked (changed 2026-11-29, your decision: no Docker install for now):**
+lessons are based on the **official documentation**, not on runs on this machine.
 
-- **Docker itself is not installed on this machine** (no `docker` command, WSL has no Linux
-  distribution; virtualization is enabled in the firmware, so Docker Desktop can be installed).
-  This is decision 1 in §7: a Docker course can't keep its "every command was run" promise without
-  one.
-- **The café app:** the real `web`/`api`/`db` files in `cafe/`, grown lesson by lesson; each
-  lesson's blocks are extracted and re-run against it (a small `extract.py`, as in Clean
-  Architecture). Image sizes and build times in lessons are measured, and labelled as "on my
-  machine".
-- **CLI and output:** every command is run; "what you'll see" blocks are copied from the run.
-- **Linux-only behaviour** (bind-mount ownership on a Linux host, `apt` install, rootless mode,
-  `lsns`): run inside Docker Desktop's VM or a privileged container where possible; anything that
-  needs a real Linux host is marked "from the docs" unless you choose option (c) in decision 1.
-- **GitHub Actions (15.2, 18.1):** see decision 4.
-- **Kubernetes (17.3):** Docker Desktop's built-in Kubernetes (turning it on is a settings change
-  you make) or `kind`.
+- **Docker is not installed** here and won't be for now. No command, Dockerfile or Compose file is
+  run; each one is checked line by line against the reference page for that command, instruction
+  or key (Docker CLI reference, Dockerfile reference, Compose file reference, the actions' READMEs,
+  kubernetes.io). Every option and key used must appear on its reference page for the current
+  release.
+- **Output blocks:** only where the docs show the output (for example `docker image history`,
+  `docker ps`, `docker compose ps`), reproduced in shape with the café's names, and introduced as
+  "something like this" with the values that differ named (ids, digests, sizes, times). No output
+  is invented that the docs don't describe.
+- **No measured numbers:** no image sizes, build times or start-up times presented as measured.
+  Where size matters (base images, multi-stage builds) the lesson explains *why* one is smaller and
+  shows the command to see it yourself (`docker images`); only numbers the docs or the image's
+  official page state are quoted, with the source.
+- **The café's own code:** the Node.js API (`server.js`) and other non-Docker files are run with
+  the local Node.js where they don't need Docker (Node 24 is installed); the rest is syntax-checked.
+- **Behaviour claims** (what is cached, what survives `rm`, when `depends_on` waits, signals, exit
+  codes) need a sentence in the docs that says so; if the docs don't say it, the lesson doesn't
+  either.
+- **Each lesson says so:** the course home and README say examples follow the official docs; a
+  lesson never claims "when I ran this".
+- Later, if Docker gets installed (Desktop or WSL), a pass can re-run the lessons and replace
+  "something like this" blocks with real output.
 - **Quiz:** the 162 old questions are a starting pool only; each kept question is checked against
   the new lesson text, and wrong or vague ones are rewritten or dropped.
 - Each lesson passes `npm run validate -- ../docker-revamp --strict` (from `course-shell`) and is
@@ -391,10 +399,10 @@ version in Docker Desktop.
 
 ## Status (2026-11-29)
 
+- **Changed 2026-11-29:** no Docker install; lessons are checked against the official docs (§5).
 - Step 0 done: worktree `docker-revamp` (branch `revamp/topics` from `6338e61`), facts above,
   private course-shell worktree `course-shell-docker` (detached `c9ce0d7`, `node_modules` is a
-  junction to `course-shell/node_modules`), launch entry `docker-revamp-dev` (4209). **Docker is
-  not installed yet** (your step): samples wait for it.
+  junction to `course-shell/node_modules`), launch entry `docker-revamp-dev` (4209).
 - Step 1 done: `course.json` is guided (3 tracks, 4 kinds, `codeLanguages` docker, yaml, bash,
   powershell, javascript, nginx, sql, json); `revamp/outline.json` → `python revamp/build.py` →
   `content/topics.json`, `content/legacy.json`, `revamp/OUTLINE.md`. The 96 bites are removed
@@ -427,13 +435,14 @@ first.
 
 ## 7. Decisions for you
 
-1. **Where Docker runs for checking** (the big one):
+1. **Where Docker runs for checking** (the big one). **Decided 2026-11-29: (d) docs only for now**,
+   with the rules in §5 (no invented output or numbers). Options were:
    (a) **you install Docker Desktop** (Windows, WSL 2 backend), recommended: it is what most
    learners will use, and brings Compose, Buildx, Scout and a local Kubernetes;
    (b) you install a WSL Ubuntu distribution and I install Docker Engine inside it (Linux
    behaviour, no Desktop licence question, no Desktop-only features);
    (c) both, so Desktop and Linux-host behaviour are both run;
-   (d) docs only, not recommended: the lessons could not show real output.
+   (d) docs only.
 2. **How much DevOps:** (a) keep the name *Docker & DevOps* and keep Track 3's DevOps chapters
    (15–17, 8 lessons) **focused on containers**, linking to the portal's CI/CD Pipelines and
    Kubernetes courses for the rest (recommended); (b) drop the DevOps part and rename the course
@@ -441,7 +450,9 @@ first.
 3. **Outline size:** 18 chapters / 59 lessons as above, or about 50 (fold 4.4 into 3.2, 9.5 into
    9.4, 12.1 and 12.2 into one, 16.3 into 15.1, 13.3 and 6.4 into their neighbours' *Common
    mistakes*).
-4. **GitHub Actions and accounts:** (a) a private scratch repository (created after your OK,
+4. **GitHub Actions and accounts:** with docs only, (b) applies: workflows are checked against
+   the actions' READMEs and GitHub's docs, no scratch repository; Docker Scout is taught from its
+   docs. Options were: (a) a private scratch repository (created after your OK,
    deleted at the end) where the 15.2 workflow really runs and pushes to GHCR, recommended;
    (b) check the workflow file only (syntax and action versions) and say so in the lesson.
    For scanning (11.4): Docker Scout (needs you to sign in with a Docker account) or Trivy run as a
