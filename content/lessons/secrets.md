@@ -57,7 +57,7 @@ docker build --secret id=npmrc,src=$HOME/.npmrc -t cafe-api:1.3 .
 and mount it in the step that needs it:
 
 ```docker
-# cafe/api/Dockerfile (runtime stage, changed line)
+# cafe/api/Dockerfile (changed line)
 RUN --mount=type=secret,id=npmrc,target=/root/.npmrc npm ci --omit=dev
 ```
 

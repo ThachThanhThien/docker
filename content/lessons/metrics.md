@@ -78,7 +78,7 @@ loop delay. The **counter** is the café's own metric: a number that only goes u
 /orders` route, after the insert, add `ordersPlaced.inc();`. Then a new route:
 
 ```javascript
-// cafe/api/server.js (new route, inside the request handler)
+// cafe/api/server.js (new route)
     if (req.method === "GET" && req.url === "/metrics") {
       res.writeHead(200, { "content-type": client.register.contentType });
       return res.end(await client.register.metrics());

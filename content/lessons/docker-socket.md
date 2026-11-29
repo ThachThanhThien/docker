@@ -51,7 +51,7 @@ of it is no longer control of the host's root.
 
 ## Mounting the socket into a container
 
-> **Key idea:** `-v /var/run/docker.sock:/var/run/docker.sock` gives a container **the host**.
+> **Key idea:** a container with the daemon's socket **controls the host**.
 
 Some tools run in a container but need to manage other containers: dashboards, CI runners, automatic
 proxies. Their instructions often say to mount the socket:
