@@ -1,0 +1,275 @@
+[
+ {
+  "id": "ct-01",
+  "topic": "containers",
+  "lesson": "containers",
+  "type": "single-choice",
+  "prompt": "The café's API works on the developer's laptop but crashes on the server. What is the most likely cause?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The server is slower"
+   },
+   {
+    "id": "b",
+    "text": "The app's surroundings differ, such as the Node.js version or a setting"
+   },
+   {
+    "id": "c",
+    "text": "The code was copied wrongly"
+   },
+   {
+    "id": "d",
+    "text": "The server has too little disk space"
+   }
+  ],
+  "answer": "b",
+  "explanation": "An app depends on its surroundings: language versions, libraries and settings. When those differ between computers, the same code behaves differently."
+ },
+ {
+  "id": "ct-02",
+  "topic": "containers",
+  "lesson": "containers",
+  "type": "single-choice",
+  "prompt": "What is a container?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A small computer simulated in software"
+   },
+   {
+    "id": "b",
+    "text": "A running app with its own files and settings, kept separate from the rest of the computer"
+   },
+   {
+    "id": "c",
+    "text": "A file that stores an app's code"
+   },
+   {
+    "id": "d",
+    "text": "A backup of a whole server"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Docker describes a container as an ordinary process run in isolation, with its own files, settings and view of the computer."
+ },
+ {
+  "id": "ct-03",
+  "topic": "containers",
+  "lesson": "containers",
+  "type": "single-choice",
+  "prompt": "How do an image and a container relate?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They are two names for the same thing"
+   },
+   {
+    "id": "b",
+    "text": "A container is built from several images"
+   },
+   {
+    "id": "c",
+    "text": "A container is started from an image; one image can start many containers"
+   },
+   {
+    "id": "d",
+    "text": "An image is a stopped container"
+   }
+  ],
+  "answer": "c",
+  "explanation": "The image is the read-only package (the recipe); each container is one running copy made from it."
+ },
+ {
+  "id": "ct-04",
+  "topic": "containers",
+  "lesson": "containers",
+  "type": "multiple-choice",
+  "prompt": "What does a running container get of its own? Select all that apply.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Its own files"
+   },
+   {
+    "id": "b",
+    "text": "Its own list of running programs"
+   },
+   {
+    "id": "c",
+    "text": "Its own kernel"
+   },
+   {
+    "id": "d",
+    "text": "Its own network connection"
+   }
+  ],
+  "answer": [
+   "a",
+   "b",
+   "d"
+  ],
+  "explanation": "A container gets its own files and its own view of processes and the network, but it shares the computer's kernel."
+ },
+ {
+  "id": "ct-05",
+  "topic": "containers",
+  "lesson": "containers",
+  "type": "single-choice",
+  "prompt": "When you ask Docker for the image nginx without saying where it comes from, where does Docker look?",
+  "options": [
+   {
+    "id": "a",
+    "text": "On the café's server"
+   },
+   {
+    "id": "b",
+    "text": "In Docker Hub, the default registry"
+   },
+   {
+    "id": "c",
+    "text": "In the current folder"
+   },
+   {
+    "id": "d",
+    "text": "In every registry at once"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Docker Hub is Docker's public registry and the default one."
+ },
+ {
+  "id": "ct-06",
+  "topic": "containers",
+  "lesson": "containers-and-virtual-machines",
+  "type": "single-choice",
+  "prompt": "What is a kernel?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A program that runs containers"
+   },
+   {
+    "id": "b",
+    "text": "The central part of an operating system that gives programs files, memory and network"
+   },
+   {
+    "id": "c",
+    "text": "A small virtual machine"
+   },
+   {
+    "id": "d",
+    "text": "The settings file of an app"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Every program asks the kernel for files, memory and network; programs never touch the hardware directly."
+ },
+ {
+  "id": "ct-07",
+  "topic": "containers",
+  "lesson": "containers-and-virtual-machines",
+  "type": "single-choice",
+  "prompt": "What does a virtual machine have that a container doesn't?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Its own files"
+   },
+   {
+    "id": "b",
+    "text": "Its own complete operating system, kernel included"
+   },
+   {
+    "id": "c",
+    "text": "A network connection"
+   },
+   {
+    "id": "d",
+    "text": "A name"
+   }
+  ],
+  "answer": "b",
+  "explanation": "A VM simulates a whole computer and boots its own operating system. Containers share the host's kernel."
+ },
+ {
+  "id": "ct-08",
+  "topic": "containers",
+  "lesson": "containers-and-virtual-machines",
+  "type": "match-pair",
+  "prompt": "Match each term to what it is.",
+  "pairs": [
+   {
+    "left": "Virtual machine",
+    "right": "A whole computer simulated in software"
+   },
+   {
+    "left": "Container",
+    "right": "An isolated program on the host's kernel"
+   },
+   {
+    "left": "Hypervisor",
+    "right": "Runs virtual machines on the real hardware"
+   },
+   {
+    "left": "Kernel",
+    "right": "The core of the operating system"
+   }
+  ],
+  "explanation": "A VM is a whole computer in software, run by a hypervisor; a container is an isolated program that shares the host's kernel."
+ },
+ {
+  "id": "ct-09",
+  "topic": "containers",
+  "lesson": "containers-and-virtual-machines",
+  "type": "single-choice",
+  "prompt": "Why does Docker Desktop on Windows run a small Linux VM?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To make containers faster"
+   },
+   {
+    "id": "b",
+    "text": "Linux containers need a Linux kernel, and Windows has a different one"
+   },
+   {
+    "id": "c",
+    "text": "Windows can't run any programs in isolation"
+   },
+   {
+    "id": "d",
+    "text": "To store images"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Containers share the kernel, so Linux containers need a Linux kernel. Docker Desktop provides one in a VM, on Windows usually through WSL 2."
+ },
+ {
+  "id": "ct-10",
+  "topic": "containers",
+  "lesson": "containers-and-virtual-machines",
+  "type": "single-choice",
+  "prompt": "The café wants to run eight small apps on one server and restart them quickly. What fits best?",
+  "options": [
+   {
+    "id": "a",
+    "text": "One virtual machine per app"
+   },
+   {
+    "id": "b",
+    "text": "Containers"
+   },
+   {
+    "id": "c",
+    "text": "Eight separate physical servers"
+   },
+   {
+    "id": "d",
+    "text": "Windows containers"
+   }
+  ],
+  "answer": "b",
+  "explanation": "Containers are light and start quickly, which suits many small apps on one machine. VMs fit when you need another operating system or the strongest separation."
+ }
+]

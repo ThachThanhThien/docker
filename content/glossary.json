@@ -1,0 +1,72 @@
+[
+  {
+    "term": "container",
+    "aliases": [
+      "containers"
+    ],
+    "definition": "A running app together with its own files, settings and libraries, kept separate from the rest of the computer. Started from an image.",
+    "definedIn": "containers"
+  },
+  {
+    "term": "Docker Hub",
+    "aliases": [],
+    "definition": "Docker's public registry and the default one Docker uses.",
+    "definedIn": "containers"
+  },
+  {
+    "term": "hypervisor",
+    "aliases": [],
+    "definition": "The program that runs virtual machines and shares the real hardware between them.",
+    "definedIn": "containers-and-virtual-machines"
+  },
+  {
+    "term": "image",
+    "aliases": [
+      "images",
+      "container image"
+    ],
+    "definition": "A read-only package that holds an app's files and settings. Containers are started from images.",
+    "definedIn": "containers"
+  },
+  {
+    "term": "kernel",
+    "aliases": [],
+    "definition": "The central part of an operating system. It starts programs and gives them memory, processor time, files and network.",
+    "definedIn": "containers-and-virtual-machines"
+  },
+  {
+    "term": "process",
+    "aliases": [
+      "processes"
+    ],
+    "definition": "A program that is running.",
+    "definedIn": "containers"
+  },
+  {
+    "term": "registry",
+    "aliases": [
+      "registries"
+    ],
+    "definition": "An online store for images, such as Docker Hub, where images are shared.",
+    "definedIn": "containers"
+  },
+  {
+    "term": "virtual machine",
+    "aliases": [
+      "virtual machines",
+      "VM",
+      "VMs"
+    ],
+    "definition": "A computer simulated in software, with its own virtual hardware and its own complete operating system.",
+    "definedIn": "containers-and-virtual-machines"
+  },
+  {
+    "term": "WSL 2",
+    "aliases": [
+      "WSL",
+      "Windows Subsystem for Linux"
+    ],
+    "definition": "A Windows feature that runs a real Linux kernel. Docker Desktop on Windows normally uses it to run Linux containers.",
+    "definedIn": "containers-and-virtual-machines"
+  }
+]

@@ -13,8 +13,8 @@ _What a container is, and how it differs from a virtual machine._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 1.1 | **Containers** | `containers` | Concept | The café's "works on my machine" problem; a container = an app plus everything it needs, isolated from the rest of the computer; image vs. container. | `what-is-a-container` | L1 | ⬜ |
-| 1.2 | **Containers and virtual machines** | `containers-and-virtual-machines` | Concept | What a kernel is; a VM brings its own OS, a container shares the host's kernel; size and start-up measured; why Docker on Windows and macOS runs a small Linux VM. | `containers-vs-vms` | L1 | ⬜ |
+| 1.1 | **Containers** | `containers` | Concept | The café's "works on my machine" problem; a container = an app plus everything it needs, isolated from the rest of the computer; image vs. container. | `what-is-a-container` | L1 | ✅ |
+| 1.2 | **Containers and virtual machines** | `containers-and-virtual-machines` | Concept | What a kernel is; a VM brings its own OS, a container shares the host's kernel; size and start-up measured; why Docker on Windows and macOS runs a small Linux VM. | `containers-vs-vms` | L1 | ✅ |
 
 ### 2. Docker
 
@@ -229,4 +229,4 @@ _Everything together: build, ship and run the café._
 | L23 | `observability` | logging, metrics |
 | L24 | `capstone-containerize-ship-operate` | capstone-containerize-ship-operate |
 
-**18 chapters, 59 lessons**, 2 written.
+**18 chapters, 59 lessons**, 4 written.
